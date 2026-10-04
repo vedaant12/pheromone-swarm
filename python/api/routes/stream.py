@@ -20,6 +20,7 @@ from __future__ import annotations
 import asyncio
 import uuid
 from typing import Any
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import TypeAdapter, ValidationError
@@ -62,7 +63,9 @@ def protocol() -> StreamProtocol:
 async def stream(ws: WebSocket) -> None:
     s = get_ws_state(ws)
     origin = ws.headers.get("origin")
-    if origin is not None and origin not in s.settings.cors_origins:
+    # A page served by this backend (production build) is always allowed.
+    same_site = origin is not None and urlsplit(origin).netloc == ws.headers.get("host")
+    if origin is not None and origin not in s.settings.cors_origins and not same_site:
         warn(f"refused a WebSocket from origin {origin}")
         await ws.close(code=1008)
         return

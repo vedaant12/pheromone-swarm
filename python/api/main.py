@@ -26,6 +26,7 @@ from .narrate import error, narrate, setup_logging
 from .routes import core, events, runs, stream, sweeps
 from .runs import RunService
 from .state import AppState
+from .static import mount_frontend
 from .sweeps import SweepManager
 
 
@@ -91,4 +92,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     errors.install(app)
     for r in (core.router, runs.router, sweeps.router, events.router, stream.router):
         app.include_router(r)
+    mount_frontend(app)
     return app

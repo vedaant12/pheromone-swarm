@@ -16,3 +16,4 @@ test-results/
 playwright-report/
 *.pyc
 .DS_Store
+python/build/

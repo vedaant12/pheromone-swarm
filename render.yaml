@@ -1,0 +1,17 @@
+# Render Blueprint: New > Blueprint > pick this repo > Apply.
+# One web service runs the Python backend, which also serves the built UI.
+services:
+  - type: web
+    name: pheromone-swarm
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: ./render-build.sh
+    startCommand: ./render-start.sh
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: NODE_VERSION
+        value: "22"
