@@ -2,8 +2,9 @@
 
 **Digital pheromone field compression for bandwidth-constrained swarm coordination.**
 
-**Live site: https://pheromone-swarm.onrender.com**
-(free hosting: after 15 idle minutes it sleeps, so the first visit can take up to a minute to load)
+**Live site: https://pheromone-swarm.vercel.app** (also at https://pheromone-swarm.onrender.com)
+(free hosting: the backend sleeps after 15 idle minutes, so the first visit can take up to a
+minute before it shows Live)
 
 Robots here find food the way ants do, with scent trails. The trails live on a
 shared digital map, and every robot keeps telling its neighbours by radio what
@@ -94,6 +95,11 @@ serves the built UI from `dist/` and the API on the same port.
 - **Storage:** the free plan has no persistent disk, so saved runs and sweeps are
   wiped when the service sleeps or redeploys. Attach a Render disk and point
   `SWARM_DB_PATH` at it to keep them.
+
+The same UI is also hosted on [Vercel](https://vercel.com) from [`vercel.json`](vercel.json)
+at https://pheromone-swarm.vercel.app. Vercel only serves the pages: it forwards `/api`
+requests to the Render backend, and the WebSocket connects to Render directly
+(`VITE_STREAM_URL`), so both links share one backend and one database.
 
 To try the one-process setup locally (stop `npm run dev` first, it uses port 8787):
 

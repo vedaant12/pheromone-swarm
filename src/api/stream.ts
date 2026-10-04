@@ -19,6 +19,17 @@ const MAX_QUEUE = 2_000;
 
 type Handler = (msg: WsServerMessage) => void;
 
+/**
+ * Where the stream lives. Same host as the page by default; a static host that cannot
+ * proxy WebSockets (Vercel) sets `VITE_STREAM_URL` at build time to reach the backend directly.
+ */
+function streamUrl(): string {
+  const configured: unknown = import.meta.env.VITE_STREAM_URL;
+  if (typeof configured === 'string' && configured) return configured;
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  return `${proto}://${location.host}/api/stream`;
+}
+
 class StreamClient {
   private ws: WebSocket | null = null;
   private status: StreamStatus = 'connecting';
@@ -50,10 +61,9 @@ class StreamClient {
   }
 
   private open(): void {
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
     let ws: WebSocket;
     try {
-      ws = new WebSocket(`${proto}://${location.host}/api/stream`);
+      ws = new WebSocket(streamUrl());
     } catch {
       this.scheduleRetry();
       return;

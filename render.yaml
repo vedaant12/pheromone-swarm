@@ -15,3 +15,6 @@ services:
         value: 3.12.10
       - key: NODE_VERSION
         value: "22"
+      # The Vercel copy of the UI opens its WebSocket here directly (see vercel.json).
+      - key: SWARM_CORS_ORIGINS
+        value: https://pheromone-swarm.vercel.app
