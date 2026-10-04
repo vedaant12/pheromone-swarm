@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>AlphaBot2-Pi - Waveshare Wiki</title>
+<script>document.documentElement.className="client-js";RLCONF={"wgBreakFrames":!1,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"198402b4083c553d76f73cc7","wgCSPNonce":!1,"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":!1,"wgNamespaceNumber":0,"wgPageName":"AlphaBot2-Pi","wgTitle":"AlphaBot2-Pi","wgCurRevisionId":89124,"wgRevisionId":89124,"wgArticleId":4149,"wgIsArticle":!0,"wgIsRedirect":!1,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["RPi interface","Robotics"],"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"AlphaBot2-Pi","wgRelevantArticleId":4149,"wgIsProbablyEditable":!1,"wgRelevantPageIsProbablyEditable":!1,"wgRestrictionEdit":[],"wgRestrictionMove":[]};RLSTATE={"ext.gadget.tabber":"ready","site.styles":
+"ready","noscript":"ready","user.styles":"ready","user":"ready","user.options":"loading","mediawiki.toc.styles":"ready","skins.tweeki.styles":"ready","skins.tweeki.bootstraptheme.styles":"ready","skins.tweeki.externallinks.styles":"ready","skins.tweeki.awesome.styles":"ready"};RLPAGEMODULES=["site","mediawiki.page.startup","mediawiki.page.ready","mediawiki.toc","ext.FancyBoxThumbs","ext.HighlightjsIntegration","skins.tweeki.messages","skins.tweeki.scripts"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.implement("user.options@1hzgi",function($,jQuery,require,module){/*@nomin*/mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+});});</script>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=mediawiki.toc.styles%7Cskins.tweeki.awesome.styles%7Cskins.tweeki.bootstraptheme.styles%7Cskins.tweeki.externallinks.styles%7Cskins.tweeki.styles&amp;only=styles&amp;skin=tweeki"/>
+<script async="" src="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=tweeki"></script>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=ext.gadget.tabber&amp;only=styles&amp;skin=tweeki"/>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=tweeki"/>
+<meta name="generator" content="MediaWiki 1.35.5"/>
+<meta property="og:image" content="https://www.waveshare.com/w/upload/3/32/Alphabot2-pi-3.jpg"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="shortcut icon" href="/w/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="Waveshare Wiki (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://www.waveshare.com/w/api.php?action=rsd"/>
+<link rel="alternate" type="application/atom+xml" title="Waveshare Wiki Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<!--[if lt IE 9]><script src="/w/resources/lib/html5shiv/html5shiv.js"></script><![endif]-->
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-AlphaBot2-Pi rootpage-AlphaBot2-Pi skin-tweeki action-view tweeki-animateLayout tweeki-non-advanced tweeki-user-anon"><a href="https://www.waveshare.com/cdn-cgi/content?id=fHJo1KeL5GLgzS_4MWOOmIdilD_e9gnjI2HOc4iTzPQ-1791042231.7968953-1.2.1.1-rWB9h9z0ftBx7vocZbTaBRS0SNirTGEDqvXsC72dqAvOdmUKQ7RbOg3g5Xoggnvz" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>			<!-- navbar -->
+			<div id="mw-navigation" class="navbar navbar-default navbar-fixed-top navbar-expand-lg fixed-top navbar-light bg-light" role="navigation">
+				<h2>Navigation menu</h2>
+				<div id="mw-head" class="navbar-inner">
+					<div class="container">
+
+						<div class="navbar-header">
+							<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+
+							<a href="/wiki/Main_Page" class="navbar-brand"><img src="https://www.waveshare.com/w/upload/a/a7/Ws-watermark-en.svg" alt="Waveshare Wiki" /></a>
+						</div>
+
+						<div id="navbar" class="navbar-collapse collapse">
+													<ul class="nav navbar-nav">
+							<li class="nav"><a href="#" id="n-raspberry-pi" class="dropdown-toggle" data-toggle="dropdown">Raspberry Pi <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523rpi-boards"><a href="/wiki/Main_Page#RPi-Boards" tabindex="-1">Boards/Kits</a></li><li id="n-main_page.2523rpi-displays"><a href="/wiki/Main_Page#RPi-Displays" tabindex="-1">Displays</a></li><li id="n-main_page.2523rpi-cameras"><a href="/wiki/Main_Page#RPi-Cameras" tabindex="-1">Cameras</a></li><li id="n-main_page.2523rpi-expansions"><a href="/wiki/Main_Page#RPi-Expansions" tabindex="-1">Expansions</a></li><li id="n-main_page.2523rpi-laptops"><a href="/wiki/Main_Page#RPi-Laptops" tabindex="-1">All-in-one</a></li><li id="n-main_page.2523rpi-robots"><a href="/wiki/Main_Page#RPi-Robots" tabindex="-1">Robots</a></li><li id="n-main_page.2523rpi-games"><a href="/wiki/Main_Page#RPi-Games" tabindex="-1">Portable Gaming</a></li><li id="n-main_page.2523rpi-acces"><a href="/wiki/Main_Page#RPi-Acces" tabindex="-1">Accessories</a></li><li id="n-main_page.2523android-linux-boards"><a href="/wiki/Main_Page#Android-Linux-Boards" tabindex="-1">Other Android/Linux Boards</a></li></ul></li><li class="nav"><a href="#" id="n-ai" class="dropdown-toggle" data-toggle="dropdown">AI <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523jetson-ai-boards"><a href="/wiki/Main_Page#Jetson-AI-Boards" tabindex="-1">Boards/Kits</a></li><li id="n-main_page.2523jetson-ai-displays"><a href="/wiki/Main_Page#Jetson-AI-Displays" tabindex="-1">Displays</a></li><li id="n-main_page.2523jetson-ai-cameras"><a href="/wiki/Main_Page#Jetson-AI-Cameras" tabindex="-1">Cameras</a></li><li id="n-main_page.2523jetson-ai-hat"><a href="/wiki/Main_Page#Jetson-AI-HAT" tabindex="-1">Expansions</a></li><li id="n-main_page.2523jetson-ai-robots"><a href="/wiki/Main_Page#Jetson-AI-Robots" tabindex="-1">Robots</a></li></ul></li><li class="nav"><a href="#" id="n-displays" class="dropdown-toggle" data-toggle="dropdown">Displays <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523display-lcd-oleds"><a href="/wiki/Main_Page#Display-LCD-OLEDs" tabindex="-1">LCD/OLED</a></li><li id="n-main_page.2523display-e-paper"><a href="/wiki/Main_Page#Display-e-Paper" tabindex="-1">e-Paper</a></li></ul></li><li class="nav"><a href="#" id="n-iot" class="dropdown-toggle" data-toggle="dropdown">IoT <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523long-range-wireless-comm"><a href="/wiki/Main_Page#Long-range-wireless-comm" tabindex="-1">Long Range Wireless</a></li><li id="n-main_page.2523short-range-wireless-comm"><a href="/wiki/Main_Page#Short-range-wireless-comm" tabindex="-1">Short Range Wireless</a></li><li id="n-main_page.2523wired-communication"><a href="/wiki/Main_Page#Wired-communication" tabindex="-1">Wired Comm / Converter</a></li><li id="n-main_page.2523misc-cameras-av"><a href="/wiki/Main_Page#Misc-cameras-av" tabindex="-1">Cameras / Audio / Video</a></li><li id="n-main_page.2523misc-sensor-modules"><a href="/wiki/Main_Page#Misc-sensor-modules" tabindex="-1">Sensors</a></li><li id="n-main_page.2523misc-servos-motors"><a href="/wiki/Main_Page#Misc-servos-motors" tabindex="-1">Motors / Servos</a></li><li id="n-main_page.2523misc-other-modules"><a href="/wiki/Main_Page#Misc-other-modules" tabindex="-1">others</a></li></ul></li><li class="nav"><a href="#" id="n-robotics" class="dropdown-toggle" data-toggle="dropdown">Robotics <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523robotics-cars"><a href="/wiki/Main_Page#Robotics-cars" tabindex="-1">Mobile Robots</a></li><li id="n-main_page.2523dog-like-robots"><a href="/wiki/Main_Page#Dog-like-Robots" tabindex="-1">Dog-like Robots</a></li><li id="n-main_page.2523robotics-drivers-sensors"><a href="/wiki/Main_Page#Robotics-drivers-sensors" tabindex="-1">Drivers / Sensors</a></li><li id="n-main_page.2523robotics-robot-arms"><a href="/wiki/Main_Page#Robotics-robot-arms" tabindex="-1">Robot Arm / Control</a></li></ul></li><li class="nav"><a href="#" id="n-mcu.252Ffpga" class="dropdown-toggle" data-toggle="dropdown">MCU/FPGA <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523arduino-main-boards"><a href="/wiki/Main_Page#Arduino-main-boards" tabindex="-1">Arduino</a></li><li id="n-main_page.2523micro.253Abit"><a href="/wiki/Main_Page#micro:bit" tabindex="-1">micro:bit</a></li><li id="n-main_page.2523mcu.2farm" class="LPC"><a href="/wiki/Main_Page#MCU.2FARM" tabindex="-1">STM32</a></li><li id="n-main_page.2523fpga"><a href="/wiki/Main_Page#FPGA" tabindex="-1">FPGA</a></li></ul></li><li class="nav"><a href="https://service.waveshare.com" id="n-https.253A.252F.252Fservice.waveshare.com" rel="nofollow" target="_blank">Support</a></li>							</ul>
+						
+													<ul class="nav navbar-nav navbar-right">
+							</ul>
+				<form class="navbar-form navbar-right" action="/w/index.php" id="searchform">
+					<div class="form-group"><input type="search" name="search" placeholder="Product name search" title="Search Waveshare Wiki [f]" accesskey="f" id="searchInput" class="search-query form-control"/><input type="submit" name="go" value="Go" title="Go to a page with this exact name if it exists" id="mw-searchButton" class="searchButton btn hidden"/>
+					</div>
+				</form><ul class="nav navbar-nav navbar-right">							</ul>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+			<!-- /navbar -->
+					<div id="mw-page-base"></div>
+			<div id="mw-head-base"></div>
+			<a id="top"></a>
+
+			<!-- content -->
+			<div id="contentwrapper" class="user-loggedout not-editable container with-navbar with-navbar-fixed">
+
+				
+				<div class="row">
+					<div class="col-md-offset-2 col-md-10" role="main">
+								<div class="mw-body" id="content">
+			<div id="mw-js-message" style="display:none;"></div>
+									<h1 id="firstHeading" class="firstHeading page-header" lang="en"><span dir="auto">AlphaBot2-Pi</span></h1>
+									<!-- bodyContent -->
+			<div id="bodyContent">
+								<div id="siteSub">From Waveshare Wiki</div>
+								<div id="contentSub"></div>
+												<div id="jump-to-nav" class="mw-jump">
+					Jump to:					<a href="#mw-navigation">navigation</a>, 					<a href="#p-search">search</a>
+				</div>
+				<div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div class="mw-parser-output"><div class="wiki-pages jet-green-color">
+<table id="infotable" class="a-r at-c roundy bgd-green bl-white" style="margin-left: 5px; margin-bottom: 5px; width: 30%;">
+
+<tbody><tr>
+<td>
+<table class="at-c roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>AlphaBot2-Pi</b><br /><small><b>AlphaBot2 robot building kit for Pi</b></small>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><a href="http://www.waveshare.com/alphabot2-pi.htm" target="_blank" rel="nofollow noreferrer noopener"><img alt="Alphabot2-pi-3.jpg" src="/w/upload/thumb/3/32/Alphabot2-pi-3.jpg/300px-Alphabot2-pi-3.jpg" decoding="async" loading="lazy" width="300" height="300" srcset="/w/upload/thumb/3/32/Alphabot2-pi-3.jpg/450px-Alphabot2-pi-3.jpg 1.5x, /w/upload/thumb/3/32/Alphabot2-pi-3.jpg/600px-Alphabot2-pi-3.jpg 2x" /></a><br /><br /><small>AlphaBot2 robot building kit for Pi</small>
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name2}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name3}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name4}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name5}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name6}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>
+<table class="roundy" style="display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Primary Attribute
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundytl roundytr bgwhite b-green" style="border-width: 0 0 1px 0;"><b>Category:</b> <a href="/wiki/Category:Robotics" title="Category:Robotics">Robotics</a>
+</td></tr>
+<tr style="display:none;">
+<th colspan="3" width="90px" class="at-r bgwhite b-green" style="border-width: 0 0 1px 0;">{{{userDefinedInfo}}}:
+</th>
+<td colspan="3" class="at-l b-green bgwhite" style="border-width: 0 0 1px 0;">{{{userdefinedvalue}}}
+</td></tr>
+<tr style="display:none;">
+<td colspan="6" width="90px" class="at-c roundybl roundybr bgwhite"><b>Brand:</b> Waveshare
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>
+<table class="a-r roundy" style="display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Website
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundytl roundytr bgwhite b-green" style="border-width: 0 0 1px 0;"><b>International:</b> <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="http://www.waveshare.com/alphabot2-pi.htm">Website</a>
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundybl roundybr bgwhite"><b>Chinese:</b> <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="http://www.waveshare.net/shop/AlphaBot2-Pi.htm">官网</a>
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>
+<table class="a-r roundy" style="background: transparent; border-collapse:collapse;width:100%;display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Onboard Interfaces
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-l roundy bgwhite b-green" style="border-width: 0 0 1px 0;">
+<table class="roundy bgwhite fulltable" style="text-align:center;">
+
+<tbody><tr>
+<td class="roundy bl-gray bw-1" style="width:25%;;"><small><b><a href="/wiki/Category:RPi_interface" title="Category:RPi interface">RPi</a></b></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="a-r roundy" style="background: transparent; border-collapse:collapse;width:100%;;display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Related Products
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-l roundy bgwhite b-green" style="border-width: 0 0 1px 0;">
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+<div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2 id="mw-toc-heading">Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#What.E2.80.99s_on_board.3F"><span class="tocnumber">2</span> <span class="toctext">What’s on board?</span></a>
+<ul>
+<li class="toclevel-2 tocsection-3"><a href="#AlphaBot2-Base"><span class="tocnumber">2.1</span> <span class="toctext">AlphaBot2-Base</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#AlphaBot2-Pi"><span class="tocnumber">2.2</span> <span class="toctext">AlphaBot2-Pi</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Setup"><span class="tocnumber">3</span> <span class="toctext">Setup</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Hardware_setup"><span class="tocnumber">3.1</span> <span class="toctext">Hardware setup</span></a></li>
+<li class="toclevel-2"><a href="#Software_setup"><span class="tocnumber">3.2</span> <span class="toctext">Software setup</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Examples"><span class="tocnumber">4</span> <span class="toctext">Examples</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Download_examples"><span class="tocnumber">4.1</span> <span class="toctext">Download examples</span></a></li>
+<li class="toclevel-2"><a href="#Motor_testing"><span class="tocnumber">4.2</span> <span class="toctext">Motor testing</span></a></li>
+<li class="toclevel-2"><a href="#5-way_joystick"><span class="tocnumber">4.3</span> <span class="toctext">5-way joystick</span></a></li>
+<li class="toclevel-2"><a href="#Infrared_remote_control"><span class="tocnumber">4.4</span> <span class="toctext">Infrared remote control</span></a></li>
+<li class="toclevel-2"><a href="#Infrared_obstacle_avoidance"><span class="tocnumber">4.5</span> <span class="toctext">Infrared obstacle avoidance</span></a></li>
+<li class="toclevel-2"><a href="#Ultrasonic_distance_measurement"><span class="tocnumber">4.6</span> <span class="toctext">Ultrasonic distance measurement</span></a></li>
+<li class="toclevel-2"><a href="#Ultrasonic_distance_measurement_2"><span class="tocnumber">4.7</span> <span class="toctext">Ultrasonic distance measurement</span></a></li>
+<li class="toclevel-2"><a href="#RGB_LED"><span class="tocnumber">4.8</span> <span class="toctext">RGB LED</span></a></li>
+<li class="toclevel-2"><a href="#Tracker_sensor_testing"><span class="tocnumber">4.9</span> <span class="toctext">Tracker sensor testing</span></a></li>
+<li class="toclevel-2"><a href="#Infrared_line_tracking"><span class="tocnumber">4.10</span> <span class="toctext">Infrared line tracking</span></a></li>
+<li class="toclevel-2"><a href="#Servo"><span class="tocnumber">4.11</span> <span class="toctext">Servo</span></a></li>
+<li class="toclevel-2"><a href="#mjpg-streamer_software_real-time_monitoring"><span class="tocnumber">4.12</span> <span class="toctext">mjpg-streamer software real-time monitoring</span></a></li>
+<li class="toclevel-2"><a href="#Remote_control_by_Bottle"><span class="tocnumber">4.13</span> <span class="toctext">Remote control by Bottle</span></a></li>
+<li class="toclevel-2"><a href="#Remote_control_via_software"><span class="tocnumber">4.14</span> <span class="toctext">Remote control via software</span></a></li>
+<li class="toclevel-2"><a href="#Remote_control_via_RPi_Bluetooth"><span class="tocnumber">4.15</span> <span class="toctext">Remote control via RPi Bluetooth</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-5"><a href="#Resources"><span class="tocnumber">5</span> <span class="toctext">Resources</span></a>
+<ul>
+<li class="toclevel-2 tocsection-6"><a href="#Documentation"><span class="tocnumber">5.1</span> <span class="toctext">Documentation</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#Demo"><span class="tocnumber">5.2</span> <span class="toctext">Demo</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Software"><span class="tocnumber">5.3</span> <span class="toctext">Software</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-9"><a href="#Related_Product"><span class="tocnumber">6</span> <span class="toctext">Related Product</span></a></li>
+<li class="toclevel-1 tocsection-10"><a href="#Support"><span class="tocnumber">7</span> <span class="toctext">Support</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Introduction">Introduction</span></h2>
+<p>AlphaBot2 robot building kit for Pi
+</p>
+<table>
+
+<tbody><tr>
+<td><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="http://www.waveshare.com/alphabot2-pi.htm">More</a>
+</td></tr></tbody></table>
+<h2><span id="What’s_on_board?"></span><span class="mw-headline" id="What.E2.80.99s_on_board.3F">What’s on board?</span></h2>
+<p>AlphaBot2-Pi robot kits include a chassis (AlphaBot2-Base chassis) and an adapter board AlphaBot2-Pi. The robot supports Raspberry Pi with an AlphaBot2-Pi adapter board.
+</p><p>Thanks to the highly integrated modular design, it is fairly easy to assemble by a snap, no soldering, no wiring. After a few minutes spent on hardware assembling, you're almost there, our open source demo codes is ready to help you get started fast.
+</p><p>Accessories may be different in different product package. This page describes the compatible accessories for Raspberry Pi board.
+</p>
+<h3><span class="mw-headline" id="AlphaBot2-Base">AlphaBot2-Base</span></h3>
+<p><a href="/wiki/File:AlphaBot2-Base-intro.jpg" class="image" title="AlphaBot2-Base"><img alt="AlphaBot2-Base" src="/w/upload/9/98/AlphaBot2-Base-intro.jpg" decoding="async" loading="lazy" width="780" height="431" /></a>
+</p>
+<ol><li>AlphaBot2 control interface: for connecting sorts of the controller adapter board</li>
+<li>Ultrasonic module interface</li>
+<li>Obstacle avoiding indicators</li>
+<li>Omni-direction wheel</li>
+<li>ST188: reflective infrared photoelectric sensor, for obstacle avoiding</li>
+<li>ITR20001/T: reflective infrared photoelectric sensor, for line tracking</li>
+<li>Potentiometer for adjusting obstacle avoiding range</li>
+<li>TB6612FNG dual H-bridge motor driver</li>
+<li>LM393 voltage comparator</li>
+<li>N20 micro gear motor reduction rate 1:30, 6V/600RPM</li>
+<li>Rubber wheels diameter 42mm, width 19mm</li>
+<li>Power switch</li>
+<li>Battery holder: supports 14500 batteries</li>
+<li>WS2812B: true-color RGB LEDs</li>
+<li>Battery charging indicator</li>
+<li>5V USB battery charging port</li>
+<li>Power indicator</li></ol>
+<h3><span class="mw-headline" id="AlphaBot2-Pi">AlphaBot2-Pi</span></h3>
+<p><a href="/wiki/File:AlphaBot2-Pi-intro.jpg" class="image" title="AlphaBot2-Pi"><img alt="AlphaBot2-Pi" src="/w/upload/8/81/AlphaBot2-Pi-intro.jpg" decoding="async" loading="lazy" width="780" height="389" /></a>
+</p>
+<ol><li>AlphaBot2 control interface: for connecting AlphaBot2-Base</li>
+<li>Raspberry Pi interface: for connecting Raspberry Pi 3 Model B</li>
+<li>Servo interface</li>
+<li>USB TO UART: easy for controlling the Pi via UART</li>
+<li>LM2596: 5V voltage regulator</li>
+<li>TLC1543: 10-bit AD acquisition chip, allows the Pi to use analog sensors</li>
+<li>PCA9685: servo controller, make it more smoothly to rotate the pan head</li>
+<li>CP2102: USB TO UART converter</li>
+<li>Joystick</li>
+<li>IR receiver</li>
+<li>Buzzer</li></ol>
+<h2><span class="mw-headline" id="Setup">Setup</span></h2>
+<h3><span class="mw-headline" id="Hardware_setup">Hardware setup</span></h3>
+<p>Please make sure that you have assembled the Alphabot2 accroding to <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/upload/1/1a/Alphabot2-pi-assembly-diagram-en.pdf">Assembly diagram</a>
+</p>
+<h3><span class="mw-headline" id="Software_setup">Software setup</span></h3>
+<dl><dt>Connect WIFI</dt>
+<dd>1. Connect an Display, keyboard and Mouse to Raspberry Pi, and power on Raspberry Pi.</dd>
+<dd>2. Connect Raspberry Pi to WIFI by press the Network icon on the right-top of Raspbian</dd>
+<dd>3. After connecting, Press <b>Ctrl</b> + <b>ALT</b> + <b>T</b> keys to open Terminal of Raspbian</dd>
+<dd>4. Type ifconfig command to check the IP address of Raspbian</dd>
+<dt>Access Raspberry Pi remotelly</dt>
+<dd>1. Download Putty software to your PC and Open it.</dd>
+<dd>Type the IP address which you have checked before, and open it.</dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-1.png" class="image"><img alt="Alphabot2-pi-user-manual-1.png" src="/w/upload/thumb/5/54/Alphabot2-pi-user-manual-1.png/400px-Alphabot2-pi-user-manual-1.png" decoding="async" loading="lazy" width="400" height="389" srcset="/w/upload/5/54/Alphabot2-pi-user-manual-1.png 1.5x" /></a></dd>
+<dd>2. Access Raspberry Pi with default user name (pi) and password (raspberry).</dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-2.png" class="image"><img alt="Alphabot2-pi-user-manual-2.png" src="/w/upload/thumb/2/28/Alphabot2-pi-user-manual-2.png/600px-Alphabot2-pi-user-manual-2.png" decoding="async" loading="lazy" width="600" height="463" srcset="/w/upload/thumb/2/28/Alphabot2-pi-user-manual-2.png/900px-Alphabot2-pi-user-manual-2.png 1.5x, /w/upload/2/28/Alphabot2-pi-user-manual-2.png 2x" /></a></dd>
+<dd>5. Now you can disconnect the display, keyboard and Mouse.</dd>
+<dt>Enable Interfaces</dt>
+<dd>1. Type command to open raspi-config</dd>
+<dd><pre> sudo raspi-config</pre></dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-3.png" class="image"><img alt="Alphabot2-pi-user-manual-3.png" src="/w/upload/thumb/5/52/Alphabot2-pi-user-manual-3.png/500px-Alphabot2-pi-user-manual-3.png" decoding="async" loading="lazy" width="500" height="309" srcset="/w/upload/thumb/5/52/Alphabot2-pi-user-manual-3.png/750px-Alphabot2-pi-user-manual-3.png 1.5x, /w/upload/5/52/Alphabot2-pi-user-manual-3.png 2x" /></a><a href="/wiki/File:Alphabot2-pi-user-manual-4.png" class="image"><img alt="Alphabot2-pi-user-manual-4.png" src="/w/upload/thumb/b/b2/Alphabot2-pi-user-manual-4.png/500px-Alphabot2-pi-user-manual-4.png" decoding="async" loading="lazy" width="500" height="312" srcset="/w/upload/thumb/b/b2/Alphabot2-pi-user-manual-4.png/750px-Alphabot2-pi-user-manual-4.png 1.5x, /w/upload/b/b2/Alphabot2-pi-user-manual-4.png 2x" /></a></dd>
+<dd>2. Choose Interfacing Options -&gt; Camera -&gt; Yes -&gt; Yes -&gt; OK</dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-5.png" class="image"><img alt="Alphabot2-pi-user-manual-5.png" src="/w/upload/thumb/0/0b/Alphabot2-pi-user-manual-5.png/900px-Alphabot2-pi-user-manual-5.png" decoding="async" loading="lazy" width="900" height="575" srcset="/w/upload/thumb/0/0b/Alphabot2-pi-user-manual-5.png/1350px-Alphabot2-pi-user-manual-5.png 1.5x, /w/upload/0/0b/Alphabot2-pi-user-manual-5.png 2x" /></a></dd>
+<dd>3. Choose Interfacing Options -&gt; SPI -&gt; Yes -&gt; OK</dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-6.png" class="image"><img alt="Alphabot2-pi-user-manual-6.png" src="/w/upload/thumb/c/ca/Alphabot2-pi-user-manual-6.png/900px-Alphabot2-pi-user-manual-6.png" decoding="async" loading="lazy" width="900" height="575" srcset="/w/upload/thumb/c/ca/Alphabot2-pi-user-manual-6.png/1350px-Alphabot2-pi-user-manual-6.png 1.5x, /w/upload/c/ca/Alphabot2-pi-user-manual-6.png 2x" /></a></dd>
+<dd>4. Choose Interfacing Options -&gt; I2C -&gt; Yes -&gt; OK</dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-7.png" class="image"><img alt="Alphabot2-pi-user-manual-7.png" src="/w/upload/thumb/1/13/Alphabot2-pi-user-manual-7.png/900px-Alphabot2-pi-user-manual-7.png" decoding="async" loading="lazy" width="900" height="575" srcset="/w/upload/thumb/1/13/Alphabot2-pi-user-manual-7.png/1350px-Alphabot2-pi-user-manual-7.png 1.5x, /w/upload/1/13/Alphabot2-pi-user-manual-7.png 2x" /></a></dd>
+<dd>5. Choose Interfacing Options -&gt; UART -&gt; No -&gt; Yes -&gt; OK</dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-10.png" class="image"><img alt="Alphabot2-pi-user-manual-10.png" src="/w/upload/thumb/5/5d/Alphabot2-pi-user-manual-10.png/700px-Alphabot2-pi-user-manual-10.png" decoding="async" loading="lazy" width="700" height="240" srcset="/w/upload/5/5d/Alphabot2-pi-user-manual-10.png 1.5x" /></a></dd>
+<dd>6. Then select Finish to exit. It may ask you to reboot, please choose Yes. Or you can type command to reboot manually.</dd>
+<dd><pre>sudo reboot</pre></dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-8.png" class="image"><img alt="Alphabot2-pi-user-manual-8.png" src="/w/upload/thumb/8/8f/Alphabot2-pi-user-manual-8.png/500px-Alphabot2-pi-user-manual-8.png" decoding="async" loading="lazy" width="500" height="309" srcset="/w/upload/thumb/8/8f/Alphabot2-pi-user-manual-8.png/750px-Alphabot2-pi-user-manual-8.png 1.5x, /w/upload/8/8f/Alphabot2-pi-user-manual-8.png 2x" /></a></dd>
+<dd>7. The putty is disconnected when rebooting, just click OK and waiting for rebooting. After rebooting you can right-click Putty and choose Restart Session</dd>
+<dd>Type username and password of Raspberry Pi again to access.</dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-9.png" class="image"><img alt="Alphabot2-pi-user-manual-9.png" src="/w/upload/thumb/d/d5/Alphabot2-pi-user-manual-9.png/500px-Alphabot2-pi-user-manual-9.png" decoding="async" loading="lazy" width="500" height="311" srcset="/w/upload/thumb/d/d5/Alphabot2-pi-user-manual-9.png/750px-Alphabot2-pi-user-manual-9.png 1.5x, /w/upload/d/d5/Alphabot2-pi-user-manual-9.png 2x" /></a></dd>
+<dt>Install libraries</dt>
+<dd>Type commands below to install libraries</dd></dl>
+<pre>sudo apt-get update
+sudo apt-get install ttf-wqy-zenhei
+sudo apt-get install python-pip 
+sudo pip install RPi.GPIO
+sudo pip install spidev
+sudo apt-get install python-smbus
+sudo apt-get install python-serial
+sudo pip install rpi_ws281x
+</pre>
+<dl><dt>Follow examples guides below to test</dt></dl>
+<h2><span class="mw-headline" id="Examples">Examples</span></h2>
+<h3><span class="mw-headline" id="Download_examples">Download examples</span></h3>
+<p>Type commands to download example:
+</p>
+<pre>wget https://files.waveshare.com/upload/3/39/AlphaBot2-Demo.zip
+unzip AlphaBot2-Demo.zip
+</pre>
+<h3><span class="mw-headline" id="Motor_testing">Motor testing</span></h3>
+<p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python
+sudo python AlphaBot2.py 
+</pre>
+<p>The smart robot moves forward when the program runs and drives the motor to rotate. 
+</p><p>We take the direction that camera toward is forward, If the Alphabot2 run toward the wrong direction , you can modify the motor wring or change the pin settings in examples. We recommend the second one.Modify AlphaBot2.py file
+</p>
+<pre> 
+sudo nano AlphaBot2.py
+</pre> 
+<p>If left wheels of the robot run in a wrong direction, you should exchange the settings of ain1 and ain2. For right wheels, exchange the settings of bin1 and bin2.
+</p>
+<pre>def __init__(self, ain1 = 12, ain2 = 13, ena = 6, bin1 = 20, bin2 = 21, enb = 26):
+</pre>
+<h3><span class="mw-headline" id="5-way_joystick">5-way joystick</span></h3>
+<p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python Joystick.py 
+</pre>
+<p>Once the joystick is pressed, the buzzer sounds and the motor rotates in the responding direction. If wheels run in the wrong direction, you should modify the settings of the corresponding pins. The directions you press are printed to terminal as well.
+</p>
+<dl><dd><a href="/wiki/File:Alphabot2-pi-manual-1.png" class="image"><img alt="Alphabot2-pi-manual-1.png" src="/w/upload/3/32/Alphabot2-pi-manual-1.png" decoding="async" loading="lazy" width="627" height="122" /></a></dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-11.png" class="image"><img alt="Alphabot2-pi-user-manual-11.png" src="/w/upload/thumb/b/bb/Alphabot2-pi-user-manual-11.png/300px-Alphabot2-pi-user-manual-11.png" decoding="async" loading="lazy" width="300" height="403" srcset="/w/upload/thumb/b/bb/Alphabot2-pi-user-manual-11.png/450px-Alphabot2-pi-user-manual-11.png 1.5x, /w/upload/b/bb/Alphabot2-pi-user-manual-11.png 2x" /></a></dd></dl>
+<h3><span class="mw-headline" id="Infrared_remote_control">Infrared remote control</span></h3>
+<p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python IRremote.py 
+</pre>
+<p>You can control the smart robot by pressing down the numeric keys on the infrared remote controller,“2”is for go forwards, “8” for go backwards, “4” for turn left, “6” for turn right, and “5” for stop. Keys “-“ and “+” can adjust the speed of the robot, and “EQ” can restore the default setting of the speed.
+</p><p>(Note: The key encoding may change with different Infrared remote controller. You can modify the program as required.)
+</p>
+<dl><dd><a href="/wiki/File:Alphabot2-pi-user-manual-12.png" class="image"><img alt="Alphabot2-pi-user-manual-12.png" src="/w/upload/thumb/3/3f/Alphabot2-pi-user-manual-12.png/900px-Alphabot2-pi-user-manual-12.png" decoding="async" loading="lazy" width="900" height="322" srcset="/w/upload/thumb/3/3f/Alphabot2-pi-user-manual-12.png/1350px-Alphabot2-pi-user-manual-12.png 1.5x, /w/upload/3/3f/Alphabot2-pi-user-manual-12.png 2x" /></a></dd></dl>
+<h3><span class="mw-headline" id="Infrared_obstacle_avoidance">Infrared obstacle avoidance</span></h3>
+<p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python Infrared_Obstacle_Avoidance.py 
+</pre>
+<p>If there is no obstacle ahead of the robot, the green LED on the robot is off. If obstacles are detected, the green LED will light up. In case that the LED is always off or always on, you can try to adjusted the potentiometers on the bottom of the robot to make the LED work properly. 
+</p><p>The robot goes straight when there is no obstacle detected by the sensor on the left, and turns right when obstacle is detected.
+</p>
+<dl><dd><a href="/wiki/File:Alphabot2-pi-user-manual-13.png" class="image"><img alt="Alphabot2-pi-user-manual-13.png" src="/w/upload/thumb/c/c0/Alphabot2-pi-user-manual-13.png/400px-Alphabot2-pi-user-manual-13.png" decoding="async" loading="lazy" width="400" height="428" srcset="/w/upload/c/c0/Alphabot2-pi-user-manual-13.png 1.5x" /></a></dd></dl>
+<h3><span class="mw-headline" id="Ultrasonic_distance_measurement">Ultrasonic distance measurement</span></h3>
+<p><i>Note: Because of limitation of space, Raspberry Pi 3B kit does not contain ultrasonic unit</i>
+</p><p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python Ultrasonic_Ranging.py 
+</pre>
+<p>The terminal prints the current measured distance.
+</p>
+<dl><dd><a href="/wiki/File:Alphabot2-pi-manual-2.png" class="image"><img alt="Alphabot2-pi-manual-2.png" src="/w/upload/8/82/Alphabot2-pi-manual-2.png" decoding="async" loading="lazy" width="773" height="123" /></a></dd>
+<dd><a href="/wiki/File:Alphabot2-pi-user-manual-14.png" class="image"><img alt="Alphabot2-pi-user-manual-14.png" src="/w/upload/thumb/d/d3/Alphabot2-pi-user-manual-14.png/400px-Alphabot2-pi-user-manual-14.png" decoding="async" loading="lazy" width="400" height="428" srcset="/w/upload/d/d3/Alphabot2-pi-user-manual-14.png 1.5x" /></a></dd></dl>
+<h3><span class="mw-headline" id="Ultrasonic_distance_measurement_2">Ultrasonic distance measurement</span></h3>
+<p><i>Note: Because of limitation of space, Raspberry Pi 3B kit does not contain ultrasonic unit</i>
+</p><p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python Infrared_Obstacle_Avoidance.py 
+</pre>
+<p>The robot goes straight when there is no obstacle detected, and turns right when obstacle is detected.
+</p>
+<h3><span class="mw-headline" id="RGB_LED">RGB LED</span></h3>
+<p>Download rpi_ws281x-master.zip  to your Raspberry Pi, and run the following command to extract the file. 
+</p>
+<pre>cd
+wget https://files.waveshare.com/upload/c/c3/Rpi_ws281x-master.zip
+unzip rpi_ws281x-master.zip
+</pre>
+<p>Install the depended-upon software.
+</p>
+<pre>sudo apt-get install build-essential python-dev scons swig -y
+</pre>
+<p>Compile the program.
+</p>
+<pre>cd ~/rpi_ws281x-master
+sudo scons
+</pre> 
+<p><a href="/wiki/File:Alphabot2-pi-manual-3.png" class="image"><img alt="Alphabot2-pi-manual-3.png" src="/w/upload/c/cd/Alphabot2-pi-manual-3.png" decoding="async" loading="lazy" width="780" height="229" /></a>
+</p><p>Run the following command to perform the testing, you can see the RGB LED flickering.
+</p>
+<pre>sudo ./test
+</pre>
+<p>Press <b>Ctrl</b> + <b>C</b> to stop program
+</p><p>Enter the commands below to install the library python.
+</p>
+<pre>cd python 
+sudo python setup.py install
+</pre>
+<p>Run the library python for testing, you can see the RGB LED flickering.
+</p>
+<pre>cd examples
+sudo python lowlevel.py
+</pre>
+<p>Press <b>Ctrl</b> + <b>C</b> to stop program
+</p><p>Enter the following commands: 
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python ws2812.py 
+</pre>
+<p>The four RGB LEDs on the bottom of the smart robot will be in red, green, blue and yellow, respectively. Then turn off.
+</p><p>If they display the wrong color, you can find out the file /boot/config.txt and add the lines below into it. Restart the module to make the lines take effect. The RGB LED use DMA control, which can occupy the audio output DMA channels on the Raspberry Pi. So, adding these lines may cause the earphone interface to be unavailable. 
+</p>
+<pre>hdmi_force_hotplug=1
+hdmi_force_edid_audio=1
+</pre>
+<h3><span class="mw-headline" id="Tracker_sensor_testing">Tracker sensor testing</span></h3>
+<p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python TRSensors.py 
+</pre>
+<p>You can see five sets of are data printed on the terminal, they are corresponding to five sensors. When the smart robot is placed on the white KT board, the data value will be in the range of 800~900. When it is held in the air, the value can be in the range of 0~100. And, when it on the black line, the value can be in the range of 100~300.
+</p>
+<h3><span class="mw-headline" id="Infrared_line_tracking">Infrared line tracking</span></h3>
+<p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python Line_Follow.py
+</pre>
+<p>While the program is running, the smart robot goes into the calibration mode, moving to left and then right. When the calibration finished, you can swing the smart robot side to side, and the terminal will display the current position of the black line and the values of five sensors. Place the smart robot on the black line, and press down the center key on the joystick. Now, you can see the smart robot run along with the black line, and the RGB LEDs on the bottom of the robot display different colors.
+</p>
+<h3><span class="mw-headline" id="Servo">Servo</span></h3>
+<p>Enter the Linux terminal, and input the following commands:
+</p>
+<pre>cd ~/AlphaBot2/python 
+sudo python PCA9685.py
+</pre>
+<p>The servo will move to left and right, its rotational range can reach 180 degree.
+</p>
+<h3><span class="mw-headline" id="mjpg-streamer_software_real-time_monitoring">mjpg-streamer software real-time monitoring</span></h3>
+<p>"MJPG-streamer" takes JPGE from the web camera, and streams them over an IP-based network to various types of viewers.
+</p><p>1、 For the camera with CSI interface, the system may be unable to find out the device under the directory of /dev/video0. In this case, you should add a line, bcm2835-v4l2, into the file /etc/modules.
+</p>
+<pre>sudo nano /etc/modules 
+</pre>
+<p>Add the line: <code>bcm2835-v4l2 </code>
+</p><p>2、 After reboot, the system will load the module name stored in this file, and find out the device video0 under the directory of /dev. (Please take a notice that the letter l in the command bcm2835-v4l2 is the lower case of L.) 
+</p><p>if you still cannot find out the device video0 under the directory of /dev, and all the operations and commands are correct, you should run the command: rpi-update.
+</p><p>The software mjpg-streamer in the program has been compiled. You only need to run the following lines to start up the mjpg-streamer:
+</p>
+<pre>cd ~/AlphaBot2/mjpg-streamer/mjpg-streamer-experimental/
+sudo ./start.sh
+</pre>
+<p>Then, open the browser, and enter the IP address of RPi and the port number: 8080 into the address bar. The website will show the information about the M-JPEG streamer. Click the option Stream, it will real-time display the image captured by the camera.
+</p><p><a href="/wiki/File:RPi-Motor-Driver-Board-Manual-3.png" class="image"><img alt="RPi-Motor-Driver-Board-Manual-3.png" src="/w/upload/e/e2/RPi-Motor-Driver-Board-Manual-3.png" decoding="async" loading="lazy" width="734" height="825" /></a>
+</p><p>Under the terminal, pressing the keys Ctrl + C can end the program. However, we recommend you to keep the program running, since we still need it in the following operations.
+</p>
+<h3><span class="mw-headline" id="Remote_control_by_Bottle">Remote control by Bottle</span></h3>
+<p>Bottle is a micro python Web framework based on WSGI, simple but efficient. With Bottle, we can control Alphabot2 by Web.
+</p>
+<dl><dt>Install bottle</dt></dl>
+<pre>cd
+sudo apt-get install python-bottle -y
+</pre>
+<dl><dt>Test bottle</dt>
+<dd>Run commands below to test bottle</dd></dl>
+<pre>cd ~/AlphaBot2/Web-RGB/
+sudo python main.py
+</pre>
+<p><a href="/wiki/File:Alphabot2-pi-user-manual-15.png" class="image"><img alt="Alphabot2-pi-user-manual-15.png" src="/w/upload/thumb/c/ce/Alphabot2-pi-user-manual-15.png/500px-Alphabot2-pi-user-manual-15.png" decoding="async" loading="lazy" width="500" height="334" srcset="/w/upload/c/ce/Alphabot2-pi-user-manual-15.png 1.5x" /></a>
+</p><p>Open browser on your smartphone (unavailable in PC) and input IP address of Pi with subffix 8002. For example: 192.168.6.234:8002 (the address can be changeable according to your actual condition), then you can access the Web, just touch the color pad to control the LED's color.
+</p><p><a href="/wiki/File:Rgb_led_hat_python-bottle_phone.jpg" class="image"><img alt="Rgb led hat python-bottle phone.jpg" src="/w/upload/thumb/5/5f/Rgb_led_hat_python-bottle_phone.jpg/300px-Rgb_led_hat_python-bottle_phone.jpg" decoding="async" loading="lazy" width="300" height="533" srcset="/w/upload/thumb/5/5f/Rgb_led_hat_python-bottle_phone.jpg/450px-Rgb_led_hat_python-bottle_phone.jpg 1.5x, /w/upload/thumb/5/5f/Rgb_led_hat_python-bottle_phone.jpg/600px-Rgb_led_hat_python-bottle_phone.jpg 2x" /></a>
+</p>
+<dl><dt>Control Alphabot2</dt></dl>
+<p>Press <b>Ctrl</b> + <b>C</b> to stop the last program
+</p><p>Type commands below to run the web control program
+</p>
+<pre>cd ~/AlphaBot2/Web-Control/
+sudo python main.py
+</pre>
+<p>Open browser in your smartphone or PC (we recommend you to use Chrome browser), type IP address of Pi with subffix 8000. For example: 192.168.6.234:8000
+</p><p>Enter the control Web, then you can control motor and camera by virtual buttons.
+</p><p><a href="/wiki/File:Alphabot2-pi-user-manual-16.jpg" class="image"><img alt="Alphabot2-pi-user-manual-16.jpg" src="/w/upload/thumb/e/eb/Alphabot2-pi-user-manual-16.jpg/300px-Alphabot2-pi-user-manual-16.jpg" decoding="async" loading="lazy" width="300" height="650" srcset="/w/upload/thumb/e/eb/Alphabot2-pi-user-manual-16.jpg/450px-Alphabot2-pi-user-manual-16.jpg 1.5x, /w/upload/thumb/e/eb/Alphabot2-pi-user-manual-16.jpg/600px-Alphabot2-pi-user-manual-16.jpg 2x" /></a>
+</p><p><br />
+You can set the program to be started up on boot. Open the file /etc/rc.local with your editor and add the following line into it. 
+</p>
+<pre>sudo vi /etc/rc.local
+</pre>
+<p>Add the commands following the comments. Please make sure the line exit 0 is the last line. And then, save the modification and exit. 
+</p>
+<pre>cd ~/AlphaBot2/mjpg-streamer/mjpg-streamer-experimental/
+sudo ./start.sh &amp;
+cd ~/AlphaBot2/Web-Control
+sudo python main.py &amp;
+</pre>
+<p>Since the Raspberry Pi uses dynamic IP which may change each time the device restart, you can add the following lines under the directory of /etc/dhcpcd.comf to set the static IP:
+</p>
+<pre>interface wlan0
+static ip_address = 192.168.6.234/24
+static routers = 192.168.6.1
+</pre>
+<p>“192.168.6.1” is the router IP address, and “192.168.6.234” is the IP address to be set, following which the“/24” should not be removed.
+</p>
+<h3><span class="mw-headline" id="Remote_control_via_software">Remote control via software</span></h3>
+<p>To implement video control the smart robot via the software on your mobile phone or PC, you should modify the IP address in the program firstly. 
+</p>
+<pre>cd ~/AlphaBot2/App-Control
+sudo python main.py
+</pre>
+<p>Open a new terminal to run the mjpg-streamer script.
+</p><p>Run the program AlphaBot.exe on your PC, and enter the IP address, the port numbers of mjpg-streamer (8080) and smart robot Soket sever (8000).
+</p><p>Click the button Viedeo Connet to connect to the video. When the connection is built up, the button will turn to green. Then, click the button Cmd Connect to connect to the smart robot sever. You will see the button turn to green, if the connection is successful. Now, you can control the action of the smart robot by pressing down the keys on the left, and control the camera and steer by the keys on the right.
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-12.png" class="image"><img alt="Alphabot2-pi-manual-12.png" src="/w/upload/1/1d/Alphabot2-pi-manual-12.png" decoding="async" loading="lazy" width="1002" height="509" /></a>
+</p><p>Then, scan the QR code below with your mobile phone, and download the relative APP.
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-13.png" class="image"><img alt="Alphabot2-pi-manual-13.png" src="/w/upload/b/be/Alphabot2-pi-manual-13.png" decoding="async" loading="lazy" width="280" height="280" /></a>
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-14.png" class="image"><img alt="Alphabot2-pi-manual-14.png" src="/w/upload/thumb/1/16/Alphabot2-pi-manual-14.png/300px-Alphabot2-pi-manual-14.png" decoding="async" loading="lazy" width="300" height="535" srcset="/w/upload/1/16/Alphabot2-pi-manual-14.png 1.5x" /></a><a href="/wiki/File:Alphabot2-pi-manual-15.png" class="image"><img alt="Alphabot2-pi-manual-15.png" src="/w/upload/thumb/a/a2/Alphabot2-pi-manual-15.png/300px-Alphabot2-pi-manual-15.png" decoding="async" loading="lazy" width="300" height="533" srcset="/w/upload/thumb/a/a2/Alphabot2-pi-manual-15.png/450px-Alphabot2-pi-manual-15.png 1.5x, /w/upload/a/a2/Alphabot2-pi-manual-15.png 2x" /></a>
+</p><p>Enter the actual IP address of RPi, and click the button Connect. Then, you can see the images captured by the camera. Next, click the button Connect under the image. When the control port has been connected to the program, this button will change from green to blue. Now, you can control the actions of the smart robot and the steer by pressing down the corresponding keys. By dragging the slider, you can change the speed of the robot.
+</p><p>Open the file /etc/rc.local with your editor to add the following commands: 
+</p>
+<pre>sudo nano /etc/rc.local
+</pre>
+<p>Add the commands following the comments. Please make sure the line exit 0 is the last line. And then, save the modification and exit. 
+</p>
+<pre>cd /home/pi/AlphaBot/mjpg-streamer/mjpg-streamer-experimental/
+sudo ./start.sh &amp;
+cd /home/pi/AlphaBot/App-Contrl
+sudo python main.py &amp;
+</pre>
+<p>You should connect the Raspberry Pi to the router at every restart. Of course, you can enable the AP function of the RPi wireless network adapter, taking the RPi as sever. For more information about the operation, please refer to the Raspberry Pi tutorial.
+</p>
+<h3><span class="mw-headline" id="Remote_control_via_RPi_Bluetooth">Remote control via RPi Bluetooth</span></h3>
+<p>1)	Upgrade the relative packages of the Bluetooth, and install the depended-upon software.
+</p>
+<pre>sudo apt-get update
+sudo apt-get upgrade -y
+sudo apt-get dist-upgrade -y
+sudo apt-get install pi-bluetooth bluez bluez-firmware blueman -y
+</pre>
+<p>2)	Add the pi user to the Bluetooth group.
+</p>
+<pre>sudo usermod –G Bluetooth –a pi
+</pre>
+<p>3)	Restart the Raspberry Pi.
+</p>
+<pre>sudo reboot
+</pre>
+<p>4)	Start/Add the SPP, and turn on the Bluetooth device.
+</p>
+<pre>sudo nano /etc/systemd/system/dbus-org.bluez.service
+</pre>
+<p>Modify two lines in the following file:
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-16.png" class="image"><img alt="Alphabot2-pi-manual-16.png" src="/w/upload/7/75/Alphabot2-pi-manual-16.png" decoding="async" loading="lazy" width="487" height="279" /></a>
+</p><p>After restarted the RPi, enter the command hciconfig (similar to the command ifconfig) to check the Bluetooth service. 
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-17.png" class="image"><img alt="Alphabot2-pi-manual-17.png" src="/w/upload/0/04/Alphabot2-pi-manual-17.png" decoding="async" loading="lazy" width="504" height="111" /></a>
+</p><p>If the Bluetooth has been working, you will see the device hci0 displayed on the screen. When the Bluetooth does not work, no Bluetooth device can be identified. 
+</p><p>Note: If the line dtoverlay=pi3-miniuart-bt exists in the file /boot/config.txt, it should be commented out. 
+</p><p>5)	Connect to Bluetooth device
+Input the following command to enter the Bluetooth control interface (you can input the command help to check the command list after entered the interface).
+</p>
+<pre>sudo bluetoothctl
+</pre>
+<p>After entered the interface, input the following lines (you can input the command help to check the command list after entered the interface).
+</p>
+<pre>agent on
+default-agent
+</pre>
+<p>Following the command scan on, you can see the physical address of the scanned Bluetooth device, similar to 
+</p>
+<dl><dd>XX:XX:XX:XX:XX:XX.</dd></dl>
+<p><a href="/wiki/File:Alphabot2-pi-manual-18.png" class="image"><img alt="Alphabot2-pi-manual-18.png" src="/w/upload/b/b4/Alphabot2-pi-manual-18.png" decoding="async" loading="lazy" width="456" height="244" /></a>
+</p><p>For Bluetooth pairing, use the following command (In here, XX:XX:XX:XX:XX:XX can be replaced to your device address. For Android mobile phone, you can check the Bluetooth address by Setting-&gt; About phone-&gt; Status information）
+</p>
+<pre>pair XX:XX:XX:XX:XX:XX
+</pre> 
+<p><a href="/wiki/File:Alphabot2-pi-manual-19.png" class="image"><img alt="Alphabot2-pi-manual-19.png" src="/w/upload/6/68/Alphabot2-pi-manual-19.png" decoding="async" loading="lazy" width="385" height="51" /></a>
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-20.png" class="image"><img alt="Alphabot2-pi-manual-20.png" src="/w/upload/f/fe/Alphabot2-pi-manual-20.png" decoding="async" loading="lazy" width="517" height="335" /></a>
+</p><p>When pairing is successful, add the device to the trust list.
+</p>
+<pre>trust XX:XX:XX:XX:XX:XX
+</pre> 
+<p><a href="/wiki/File:Alphabot2-pi-manual-21.png" class="image"><img alt="Alphabot2-pi-manual-21.png" src="/w/upload/0/04/Alphabot2-pi-manual-21.png" decoding="async" loading="lazy" width="368" height="47" /></a>
+</p><p>Next, connect to the device.
+</p>
+<pre>connect XX:XX:XX:XX:XX:XX
+</pre> 
+<p><a href="/wiki/File:Alphabot2-pi-manual-22.png" class="image"><img alt="Alphabot2-pi-manual-22.png" src="/w/upload/1/14/Alphabot2-pi-manual-22.png" decoding="async" loading="lazy" width="488" height="123" /></a>
+</p><p>At last, enter the command quit to exit the interface. After the settings above, as the Bluetooth device is turned on, the Raspberry Pi will automatically connect to it. 
+</p><p>Note: If you are unable to build up the connection with the command line, you can enter the graphic interface to make the connection. 
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-23.png" class="image"><img alt="Alphabot2-pi-manual-23.png" src="/w/upload/1/15/Alphabot2-pi-manual-23.png" decoding="async" loading="lazy" width="448" height="277" /></a>
+</p><p>Click the Bluetooth icon and add new device. 
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-24.png" class="image"><img alt="Alphabot2-pi-manual-24.png" src="/w/upload/b/be/Alphabot2-pi-manual-24.png" decoding="async" loading="lazy" width="368" height="280" /></a>
+</p><p>Select the corresponding Bluetooth device. Please make sure the Bluetooth on the mobile phone should be enable and set to discoverable.
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-25.png" class="image"><img alt="Alphabot2-pi-manual-25.png" src="/w/upload/9/90/Alphabot2-pi-manual-25.png" decoding="async" loading="lazy" width="401" height="150" /></a>
+</p><p>On the RPi, select the option OK for pairing. And at the same time, on the mobile phone, click the option Pair. 
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-26.png" class="image"><img alt="Alphabot2-pi-manual-26.png" src="/w/upload/thumb/c/c3/Alphabot2-pi-manual-26.png/200px-Alphabot2-pi-manual-26.png" decoding="async" loading="lazy" width="200" height="356" srcset="/w/upload/thumb/c/c3/Alphabot2-pi-manual-26.png/300px-Alphabot2-pi-manual-26.png 1.5x, /w/upload/thumb/c/c3/Alphabot2-pi-manual-26.png/400px-Alphabot2-pi-manual-26.png 2x" /></a>
+</p><p>Then, you may see the prompt saying that “Paired successfully, but this device has no services which can be used with Raspberry Pi.” 
+</p><p>Click OK.
+</p><p>Now, the connection has been built up. 
+</p><p>Run the following commands to start the program:
+</p>
+<pre>cd ~/AlphaBot2/Bluetooth-Control
+sudo rfcomm watch hci0 1 python bluetooth.py
+</pre>
+<p>Then, scan the QR code below with your mobile phone, and download the relative APP. (This is the software for controlling the Dual-mode Bluetooth module. If you has installed this software in your Arduino mobile phone, you can skip this step)
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-27.png" class="image"><img alt="Alphabot2-pi-manual-27.png" src="/w/upload/thumb/f/f4/Alphabot2-pi-manual-27.png/300px-Alphabot2-pi-manual-27.png" decoding="async" loading="lazy" width="300" height="300" srcset="/w/upload/f/f4/Alphabot2-pi-manual-27.png 1.5x" /></a><a href="/wiki/File:Alphabot2-pi-manual-28.png" class="image"><img alt="Alphabot2-pi-manual-28.png" src="/w/upload/thumb/8/84/Alphabot2-pi-manual-28.png/300px-Alphabot2-pi-manual-28.png" decoding="async" loading="lazy" width="300" height="300" srcset="/w/upload/8/84/Alphabot2-pi-manual-28.png 1.5x" /></a>
+</p><p>Start the APP, and click the option Scan. (Note: please make sure the Bluetooth on your mobile phone is turned on) Normally, you can see the relative Bluetooth devices in the list. Then, select the option “raspberrypi”. Go to the next page, and select the option Remote control.
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-29.png" class="image"><img alt="Alphabot2-pi-manual-29.png" src="/w/upload/thumb/2/26/Alphabot2-pi-manual-29.png/200px-Alphabot2-pi-manual-29.png" decoding="async" loading="lazy" width="200" height="356" srcset="/w/upload/thumb/2/26/Alphabot2-pi-manual-29.png/300px-Alphabot2-pi-manual-29.png 1.5x, /w/upload/thumb/2/26/Alphabot2-pi-manual-29.png/400px-Alphabot2-pi-manual-29.png 2x" /></a> <a href="/wiki/File:Alphabot2-pi-manual-30.png" class="image"><img alt="Alphabot2-pi-manual-30.png" src="/w/upload/thumb/e/eb/Alphabot2-pi-manual-30.png/200px-Alphabot2-pi-manual-30.png" decoding="async" loading="lazy" width="200" height="356" srcset="/w/upload/thumb/e/eb/Alphabot2-pi-manual-30.png/300px-Alphabot2-pi-manual-30.png 1.5x, /w/upload/thumb/e/eb/Alphabot2-pi-manual-30.png/400px-Alphabot2-pi-manual-30.png 2x" /></a>
+</p><p>If the Bluetooth of the Raspberry PI can not be searched, you can run the following lines to enable the Bluetooth and set it to discoverable.
+</p><p><a href="/wiki/File:Alphabot2-pi-manual-31.png" class="image"><img alt="Alphabot2-pi-manual-31.png" src="/w/upload/6/6e/Alphabot2-pi-manual-31.png" decoding="async" loading="lazy" width="447" height="155" /></a>
+</p>
+<h2><span class="mw-headline" id="Resources">Resources</span></h2>
+<h3><span class="mw-headline" id="Documentation">Documentation</span></h3>
+<ul><li><a href="/wiki/File:Alphabot2-user-manual-en.pdf" title="File:Alphabot2-user-manual-en.pdf">User Manual</a></li>
+<li><a href="/wiki/AlphaBot2_Datasheet" title="AlphaBot2 Datasheet">Datasheets for AlphaBot2</a></li></ul>
+<table class="wikitable">
+<tbody><tr>
+<td><b>AlphaBot2-Base: </b></td>
+<td colspan="3"><a href="/wiki/File:AlphaBot2-Base-Schematic.pdf" title="File:AlphaBot2-Base-Schematic.pdf">Schematic</a>
+</td></tr>
+<tr>
+<td><b>AlphaBot2-Ar: </b></td>
+<td><a href="/wiki/File:AlphaBot2-Ar-Schematic.pdf" title="File:AlphaBot2-Ar-Schematic.pdf">Schematic</a></td>
+<td><a href="/wiki/File:Alphabot2-ar-assembly-diagram-en.pdf" title="File:Alphabot2-ar-assembly-diagram-en.pdf">Assembly diagram</a>
+</td></tr>
+<tr>
+<td><b>AlphaBot2-Pi: </b></td>
+<td><a href="/wiki/File:AlphaBot2-Pi-Schematic.pdf" title="File:AlphaBot2-Pi-Schematic.pdf">Schematic</a></td>
+<td><a href="/wiki/File:Alphabot2-pi-assembly-diagram-en.pdf" title="File:Alphabot2-pi-assembly-diagram-en.pdf">Assembly diagram</a>
+</td></tr>
+<tr>
+<td><b>AlphaBot2-PiZero: </b></td>
+<td><a href="/wiki/File:AlphaBot2-PiZero-Schematic.pdf" title="File:AlphaBot2-PiZero-Schematic.pdf">Schematic</a></td>
+<td><a href="/wiki/File:Alphabot2-pizero-assembly-diagram-en.pdf" title="File:Alphabot2-pizero-assembly-diagram-en.pdf">Assembly diagram</a>
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="Demo">Demo</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/upload/3/39/AlphaBot2-Demo.zip">Demo</a></li>
+<li><a href="/wiki/File:Rpi_ws281x-master.zip" title="File:Rpi ws281x-master.zip">Rpi_ws281x-master</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/upload/7/74/AlphaBot2.tar.gz">Raspberry Pi Demo codes</a></li></ul>
+<h3><span class="mw-headline" id="Software">Software</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/upload/5/56/Putty.zip">PuTTY for serial debugging</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/upload/b/b7/SecureCRT.7z">SecureCRT for serial debugging</a></li>
+<li>Bluetooth Apps: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://itunes.apple.com/us/app/ws-ble/id1163606757?mt-8=">iOS</a>, <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://fir.im/hysk">Android</a></li>
+<li><a href="/wiki/File:AlphaBot_Qt.7z" title="File:AlphaBot Qt.7z">Windows Qt client</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://fir.im/mex4">WiFi video console for Android</a></li></ul>
+<h2><span class="mw-headline" id="Related_Product">Related Product</span></h2>
+<ul><li><a href="/wiki/Dual-mode_Bluetooth" title="Dual-mode Bluetooth">Dual-mode Bluetooth</a></li></ul>
+<h2><span class="mw-headline" id="Support">Support</span></h2>
+<p><br />
+<br />
+</p>
+<div style="background:linear-gradient(to bottom right,#91C942,#7DB036); border-radius:15px; width:100%;min-width:750px;">
+<div style="display:flex;flex-direction: row;align-items: flex-start;">
+<div style="flex:l; font-size:15px; width:70%; margin-top:20px; margin-bottom:20px; margin-right:40px;padding-left:40px;">
+<p style="font-size:20px; font-weight:bold;">
+Technical Support
+</p>
+<p>
+If you need technical support or have any feedback/review, please click the <b>Submit Now</b> button to submit a ticket, Our support team will check and reply to you within 1 to 2 working days. Please be patient as we make every effort to help you to resolve the issue. 
+<br /> 
+Working Time: 9 AM - 6 PM GMT+8 (Monday to Friday)
+</p>
+</div>
+<div style="margin-top:94px;">
+<div id="service" style="display:flex; flex:r; background-color:#393939; color:white; text-align:center; font-size:20px; border-radius:20px;">
+<p><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://service.waveshare.com/">Submit Now</a>
+</p>
+</div>
+</div>
+</div>
+</div></div>
+<!-- 
+NewPP limit report
+Cached time: 20261003154353
+Cache expiry: 0
+Dynamic content: true
+Complications: []
+CPU time usage: 0.276 seconds
+Real time usage: 0.449 seconds
+Preprocessor visited node count: 606/1000000
+Post‐expand include size: 24740/2097152 bytes
+Template argument size: 514/2097152 bytes
+Highest expansion depth: 8/40
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 2937/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   82.067      1 -total
+ 46.01%   37.760      1 Template:Infobox_item
+ 21.82%   17.908      1 Template:AlphaBot2-Pi_Quick_Start
+ 18.04%   14.806      1 Template:Amazon_nolink
+ 15.92%   13.064      1 Template:Amazon
+ 15.47%   12.698      1 Template:Servicebox1
+-->
+</div></div>								<div class="printfooter">
+				Retrieved from "<a dir="ltr" href="https://www.waveshare.com/w/index.php?title=AlphaBot2-Pi&amp;oldid=89124">https://www.waveshare.com/w/index.php?title=AlphaBot2-Pi&amp;oldid=89124</a>"				</div>
+												<div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:Robotics" title="Category:Robotics">Robotics</a></li></ul></div><div id="mw-hidden-catlinks" class="mw-hidden-catlinks mw-hidden-cats-hidden">Hidden category: <ul><li><a href="/wiki/Category:RPi_interface" title="Category:RPi interface">RPi interface</a></li></ul></div></div>												<div class="visualClear"></div>
+							</div>
+			<!-- /bodyContent -->
+		</div>
+						</div>
+				</div>
+			</div>
+			<!-- /content -->
+
+			<!-- sidebar-left -->
+			<div class="sidebar-wrapper sidebar-left-wrapper">
+				<div class="sidebar-container container">
+					<div class="row">
+						<div id="sidebar-left" class="col-md-2 col-md-offset-0">
+							<div id="tweekiTOC"></div>						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /sidebar-left -->
+					<!-- footer -->
+			<div id="footer" role="contentinfo" class="footer container footer-sticky bg-light">
+			<ul id="footer-custom"><li class="dropup"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=AlphaBot2-Pi" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Login / Create Account</a></li></ul><div style="clear:both"></div>			</div>
+			<!-- /footer -->
+		
+<script>
+var fbtFancyBoxOptions = {};
+</script>
+
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgPageParseReport":{"limitreport":{"cputime":"0.276","walltime":"0.449","ppvisitednodes":{"value":606,"limit":1000000},"postexpandincludesize":{"value":24740,"limit":2097152},"templateargumentsize":{"value":514,"limit":2097152},"expansiondepth":{"value":8,"limit":40},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":2937,"limit":5000000},"timingprofile":["100.00%   82.067      1 -total"," 46.01%   37.760      1 Template:Infobox_item"," 21.82%   17.908      1 Template:AlphaBot2-Pi_Quick_Start"," 18.04%   14.806      1 Template:Amazon_nolink"," 15.92%   13.064      1 Template:Amazon"," 15.47%   12.698      1 Template:Servicebox1"]},"cachereport":{"timestamp":"20261003154353","ttl":0,"transientcontent":true}}});mw.config.set({"wgBackendResponseTime":952});});</script>	<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a44d109cbd2e4069',t:'MTc5MTA0MjIzMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

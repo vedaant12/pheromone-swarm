@@ -1,0 +1,14 @@
+{
+  "page": "Method",
+  "sentences": 55,
+  "words": 611,
+  "wordsPerSentence": 11.11,
+  "syllablesPerWord": 1.399,
+  "fleschKincaidGrade": 5.25,
+  "fleschReadingEase": 77.2,
+  "longest": [
+    "To compare with a real radio, we use a simple model: how many bits a robot sends each second, against the radio’s advertised rate, shared with its neighbours and reduced by an efficiency factor.",
+    "The question is simple: if each number in those messages is squeezed to 8 bits, does the chatter fit inside a real robot’s radio?",
+    "The radios come from real robots in the robot catalogue: 17 robots, 12 of which have a published or derived radio bitrate."
+  ]
+}

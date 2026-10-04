@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1' name='viewport'>
+<link rel="icon" type="image/png" href="https://a.pololu-files.com/assets/favicon_32x32-f40058cd34e1fec5906522ec0c9eb39b303192067c0e353a30796e859ce41106.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="https://a.pololu-files.com/assets/favicon_192x192-52532413e1c353491bfa0a2dd977aacf020e8ca4104064094121739bad21c4bf.png" sizes="192x192" />
+<link rel="icon" type="image/png" href="https://a.pololu-files.com/assets/favicon_96x96-fcf7f6d6568f76d479e5ae1822ded335e0bbd75ab7efd0de7e010bb41fd83e41.png" sizes="96x96" />
+<link rel="icon" type="image/png" href="https://a.pololu-files.com/assets/favicon_16x16-13632635dc6dd0e11ba9a38071e8218d26d62e71f8ebafacd9929c3136117372.png" sizes="16x16" />
+<link rel="apple-touch-icon" type="image/png" href="https://a.pololu-files.com/assets/favicon_96x96-fcf7f6d6568f76d479e5ae1822ded335e0bbd75ab7efd0de7e010bb41fd83e41.png" />
+<link crossorigin='anonymous' href='https://a.pololu-files.com/mirror/maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css' integrity='sha256-AIodEDkC8V/bHBkfyxzolUMw57jeQ9CauwhVW6YJ9CA=' media='all' rel='stylesheet'>
+<link crossorigin='anonymous' href='https://a.pololu-files.com/mirror/cdn.jsdelivr.net/jquery.slick/1.6.0/slick.css' integrity='sha256-2RdmDD1veq0y68SwASxtC7hKE+IBoBLjNLzKS59Ghsk=' media='all' rel='stylesheet'>
+<link crossorigin='anonymous' href='https://a.pololu-files.com/mirror/cdn.jsdelivr.net/jquery.slick/1.6.0/slick-theme.css' integrity='sha256-etrwgFLGpqD4oNAFW08ZH9Bzif5ByXK2lXNHKy7LQGo=' media='all' rel='stylesheet'>
+<link rel="stylesheet" crossorigin="anonymous" href="https://a.pololu-files.com/assets/application-6c47e7bbf8b1d7a9273536f8219c3ef577a02e79df7e2ff8ba23d96132a74463.css" media="all" integrity="sha256-BhRmp00yDGd0h0qY3chly5KMMh6pKFhr4dCg9F/+SnM=" />
+<script crossorigin='anonymous' integrity='sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=' src='https://a.pololu-files.com/mirror/code.jquery.com/jquery-1.12.4.min.js'></script>
+<script crossorigin='anonymous' integrity='sha256-4Cr335oZDYg4Di3OwgUOyqSTri0jUm2+7Gf2kH3zp1I=' src='https://a.pololu-files.com/mirror/cdn.jsdelivr.net/jquery.slick/1.6.0/slick.min.js'></script>
+<script crossorigin='anonymous' integrity='sha256-VazP97ZCwtekAsvgPBSUwPFKdrwD3unUfSGVYrahUqU=' src='https://a.pololu-files.com/mirror/code.jquery.com/ui/1.12.1/jquery-ui.min.js'></script>
+<link crossorigin='anonymous' href='https://a.pololu-files.com/mirror/code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css' integrity='sha256-RPilbUJ5F7X6DdeTO6VFZ5vl5rO5MJnmSk4pwhWfV8A' media='all' rel='stylesheet'>
+<script class='braintree-gateway' src='https://js.braintreegateway.com/web/3.88.4/js/client.min.js'></script>
+<script class='braintree-gateway' src='https://js.braintreegateway.com/web/3.88.4/js/hosted-fields.min.js'></script>
+<script src="https://a.pololu-files.com/assets/application-e7b04321302c7b1cd29ca6232c9f00526fecf7e6f46a7ac51612c2f93c60ac63.js" crossorigin="anonymous" integrity="sha256-BU4VCJxbUORyOkyc5zk/oZBh8QNcA9rlggAmD7jCqkE="></script>
+<script type="importmap" data-turbo-track="reload">{
+  "integrity":
+{"https://a.pololu-files.com/assets/application_module-765f0f526c59caa9c9857c01889e68833710c17121ab6f9093f3a0a809af7bd4.js":"sha256-s+WZHcA06TsuXtPz2xeDSGgG6j+QSXvT2ghPYhJLLow=","https://a.pololu-files.com/assets/price_notification-f64b0ae30b1bb595d10d8954f34036fbff24e2c81e1c7a9e581f03692cc149c3.js":"sha256-nL1KwUBafy6EPV1yoK+yXM1O5GODfiG083pcMsXgCxs=","https://a.pololu-files.com/assets/stock_notification-87bb320c31885d5b381c69e4a05013db3f11fb479d693729b0e5de58ae356892.js":"sha256-yqOxxloFhGTJ98f3K+XH50QttcrJOBxnARzUT78kLCc=","https://a.pololu-files.com/assets/email_verification_send_handler-c06bf3ee7010809c6f7e62c9ae106d071a9373dce8c9e6c324c07aeacd069db2.js":"sha256-Rjuw+y6QuyfBGxpXeTICO2/PJRg4iMfzzleu7n7XUz8=","https://a.pololu-files.com/assets/payment_handler-49a20512068cb88565bc275464d6002af52baec06430fbdc9480f530a2c5b9a7.js":"sha256-PmVdEt5BorGjsZxOo7BfGw8aes3BCxnDQvw55paraHo="},
+  "imports": {
+    "application": "https://a.pololu-files.com/assets/application_module-765f0f526c59caa9c9857c01889e68833710c17121ab6f9093f3a0a809af7bd4.js",
+    "price_notification": "https://a.pololu-files.com/assets/price_notification-f64b0ae30b1bb595d10d8954f34036fbff24e2c81e1c7a9e581f03692cc149c3.js",
+    "stock_notification": "https://a.pololu-files.com/assets/stock_notification-87bb320c31885d5b381c69e4a05013db3f11fb479d693729b0e5de58ae356892.js",
+    "email_verification_send_handler": "https://a.pololu-files.com/assets/email_verification_send_handler-c06bf3ee7010809c6f7e62c9ae106d071a9373dce8c9e6c324c07aeacd069db2.js",
+    "payment_handler": "https://a.pololu-files.com/assets/payment_handler-49a20512068cb88565bc275464d6002af52baec06430fbdc9480f530a2c5b9a7.js",
+    "braintree": "https://js.braintreegateway.com/web/dropin/1.46.1/js/dropin.js"
+  }
+}</script>
+
+<script type="module">import "application"</script>
+<script>
+  if(document.domain.indexOf("pololu-files.com") == -1) {
+    $.ajax({
+    url: "https://www.googletagmanager.com/gtag/js?id=G-G4ENPJ5RV1",
+    dataType: "script"
+    });
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-G4ENPJ5RV1");
+  }
+</script>
+
+<link rel="stylesheet" href="https://a.pololu-files.com/assets/print-ac5d562ac93a31ac3e5c942e261bf17032bf5da61b940dea46300fe83f1e72dc.css" media="print" />
+
+<title>Pololu - 3pi+ 32U4 OLED Robot - Standard Edition (30:1 MP Motors), Assembled</title>
+
+<meta name="description" content="The Pololu 3pi+ 32U4 OLED robot is a complete, high-performance mobile platform based on the Arduino-compatible ATmega32U4 MCU.  Its many features include dual quadrature encoders for closed-loop speed or position control, line sensors, front bump sensors, a full IMU (3-axis accelerometer, magnetometer, and gyro), and a graphical OLED display, all packed into a robot that fits in the palm of your hand.  This Standard Edition version is assembled with 30:1 MP 6V Micro Metal Gearmotors, which offer a good combination of speed and controllability." />
+<meta name="keywords" content="Pololu,robotics,robot electronics,robot kits,robot parts,ir beacon,servo controller,motor controller,robot sensors,robot chassis,robot gearboxes,robot tires, ball casters, tamiya parts,elenco kits" />
+<meta property="og:url" content="https://www.pololu.com/product/4975" />
+<meta property="og:title" content="Pololu - 3pi+ 32U4 OLED Robot - Standard Edition (30:1 MP Motors), Assembled" />
+<meta property="og:description" content="The Pololu 3pi+ 32U4 OLED robot is a complete, high-performance mobile platform based on the Arduino-compatible ATmega32U4 MCU.  Its many features include dual quadrature encoders for closed-loop speed or position control, line sensors, front bump sensors, a full IMU (3-axis accelerometer, magnetometer, and gyro), and a graphical OLED display, all packed into a robot that fits in the palm of your hand.  This Standard Edition version is assembled with 30:1 MP 6V Micro Metal Gearmotors, which offer a good combination of speed and controllability." />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="627" />
+<meta property="og:image" content="https://a.pololu-files.com/picture/0J11323.1200x627.jpg?bf2f67dbe8c5a1035409af8b78b78f97" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Pololu" />
+<meta name="twitter:title" content="Pololu - 3pi+ 32U4 OLED Robot - Standard Edition (30:1 MP Motors), Assembled" />
+<meta name="twitter:description" content="The Pololu 3pi+ 32U4 OLED robot is a complete, high-performance mobile platform based on the Arduino-compatible ATmega32U4 MCU.  Its many features include dual quadrature encoders for closed-loop speed or position control, line sensors, front bump sensors, a full IMU (3-axis accelerometer, magnetometer, and gyro), and a graphical OLED display, all packed into a robot that fits in the palm of your hand.  This Standard Edition version is assembled with 30:1 MP 6V Micro Metal Gearmotors, which offer a good combination of speed and controllability." />
+<meta name="twitter:image" content="https://a.pololu-files.com/picture/0J11323.1200x627.jpg?bf2f67dbe8c5a1035409af8b78b78f97" />
+<script class='structured_data' type='application/ld+json'>
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Robot Kits","item":"https://www.pololu.com/category/2/robot-kits"},{"@type":"ListItem","position":2,"name":"3pi Robots and Accessories","item":"https://www.pololu.com/category/76/3pi-robots-and-accessories"},{"@type":"ListItem","position":3,"name":"3pi+ 32U4 OLED Robot","item":"https://www.pololu.com/category/280/3pi-plus-32u4-oled-robot"}]}
+</script>
+<script class='structured_data' type='application/ld+json'>
+{"@context":"https://schema.org","@type":"Product","image":"https://a.pololu-files.com/picture/0J11323.600x480.jpg?bf2f67dbe8c5a1035409af8b78b78f97","name":"3pi+ 32U4 OLED Robot - Standard Edition (30:1 MP Motors), Assembled","description":"The Pololu 3pi+ 32U4 OLED robot is a complete, high-performance mobile platform based on the Arduino-compatible ATmega32U4 MCU.  Its many features include dual quadrature encoders for closed-loop speed or position control, line sensors, front bump sensors, a full IMU (3-axis accelerometer, magnetometer, and gyro), and a graphical OLED display, all packed into a robot that fits in the palm of your hand.  This Standard Edition version is assembled with 30:1 MP 6V Micro Metal Gearmotors, which offer a good combination of speed and controllability.","sku":4975,"brand":"Pololu","offers":{"@type":"Offer","price":"194.95","priceCurrency":"USD","URL":"https://www.pololu.com/product/4975","availability":"InStock"}}
+</script>
+
+<script src="https://a.pololu-files.com/assets/syntaxhighlight-91017fb9868118fd42306075e0164112dd3d3e16331dc462f55ad4497e7fca3d.js" defer="defer"></script>
+</head>
+
+<body class='math_ignore' onload='externalLinksNewWindow(); if(document.onLoadHandler){document.onLoadHandler();}  productInit(&#39;/product/4975&#39;);'>
+
+<div id='main'>
+<h2 id="breadcrumbs"><a href="/category/2/robot-kits">Robot Kits</a> &raquo; <a href="/category/76/3pi-robots-and-accessories">3pi Robots and Accessories</a> &raquo; <a href="/category/280/3pi-plus-32u4-oled-robot">3pi+ 32U4 OLED Robot</a> &raquo;</h2>
+<h1 id="page_title">3pi+ 32U4 OLED Robot - Standard Edition (30:1 MP Motors), Assembled</h1>
+<div data-url='/product/4975' id='contents'>
+<!-- CONTENTS_BEGIN /product/4975 -->
+<div data-javascript-not-loaded-message='&lt;!-- javascript_not_loaded_message --&gt;&lt;strong&gt;Warning:&lt;/strong&gt; Your browser failed to load our JavaScript files, which are required for checkout.  Please check that you are not blocking or disabling our scripts and &lt;a href=&quot;/contact&quot;&gt;contact us&lt;/a&gt; if you are still unable to proceed.' id='javascript_not_loaded_message' style='display:none;'></div>
+<div data-braintree-not-loaded-message='&lt;!-- braintree_not_loaded_message --&gt;&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; Your browser failed to connect to our secure payment processor, Braintree Payments.  You will be unable to enter your credit card information at  the payment step of checkout unless this is fixed.&lt;/p&gt;
+&lt;p&gt;Some things to try:&lt;/p&gt;
+&lt;ul&gt;
+	&lt;li&gt;Check for network problems or things like script blockers that could be blocking &lt;a href=&quot;https://js.braintreegateway.com/web/3.58.0/js/client.min.js&quot;&gt;this file&lt;/a&gt;.&lt;/li&gt;
+	&lt;li&gt;Try completing checkout on a device on a different network, such as a phone with Wi-Fi disabled.&lt;/li&gt;
+	&lt;li&gt;Select the option to pay with PayPal and enter your credit card on their site. (You don&amp;#8217;t need a PayPal account.)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Please &lt;a href=&quot;/contact&quot;&gt;contact us&lt;/a&gt; if you continue to have trouble with checkout!&lt;/p&gt;' id='braintree_not_loaded_message' style='display:none;'></div>
+
+<div class='product_top'><span class='product_top_pictures'>
+<div>
+<a class="noscript-fallback" href="https://a.pololu-files.com/picture/0J11323.1200.jpg?bf2f67dbe8c5a1035409af8b78b78f97"><img alt="" title="Click to zoom" id="main_picture_img" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11323&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11323.98x98.jpg?bf2f67dbe8c5a1035409af8b78b78f97&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11323.600x480.jpg?bf2f67dbe8c5a1035409af8b78b78f97&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11323.1200.jpg?bf2f67dbe8c5a1035409af8b78b78f97&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11327&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, rear view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11327.98x98.jpg?99066cd0e6073e87b62d7068d4d73404&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11327.600x480.jpg?99066cd0e6073e87b62d7068d4d73404&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11327.1200.jpg?99066cd0e6073e87b62d7068d4d73404&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11324&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot fits in the palm of a hand.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11324.98x98.jpg?8c41543cfe6c3adfc2fec5054e1742e0&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11324.600x480.jpg?8c41543cfe6c3adfc2fec5054e1742e0&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11324.1200.jpg?8c41543cfe6c3adfc2fec5054e1742e0&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11340&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot features.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11340.98x98.jpg?9f75a4fc550f7f4dfa954e97060ad5f8&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11340.600x480.jpg?9f75a4fc550f7f4dfa954e97060ad5f8&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11340.1200.jpg?9f75a4fc550f7f4dfa954e97060ad5f8&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11330&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, front view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11330.98x98.jpg?88c6c6f8fea94396cc2a417b326d89a7&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11330.600x480.jpg?88c6c6f8fea94396cc2a417b326d89a7&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11330.1200.jpg?88c6c6f8fea94396cc2a417b326d89a7&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11331&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, side view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11331.98x98.jpg?91aee6b002a73c5cd282b389ec2ef0f3&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11331.600x480.jpg?91aee6b002a73c5cd282b389ec2ef0f3&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11331.1200.jpg?91aee6b002a73c5cd282b389ec2ef0f3&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11332&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, rear view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11332.98x98.jpg?61be4b93495bf641d4cd255c7731aa83&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11332.600x480.jpg?61be4b93495bf641d4cd255c7731aa83&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11332.1200.jpg?61be4b93495bf641d4cd255c7731aa83&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11322&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, top view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11322.98x98.jpg?49c9c3da0c2e85ce13484ccc0cf6c411&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11322.600x480.jpg?49c9c3da0c2e85ce13484ccc0cf6c411&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11322.1200.jpg?49c9c3da0c2e85ce13484ccc0cf6c411&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11333&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, top view with OLED display removed.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11333.98x98.jpg?b32065c75031e71f58a5fafca50a0089&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11333.600x480.jpg?b32065c75031e71f58a5fafca50a0089&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11333.1200.jpg?b32065c75031e71f58a5fafca50a0089&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11334&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, bottom view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11334.98x98.jpg?b9a8aa9e1762e00c455764a5fe77b451&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11334.600x480.jpg?b9a8aa9e1762e00c455764a5fe77b451&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11334.1200.jpg?b9a8aa9e1762e00c455764a5fe77b451&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11335&quot;,&quot;caption&quot;:&quot;\u003cp\u003eThe 3pi+ 32U4 OLED Robot is powered by four AAA batteries (not included).\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11335.98x98.jpg?a7bdf48e2d7ca40d8476e0c68141f662&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11335.600x480.jpg?a7bdf48e2d7ca40d8476e0c68141f662&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11335.1200.jpg?a7bdf48e2d7ca40d8476e0c68141f662&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11336&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, bottom view with battery compartment covers removed.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11336.98x98.jpg?36cd4dbdf1024c5eaddcac6989410bfb&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11336.600x480.jpg?36cd4dbdf1024c5eaddcac6989410bfb&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11336.1200.jpg?36cd4dbdf1024c5eaddcac6989410bfb&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11337&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, bottom view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11337.98x98.jpg?e0d70eea58953708c662394f9f23ba62&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11337.600x480.jpg?e0d70eea58953708c662394f9f23ba62&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11337.1200.jpg?e0d70eea58953708c662394f9f23ba62&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11338&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, bottom view with batteries installed (batteries not included).\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11338.98x98.jpg?cce19fda2dd60fcab2e8eeea73bd4065&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11338.600x480.jpg?cce19fda2dd60fcab2e8eeea73bd4065&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11338.1200.jpg?cce19fda2dd60fcab2e8eeea73bd4065&quot;,&quot;longest_side&quot;:1200},{&quot;id&quot;:&quot;0J11339&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, bottom view showing the insides of the battery compartments.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11339.98x98.jpg?0f6aef0c58028002e212cc0ea7b6c63b&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11339.600x480.jpg?0f6aef0c58028002e212cc0ea7b6c63b&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11339.1200.jpg?0f6aef0c58028002e212cc0ea7b6c63b&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11323" data-picture-longest-side="1200" data-gallery-id="main-pictures" src="https://a.pololu-files.com/picture/0J11323.600x480.jpg?bf2f67dbe8c5a1035409af8b78b78f97" /></a>
+<div id='related_pictures_gallery'></div>
+</div>
+
+</span><span class='order_form_section'>
+<div class='order_form_with_price_notification'>
+<form action='/cart/add' data-product-id='4975' data-product-ui='short_order_form' enctype='multipart/form-data' method='post'>
+<fieldset class='hidden'>
+<input type="hidden" name="session_id" value="34b6b9fc6b17d629b846b4bdacc33a12" />
+<input name='product[id]' type='hidden' value='4975'>
+</fieldset>
+<div>
+<div>
+<span data-product-ui='short_order_form_on_sale' style='display: none'></span>
+<span class='message_positive' data-product-ui='short_order_form_new' style='display: none'>
+<!-- product_recently_added_to_website -->New!
+</span>
+</div>
+<table class='part_number_and_stock text_left'>
+<tr>
+<td class='part_number' style='white-space: nowrap'>
+<span class='label'>Pololu item #:</span>
+<span class='value'>4975</span>
+</td>
+<td class="td_right" data-product-ui="order_form_stock"><span></span></td>
+</tr>
+<tr>
+<td style='white-space: nowrap'>
+<span class='label'>Brand:</span>
+<span class='value'><a href="/brands/pololu">Pololu</a></span>
+</td>
+<td class='td_right'>
+<a data-lightbox-link="true" data-lightbox-height="25rem" data-lightbox-width="34rem" href="/product/4975/supply-outlook">supply outlook</a>
+</td>
+</tr>
+<tr>
+<td colspan='2'>
+<div class='stock-notification-display-div'>
+<div class='stock-notification-label-and-button-div' data-available-stock='106' data-product-id='0J4975'>
+<span class='label'>
+</span>
+<button class='enable-stock-notification-button btn-small btn-link' data-logged-in='false' type='button'>
+Get stock notification
+</button>
+<a class="fa fa-question-circle" data-lightbox-link="true" data-lightbox-height="21rem" data-lightbox-width="27rem" href="/ordering/stock-notifications"></a>
+</div>
+</div>
+
+<tr>
+<td colspan='2'>
+<div class='stock-notification-form-div' style='display: none;'>
+<hr>
+<div class='spaced-row'>
+<div>
+<label>Notify me when stock is at least</label>
+<input class='stock_quantity' name='wishlist_product[notify_stock_quantity]' size='2' type='text'>
+</div>
+<button class='disable-stock-notification-button btn-small btn-link' style='display: none; margin-left: 8px;' type='button'>Cancel</button>
+</div>
+<div>
+<label>Optional: desired quantity</label>
+<input class='desired_quantity' name='wishlist_product[quantity_desired]' size='2' type='text'>
+</div>
+<div class='spaced-row'>
+<div>
+<button class='remove-stock-notification-button btn-small btn-red' type='button'>Remove</button>
+</div>
+<button class='save-stock-notification-button btn-small btn-green' type='button'>Save</button>
+</div>
+<hr>
+</div>
+
+</td>
+</tr>
+
+</td>
+</tr>
+<tr>
+<td colspan='2'>
+<span class='label'>Status:</span>
+<span class='value'>Active and Preferred&nbsp;<a class="fa fa-question-circle" data-lightbox-link="true" data-lightbox-height="21rem" data-lightbox-width="27rem" href="/product-status-overview"></a></span>
+</td>
+</tr>
+<tr>
+<td>
+<a title="RoHS 3 compliant" data-lightbox-link="true" data-lightbox-height="17rem" data-lightbox-width="25rem" href="/compliance/rohs3-compliant"><img style="width: 76px; height: 16px; min-width: 76px;" alt="RoHS 3 compliant" src="https://a.pololu-files.com/assets/rohs3_compliant_yes-cde9d1a22538fcb174660dfa52f6fb93f93fcdfcf99e282ad9cf792ffa8f3124.png" /></a>
+</td>
+<td class='td_right'></td>
+</tr>
+<tr class='free_shipping_info' style='display: none'>
+<td colspan='2'>
+<a class="shipping_info_popup_link " title="Free shipping in USA" data-lightbox-link="true" data-lightbox-height="17rem" data-lightbox-width="25rem" href="/ordering/free-shipping-usa"><img style="width: 16px; height: 11px; min-width: 16px;" alt="" src="https://a.pololu-files.com/assets/free_shipping_usa-c0a51b220e67634aa1100ce8e9f7aa1dbf1121f585614e537db6b074f79fdadd.png" /></a>&nbsp;Free shipping in USA&nbsp;<a class="shipping_info_popup_link " title="Free shipping in USA" data-lightbox-link="true" data-lightbox-height="17rem" data-lightbox-width="25rem" href="/ordering/free-shipping-usa"><span class="fa fa-question-circle" /></a>
+</td>
+</tr>
+
+</table>
+
+
+</div>
+<hr>
+<table class='pricing'>
+<tr>
+<th>
+Price break
+</th>
+<th>
+Unit price (US$)
+</th>
+</tr>
+<tr>
+<td>
+1
+</td>
+<td class=''>
+194.95
+</td>
+</tr>
+<tr>
+<td>
+5
+</td>
+<td class=''>
+179.35
+</td>
+</tr>
+<tr>
+<td>
+25
+</td>
+<td class=''>
+165.01
+</td>
+</tr>
+</table>
+<hr>
+
+<table class='add_to_cart'>
+<tr>
+<td class='add_to_cart'>
+<label for='product_quantity'>Quantity:</label>
+<input id='product_quantity' name='product[quantity]' size='2' type='text' value='1'>
+<br>
+<span class='allow_backorders'><!-- allow_backorders --><a href="/ordering#backorders">backorders</a> allowed</span>
+</td>
+<td class='td_right'>
+<div>
+<button alt="Add to cart" name="submit" value="add_to_cart" title="Adds 3pi+ 32U4 OLED Robot - Standard Edition (30:1 MP Motors), Assembled to your cart." data-add-to-cart="true" data-freeze-cart="false" class="btn-medium btn-green">Add to cart</button><br/>
+<button alt="Add to list" name="submit" value="add_to_list" title="Adds 3pi+ 32U4 OLED Robot - Standard Edition (30:1 MP Motors), Assembled to your list." class="btn-small btn-link">Add to list</button>
+</div>
+</td>
+
+</tr>
+</table>
+</form>
+<div>
+<div class='price-notification-container'>
+<div class='price-notification-display-div' style='display: flex; align-items: center;
+margin-top: 0.3em; margin-bottom: 0.3em;'>
+<span class='label price-notification-label'>
+</span>
+<span class='right-span'>
+<button class='enable-price-notification-button btn-small btn-link' data-logged-in='false' type='button'>
+Get price notification
+</button>
+<a class="fa fa-question-circle" data-lightbox-link="true" data-lightbox-height="21rem" data-lightbox-width="27rem" href="/ordering/price-change-notifications"></a>
+</span>
+</div>
+<div class='price-notification-form-div' style='display: none;'>
+<form action='https://www.pololu.com/wishlist_product/set_price_notification' enctype='multipart/form-data' method='post' style='width: 100%'>
+<input type="hidden" name="wishlist_product[id]" id="wishlist_product_id" autocomplete="off" />
+<input type="hidden" name="product_id" id="product_id" value="0J4975" autocomplete="off" />
+<input type="hidden" name="session_id" value="34b6b9fc6b17d629b846b4bdacc33a12" />
+<hr>
+<div class='spaced-row'>
+<label>Notify me</label>
+<button class='disable-price-notification-button btn-small btn-link' type='button'>Cancel</button>
+</div>
+<div class='align-center indent-radio'>
+<input checked class='notify-any-price-change' id='notify-any-price-change' name='wishlist_product[price_notification]' type='radio' value='notify-any-price-change'>
+<label for='notify-any-price-change'>&nbspon any price change</label>
+</div>
+<div class='align-center indent-radio'>
+<input class='notify-any-price-drop' id='notify-any-price-drop' name='wishlist_product[price_notification]' type='radio' value='notify-any-price-drop'>
+<label for='notify-any-price-drop'>&nbspon any price drop</label>
+</div>
+<div class='align-center indent-radio'>
+<input class='notify-at-target-price' id='notify-at-target-price' name='wishlist_product[price_notification]' type='radio' value='notify-at-target-price'>
+<label for='notify-at-target-price'>&nbspat or below $</label>
+<input class='target-price' name='wishlist_product[target_price]' placeholder='price' size='3' type='text' value=''>
+<label for='notify-at-target-price'>&nbspat qty&nbsp</label>
+<input class='quantity' name='wishlist_product[target_quantity]' placeholder='qty' size='2' type='text' value=''>
+</div>
+<div class='spaced-row'>
+<div>
+</div>
+<button class='save-price-notification-button btn-small btn-green' type='submit'>Save</button>
+</div>
+</form>
+</div>
+
+</div>
+</div>
+</div>
+<script type='module'>
+import {PriceNotification} from 'price_notification'
+new PriceNotification();
+import {StockNotification} from 'stock_notification'
+new StockNotification();
+</script>
+
+</span>
+<div id='short_description'>
+<p>The Pololu 3pi+ 32U4 OLED robot is a complete, high-performance mobile platform based on the Arduino-compatible ATmega32U4 MCU.  Its many features include dual quadrature encoders for closed-loop speed or position control, line sensors, front bump sensors, a full IMU (3-axis accelerometer, magnetometer, and gyro), and a graphical OLED display, all packed into a robot that fits in the palm of your hand.  This <strong>Standard Edition</strong> version is assembled with 30:1 MP 6V Micro Metal Gearmotors, which offer a good combination of speed and controllability.</p>
+
+</div>
+<p>Alternatives available with variations in these parameter(s):
+<a class="select_by_specification_link" data-lightbox-link="true" data-lightbox-height="20rem" data-lightbox-width="50rem" href="/catalog/select-by-specification?parameters=0J154%2C0J203&amp;product=4975&amp;products=4974"><span class='select_by_specification_parameter'>version</span> <span class='select_by_specification_parameter'>assembled</span>
+<span class="select_by_specification_main_link">Select variant&#8230;</span>
+</a></p><p class='compare_link'>
+<span class="compare"><a href="/search/compare/280"><img alt="" src="https://a.pololu-files.com/assets/compare-cd658e4a1effbb8bf041401c86b9bef3949f6946b740d13b04703d381ec5594b.png" /></a><a title="Compare all products in 3pi+ 32U4 OLED Robot" href="/search/compare/280">Compare all products in 3pi+ 32U4 OLED Robot</a></span> or <span class="compare"><a href="/search/compare/4"><img alt="" src="https://a.pololu-files.com/assets/compare-cd658e4a1effbb8bf041401c86b9bef3949f6946b740d13b04703d381ec5594b.png" /></a><a title="Compare all products in Robot Kits without Soldering" href="/search/compare/4">Robot Kits without Soldering</a></span>.
+</p></div>
+
+<a name="tabs"></a><table class="tabs"><tr><td>&nbsp;</td><th class="selected "><span id="name">Description</span></th><td>&nbsp;</td><th class=""><a onclick="saveScrollPosition(&#39;/product/4975/specs&#39;);" href="/product/4975/specs"><span id="name">Specs</span> <span id="count">(10)</span></a></th><td>&nbsp;</td><th class=""><a onclick="saveScrollPosition(&#39;/product/4975/pictures&#39;);" href="/product/4975/pictures"><span id="name">Pictures</span> <span id="count">(15)</span></a></th><td>&nbsp;</td><th class=""><a onclick="saveScrollPosition(&#39;/product/4975/resources&#39;);" href="/product/4975/resources"><span id="name">Resources</span> <span id="count">(13)</span></a></th><td>&nbsp;</td><th class="empty"><span id="name">FAQs</span> <span id="count">(0)</span></th><td>&nbsp;</td><th class=""><a onclick="saveScrollPosition(&#39;/product/4975/blog&#39;);" href="/product/4975/blog"><span id="name">On the blog</span> <span id="count">(2)</span></a></th><td>&nbsp;</td><th class=""><a onclick="saveScrollPosition(&#39;/product/4975/distributors&#39;);" href="/product/4975/distributors"><span id="name">Distributors</span> <span id="count">(55)</span></a></th><td class="last">&nbsp;</td></tr></table><div class="tab_page"><h2>Overview</h2>
+<p>The 3pi+ 32U4 OLED is a versatile, high-performance, user-programmable robot that measures just 9.7&nbsp;cm (3.8″) in diameter.  At its heart is an ATmega32U4 AVR microcontroller from Microchip (formerly Atmel), and like our <a href="/category/149/a-star-programmable-controllers">A-Star 32U4 programmable controllers</a>, the 3pi+ 32U4 features a USB interface and ships preloaded with an Arduino-compatible bootloader, so all you need to program it is a <a href="/product/2072">USB A to Micro-B cable</a> (not included).  A software add-on is available that makes it easy to program the robot from the Arduino environment, and we have Arduino libraries and example sketches to help get you started.  For advanced users who want to customize or enhance their robots with additional peripherals, the robot&#8217;s power rails, power system controls, and microcontroller&#8217;s I/O lines can be accessed via several 0.1″-pitch expansion ports.</p>
+<table class="side_by_side_pics">
+	<tr>
+		<td><table class="picture_with_caption right"><tr><td style="max-width: 220px"><a href="https://a.pololu-files.com/picture/0J11330.1200.jpg?88c6c6f8fea94396cc2a417b326d89a7" class="noscript-fallback"><img alt="" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11330&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, front view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11330.98x98.jpg?88c6c6f8fea94396cc2a417b326d89a7&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11330.600x480.jpg?88c6c6f8fea94396cc2a417b326d89a7&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11330.1200.jpg?88c6c6f8fea94396cc2a417b326d89a7&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11330" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11330.220.jpg?88c6c6f8fea94396cc2a417b326d89a7" /></a></td></tr><tr><th style="max-width: 220px"><p>3pi+ 32U4 OLED Robot, front view.</p></th></tr></table></td>
+		<td><table class="picture_with_caption right"><tr><td style="max-width: 220px"><a href="https://a.pololu-files.com/picture/0J11331.1200.jpg?91aee6b002a73c5cd282b389ec2ef0f3" class="noscript-fallback"><img alt="" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11331&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, side view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11331.98x98.jpg?91aee6b002a73c5cd282b389ec2ef0f3&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11331.600x480.jpg?91aee6b002a73c5cd282b389ec2ef0f3&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11331.1200.jpg?91aee6b002a73c5cd282b389ec2ef0f3&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11331" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11331.220.jpg?91aee6b002a73c5cd282b389ec2ef0f3" /></a></td></tr><tr><th style="max-width: 220px"><p>3pi+ 32U4 OLED Robot, side view.</p></th></tr></table></td>
+		<td><table class="picture_with_caption right"><tr><td style="max-width: 220px"><a href="https://a.pololu-files.com/picture/0J11332.1200.jpg?61be4b93495bf641d4cd255c7731aa83" class="noscript-fallback"><img alt="" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11332&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, rear view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11332.98x98.jpg?61be4b93495bf641d4cd255c7731aa83&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11332.600x480.jpg?61be4b93495bf641d4cd255c7731aa83&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11332.1200.jpg?61be4b93495bf641d4cd255c7731aa83&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11332" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11332.220.jpg?61be4b93495bf641d4cd255c7731aa83" /></a></td></tr><tr><th style="max-width: 220px"><p>3pi+ 32U4 OLED Robot, rear view.</p></th></tr></table></td>
+	</tr>
+</table>
+<p>The 3pi+ (or 3&#120587;+) features two H-bridge motor drivers and a variety of integrated sensors, including a pair of quadrature encoders for closed-loop motor control, a complete inertial measurement unit (3-axis accelerometer, gyro, and magnetometer), five downward-facing reflectance sensors for line-following or edge-detection, and left and right bump sensors along the front face of the robot. Three on-board pushbuttons offer a convenient interface for user input, and a 128×64 graphical OLED display, buzzer, and indicator LEDs allow the robot to provide feedback.</p>
+<table class="picture_with_caption center wide"><tr><td><a href="https://a.pololu-files.com/picture/0J11328.1200.jpg?5867ef118090c257a4f4f00b3bc8ad76" class="noscript-fallback"><img alt="" class="wide zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11328&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot features, top view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11328.98x98.jpg?5867ef118090c257a4f4f00b3bc8ad76&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11328.600x480.jpg?5867ef118090c257a4f4f00b3bc8ad76&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11328.1200.jpg?5867ef118090c257a4f4f00b3bc8ad76&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11328" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11328.700.jpg?5867ef118090c257a4f4f00b3bc8ad76" /></a></td><p></tr></table>
+<table class="picture_with_caption center wide"><tr><td><a href="https://a.pololu-files.com/picture/0J11329.1200.jpg?e655a585de9415febca05812f87533cb" class="noscript-fallback"><img alt="" class="wide zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11329&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot features, bottom view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11329.98x98.jpg?e655a585de9415febca05812f87533cb&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11329.600x480.jpg?e655a585de9415febca05812f87533cb&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11329.1200.jpg?e655a585de9415febca05812f87533cb&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11329" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11329.700.jpg?e655a585de9415febca05812f87533cb" /></a></td></tr></table></p>
+<div class="center"><div class="video video_16_9"><div>
+<iframe id="ytplayer" type="text/html" src="https://www.youtube.com/embed/OLoACzP87h0?fs-1&rel=0&wmode=transparent" frameborder="0" allowfullscreen="1"></iframe>
+</div></div></div><p></br></p>
+<p>The robot also features a unique power system that runs the motors at a constant 8&nbsp;V independent of the battery charge level, so the speed of the motors does not vary with the battery voltage.</p>
+<p>The 3pi+ 32U4 OLED robot is available as a kit or fully assembled with three different motor options:</p>
+<table style="line-height:100%; text-align: right;" class="reference">
+	<tr style="line-height: 150%;">
+		<th>3pi+ 32U4 OLED Version</th>
+		<th>Products</th>
+		<th>Micro Metal Gearmotor</th>
+		<th>Top Speed</th>
+		<th>Comments</th>
+	</tr>
+	<tr>
+		<th>Standard Edition</th>
+		<td style="text-align:center;"><a href="/product/4975">assembled</a> or&nbsp;<a href="/product/4978">kit</a></td>
+		<td style="text-align:center;"><a href="/product/2378">30:1 MP 6V</a></td>
+		<td>1.5&nbsp;m/s</td>
+		<td style="text-align:left;">good combination of speed and controllability</td>
+	</tr>
+	<tr>
+		<th>Turtle Edition</th>
+		<td style="text-align:center;"><a href="/product/4976">assembled</a> or&nbsp;<a href="/product/4979">kit</a></td>
+		<td style="text-align:center;"><a href="/product/2209">75:1 LP 6V</a></td>
+		<td>0.4&nbsp;m/s</td>
+		<td style="text-align:left;">longest battery life, easiest to control, good for swarm robots or introductory robotics courses</td>
+	</tr>
+	<tr>
+		<th>Hyper Edition</th>
+		<td style="text-align:center;"><a href="/product/4974">assembled</a> or&nbsp;<a href="/product/4977">kit</a></td>
+		<td style="text-align:center;"><a href="/product/4787">15:1 HPCB 6V</a></td>
+		<td>~4&nbsp;m/s</td>
+		<td style="text-align:left;"><strong>very fast and difficult to control, easy to damage</strong>; only recommended for advanced users</td>
+	</tr>
+</table>
+<p>For those who would prefer to use <a href="/category/141/micro-metal-gearmotors-with-extended-motor-shafts">different motors</a> than these versions above, the <a href="/product/3725">3pi+ chassis</a> and <a href="/product/4973">3pi+ 32U4 OLED control board</a> are available separately and can be combined with a pair of motors to make a custom kit.</p>
+<p class="note"><strong>March 2024 update:</strong> We are transitioning the OLED displays from units with blue PCBs to functionally identical versions with black PCBs.  Some of the pictures and videos on our website still show the original blue displays.</p>
+<h3>What else you will need</h3>
+<ul>
+	<li>four <a href="/product/1002">AAA batteries</a>: the 3pi+ robot works with both alkaline and NiMH batteries, though we recommend rechargeable NiMH cells</li>
+	<li>a <a href="/product/2072">USB A to Micro-B cable</a> to connect the robot to your computer for programming and debugging</li>
+</ul>
+<h3>Assembling the kit version</h3>
+<div class="center"><div class="video video_16_9"><div>
+<iframe id="ytplayer" type="text/html" src="https://www.youtube.com/embed/D6UmjlBW8Ns?fs-1&rel=0&wmode=transparent" frameborder="0" allowfullscreen="1"></iframe>
+</div></div></div>
+<h2>
+Details for item #4975
+</h2>
+<p>This product is the assembled <strong>Standard Edition</strong> of the 3pi+ 32U4 Robot.</p>
+<table class="side_by_side_pics">
+	<tr>
+		<td><table class="picture_with_caption center"><tr><td><a href="https://a.pololu-files.com/picture/0J11323.1200.jpg?bf2f67dbe8c5a1035409af8b78b78f97" class="noscript-fallback"><img alt="" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11323&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11323.98x98.jpg?bf2f67dbe8c5a1035409af8b78b78f97&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11323.600x480.jpg?bf2f67dbe8c5a1035409af8b78b78f97&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11323.1200.jpg?bf2f67dbe8c5a1035409af8b78b78f97&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11323" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11323.300.jpg?bf2f67dbe8c5a1035409af8b78b78f97" /></a></td></tr></table></td>
+		<td><table class="picture_with_caption center"><tr><td><a href="https://a.pololu-files.com/picture/0J11327.1200.jpg?99066cd0e6073e87b62d7068d4d73404" class="noscript-fallback"><img alt="" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11327&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, rear view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11327.98x98.jpg?99066cd0e6073e87b62d7068d4d73404&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11327.600x480.jpg?99066cd0e6073e87b62d7068d4d73404&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11327.1200.jpg?99066cd0e6073e87b62d7068d4d73404&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11327" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11327.300.jpg?99066cd0e6073e87b62d7068d4d73404" /></a></td></tr></table></td>
+	</tr>
+</table>
+<p class="note">This is a newer <strong>3pi+ 32U4 OLED</strong> Robot with a graphical OLED display. For its original version counterpart with an LCD, see the <a href="/product/3737">3pi+ 32U4 Robot &#8211; Standard Edition (30:1 MP Motors), Assembled</a>.</p>
+<h3>3pi+ 32U4 versions</h3>
+<p>The original version of the 3pi+ 32U4 includes an <a href="/product/356">8×2 character LCD</a>, while this newer <strong>3pi+ 32U4 OLED</strong> incorporates a <a href="/product/3761">graphical OLED display</a> instead. The name &#8220;3pi+ 32U4&#8221; can generally be used to refer to both the original (LCD) and OLED versions, and the documentation in our updated <a href="/docs/0J83">user&#8217;s guide</a> covers both versions.</p>
+<p>Our Arduino library for the 3pi+ 32U4 generally allows code written for the LCD version to work on the OLED version with minimal changes (and the reverse is also true as long as your code does not make use of the OLED&#8217;s graphical capabilities).</p>
+<table class="side_by_side_pics">
+	<tr>
+		<td><table class="picture_with_caption center"><tr><td style="max-width: 275px"><a href="https://a.pololu-files.com/picture/0J11033.1200.jpg?f32f55516eeb301ddf94bf25ae185923" class="noscript-fallback"><img alt="" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11033&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 Robot, top view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11033.98x98.jpg?f32f55516eeb301ddf94bf25ae185923&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11033.600x480.jpg?f32f55516eeb301ddf94bf25ae185923&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11033.1200.jpg?f32f55516eeb301ddf94bf25ae185923&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11033" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11033.275.jpg?f32f55516eeb301ddf94bf25ae185923" /></a></td></tr><tr><th style="max-width: 275px"><p>3pi+ 32U4 Robot, top view.</p></th></tr></table></td>
+		<td><table class="picture_with_caption center"><tr><td style="max-width: 275px"><a href="https://a.pololu-files.com/picture/0J11322.1200.jpg?49c9c3da0c2e85ce13484ccc0cf6c411" class="noscript-fallback"><img alt="" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J11322&quot;,&quot;caption&quot;:&quot;\u003cp\u003e3pi+ 32U4 OLED Robot, top view.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J11322.98x98.jpg?49c9c3da0c2e85ce13484ccc0cf6c411&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J11322.600x480.jpg?49c9c3da0c2e85ce13484ccc0cf6c411&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J11322.1200.jpg?49c9c3da0c2e85ce13484ccc0cf6c411&quot;,&quot;longest_side&quot;:1200}]" data-picture-id="0J11322" data-picture-longest_side="1200" src="https://a.pololu-files.com/picture/0J11322.275.jpg?49c9c3da0c2e85ce13484ccc0cf6c411" /></a></td></tr><tr><th style="max-width: 275px"><p>3pi+ 32U4 OLED Robot, top view.</p></th></tr></table></td>
+	</tr>
+</table>
+<h3>Comparison with the original 3pi</h3>
+<table class="picture_with_caption right"><tr><td style="max-width: 250px"><a href="https://a.pololu-files.com/picture/0J2415.1200.jpg?4f523fc7b561d69b453a7f38c8446991" class="noscript-fallback"><img alt="" class="zoomable" data-gallery-pictures="[{&quot;id&quot;:&quot;0J2415&quot;,&quot;caption&quot;:&quot;\u003cp\u003eOriginal Pololu 3pi robot.\u003c/p\u003e&quot;,&quot;url_tiny&quot;:&quot;https://a.pololu-files.com/picture/0J2415.98x98.jpg?4f523fc7b561d69b453a7f38c8446991&quot;,&quot;url_medium&quot;:&quot;https://a.pololu-files.com/picture/0J2415.600x480.jpg?4f523fc7b561d69b453a7f38c8446991&quot;,&quot;url_full&quot;:&quot;https://a.pololu-files.com/picture/0J2415.1200.jpg?4f523fc7b561d69b453a7f38c8446991&quot;,&quot;longest_side&quot;:800}]" data-picture-id="0J2415" data-picture-longest_side="800" src="https://a.pololu-files.com/picture/0J2415.250.jpg?4f523fc7b561d69b453a7f38c8446991" /></a></td><p></tr><tr><th style="max-width: 250px"><p>Original Pololu 3pi robot.</p></th></tr></table></p>
+<p>The 3pi+ 32U4 OLED offers many major improvements over the <a href="/product/975">original 3pi</a>, including:</p>
+<ul>
+	<li>ATmega32U4 microcontroller with Arduino-compatible bootloader can be programmed directly through a USB connection</li>
+	<li>Quadrature encoders on both motors for closed-loop position and speed control</li>
+	<li>Graphical OLED display</li>
+	<li>Full 9-axis IMU (three-axis gyro, accelerometer, and compass)</li>
+	<li>Bottom-loading battery holders keep batteries accessible even if additional levels are added</li>
+	<li>Full wrap-around bumper to protect electronics from collisions</li>
+	<li>Two bump sensors on the front</li>
+</ul>
+<p>The 3pi+ 32U4 uses a different microcontroller with different pin mappings compared to the older 3pi, and some of the software library interfaces are different, so programs written for the original 3pi will not work on the 3pi+ 32U4 without modification.</p>
+
+</div>
+
+
+<div id="small_related_items"><div><h2>Related products</h2>
+<div>
+<table class='linkable_item_list'>
+<tr>
+<td class='img'>
+<a href="/product/3725"><img alt="" src="https://a.pololu-files.com/picture/0J11047.50x40.jpg?b9883e17785885c130e08d95e9b8eb2a" /></a>
+</td>
+<td><a href="/product/3725">3pi+ Chassis Kit (No Motors or Electronics)</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4976"><img alt="" src="https://a.pololu-files.com/picture/0J11323.50x40.jpg?bf2f67dbe8c5a1035409af8b78b78f97" /></a>
+</td>
+<td><a href="/product/4976">3pi+ 32U4 OLED Robot - Turtle Edition (75:1 LP Motors), Assembled</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4974"><img alt="" src="https://a.pololu-files.com/picture/0J11323.50x40.jpg?bf2f67dbe8c5a1035409af8b78b78f97" /></a>
+</td>
+<td><a href="/product/4974">3pi+ 32U4 OLED Robot - Hyper Edition (15:1 HPCB Motors), Assembled</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4978"><img alt="" src="https://a.pololu-files.com/picture/0J11342.50x40.jpg?34ac925a9d6e599ae92a722ff877e959" /></a>
+</td>
+<td><a href="/product/4978">3pi+ 32U4 OLED Robot Kit with 30:1 MP Motors (Standard Edition Kit)</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4979"><img alt="" src="https://a.pololu-files.com/picture/0J11342.50x40.jpg?34ac925a9d6e599ae92a722ff877e959" /></a>
+</td>
+<td><a href="/product/4979">3pi+ 32U4 OLED Robot Kit with 75:1 LP Motors (Turtle Edition Kit)</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4977"><img alt="" src="https://a.pololu-files.com/picture/0J11341.50x40.jpg?0d5347edf24baa49bcfb8bb7c1be9fef" /></a>
+</td>
+<td><a href="/product/4977">3pi+ 32U4 OLED Robot Kit with 15:1 HPCB Motors (Hyper Edition Kit)</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/2072"><img alt="" src="https://a.pololu-files.com/picture/0J5632.50x40.jpg?4c1f5d96ba38eafb579441136a97ed19" /></a>
+</td>
+<td><a href="/product/2072">Thin (2mm) USB Cable A to Micro-B, 6 ft, Low/Full-Speed Only</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/1002"><img alt="" src="https://a.pololu-files.com/picture/0J3189.50x40.jpg?e639d70dc884fad2d2f85e548fabcd5f" /></a>
+</td>
+<td><a href="/product/1002">Rechargeable NiMH AAA Battery: 1.2 V, 900 mAh, 1 cell</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4973"><img alt="" src="https://a.pololu-files.com/picture/0J11317.50x40.jpg?1395a07a5b72258a15cf453c2333fd7a" /></a>
+</td>
+<td><a href="/product/4973">3pi+ 32U4 OLED Control Board</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/1088"><img alt="" src="https://a.pololu-files.com/picture/0J10441.50x40.jpg?fcc74d4cbfe1a59b16edefdfa4397652" /></a>
+</td>
+<td><a href="/product/1088">Pololu Wheel 32×7mm Pair - White</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/1087"><img alt="" src="https://a.pololu-files.com/picture/0J10440.50x40.jpg?44318cdc8b5116945880482c26aa817c" /></a>
+</td>
+<td><a href="/product/1087">Pololu Wheel 32×7mm Pair - Black</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/3407"><img alt="" src="https://a.pololu-files.com/picture/0J10185.50x40.jpg?127e91da5ec07aa3572d0ae5124ba428" /></a>
+</td>
+<td><a href="/product/3407">Silicone Tire Pair for 32×7mm Pololu Wheels</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/957"><img alt="" src="https://a.pololu-files.com/picture/0J9823.50x40.jpg?d3bbfa55080d7c0675461b3df63be60b" /></a>
+</td>
+<td><a href="/product/957">Replacement 3pi Ball Caster with 1/2″ Plastic Ball</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/3761"><img alt="" src="https://a.pololu-files.com/picture/0J12448.50x40.jpg?17fa325466097d60ba59d179b6df36e8" /></a>
+</td>
+<td><a href="/product/3761">Graphical OLED Display: 128x64, 1.3&quot;, White Pixels, SPI, Black PCB</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/2378"><img alt="" src="https://a.pololu-files.com/picture/0J12478.50x40.jpg?567e81f6f9e0f794ac70fd41793e2f13" /></a>
+</td>
+<td><a href="/product/2378">30:1 Micro Metal Gearmotor MP 6V with Extended Motor Shaft</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/2209"><img alt="" src="https://a.pololu-files.com/picture/0J12478.50x40.jpg?567e81f6f9e0f794ac70fd41793e2f13" /></a>
+</td>
+<td><a href="/product/2209">75:1 Micro Metal Gearmotor LP 6V with Extended Motor Shaft</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4787"><img alt="" src="https://a.pololu-files.com/picture/0J6830.50x40.jpg?3a4674227a0cec37acfd2d30f3f091b1" /></a>
+</td>
+<td><a href="/product/4787">15:1 Micro Metal Gearmotor HPCB 6V with Extended Motor Shaft</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/3117"><img alt="" src="https://a.pololu-files.com/picture/0J6664.50x40.jpg?21d48e6f85a306fb87c8f4dc2bd66510" /></a>
+</td>
+<td><a href="/product/3117">A-Star 32U4 Robot Controller LV with Raspberry Pi Bridge</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/3119"><img alt="" src="https://a.pololu-files.com/picture/0J7080.50x40.jpg?dc92d4918338366e8030cc75c59476ab" /></a>
+</td>
+<td><a href="/product/3119">A-Star 32U4 Robot Controller SV with Raspberry Pi Bridge</a></td>
+</tr>
+</table>
+</div>
+</div><div><h2>Related categories</h2>
+<div>
+<table class='linkable_item_list'>
+<tr>
+<td class='img'>
+<a href="/category/280/3pi-plus-32u4-oled-robot"><img alt="" src="https://a.pololu-files.com/picture/0J11323.50x40.jpg?bf2f67dbe8c5a1035409af8b78b78f97" /></a>
+</td>
+<td><a href="/category/280/3pi-plus-32u4-oled-robot">3pi+ 32U4 OLED Robot</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/4/robot-kits-without-soldering"><img alt="" src="https://a.pololu-files.com/picture/0J12327.50x40.jpg?ed09e59ebe4ce0f23fc4baa207abbadb" /></a>
+</td>
+<td><a href="/category/4/robot-kits-without-soldering">Robot Kits without Soldering</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/300/3pi-plus-2040-robot"><img alt="" src="https://a.pololu-files.com/picture/0J12003.50x40.jpg?afe1131c6d71cc10bc34d0244f259d84" /></a>
+</td>
+<td><a href="/category/300/3pi-plus-2040-robot">3pi+ 2040 Robot</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/141/micro-metal-gearmotors-with-extended-motor-shafts"><img alt="" src="https://a.pololu-files.com/picture/0J6830.50x40.jpg?3a4674227a0cec37acfd2d30f3f091b1" /></a>
+</td>
+<td><a href="/category/141/micro-metal-gearmotors-with-extended-motor-shafts">Micro Metal Gearmotors with Extended Motor Shafts</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/7/sensors"><img alt="" src="https://a.pololu-files.com/picture/0J6783.50x40.jpg?f14b5e870845363550254e8131ed7fd8" /></a>
+</td>
+<td><a href="/category/7/sensors">Sensors</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/65/premium-jumper-wires"><img alt="" src="https://a.pololu-files.com/picture/0J11599.50x40.jpg?7f829c2badab1ad82f4da395e4a46cb8" /></a>
+</td>
+<td><a href="/category/65/premium-jumper-wires">Premium Jumper Wires</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/71/wires-with-pre-crimped-terminals"><img alt="" src="https://a.pololu-files.com/picture/0J11614.50x40.jpg?0c44e46f7c16b54a162ac2f0a59b3c6f" /></a>
+</td>
+<td><a href="/category/71/wires-with-pre-crimped-terminals">Wires with Pre-Crimped Terminals</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/70/crimp-connector-housings"><img alt="" src="https://a.pololu-files.com/picture/0J1609.50x40.jpg?687aa9508c4bf82816071c7171531377" /></a>
+</td>
+<td><a href="/category/70/crimp-connector-housings">Crimp Connector Housings</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/81/switches-buttons-and-relays"><img alt="" src="https://a.pololu-files.com/picture/0J10791.50x40.jpg?008fabd26852e6063e3f62a5a2e252b8" /></a>
+</td>
+<td><a href="/category/81/switches-buttons-and-relays">Switches, Buttons, and Relays</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/50/0.1-2.54-mm-female-headers"><img alt="" src="https://a.pololu-files.com/picture/0J5956.50x40.jpg?9bc4b2ad12029928c0e5fd81a1a70723" /></a>
+</td>
+<td><a href="/category/50/0.1-2.54-mm-female-headers">0.1″ (2.54 mm) Female Headers</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/134/0.1-2.54-mm-male-headers"><img alt="" src="https://a.pololu-files.com/picture/0J6364.50x40.jpg?b92e2c6bfb49aca0b3331cce41b7f230" /></a>
+</td>
+<td><a href="/category/134/0.1-2.54-mm-male-headers">0.1″ (2.54 mm) Male Headers</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/101/nuts-and-screws"><img alt="" src="https://a.pololu-files.com/picture/0J2957.50x40.jpg?57a60dcdce827b74d37d05ec82fbf249" /></a>
+</td>
+<td><a href="/category/101/nuts-and-screws">Nuts and Screws</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/5/tools"><img alt="" src="https://a.pololu-files.com/picture/0J5167.50x40.jpg?552590c281a6b3ec3693e8a22259ea4e" /></a>
+</td>
+<td><a href="/category/5/tools">Tools</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/202/romi-chassis-and-accessories"><img alt="" src="https://a.pololu-files.com/picture/0J9181.50x40.jpg?bc7ca8965253d4f72879c88f5e9d49ec" /></a>
+</td>
+<td><a href="/category/202/romi-chassis-and-accessories">Romi Chassis and Accessories</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/210/balboa-robot-and-accessories"><img alt="" src="https://a.pololu-files.com/picture/0J7789.50x40.jpg?20c083508c6f7684bbc18a96bb66c1ef" /></a>
+</td>
+<td><a href="/category/210/balboa-robot-and-accessories">Balboa Robot and Accessories</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/170/zumo-32u4-oled-robot"><img alt="" src="https://a.pololu-files.com/picture/0J11450.50x40.jpg?4736b9fdad24db9bea4a461bbfc9d9d5" /></a>
+</td>
+<td><a href="/category/170/zumo-32u4-oled-robot">Zumo 32U4 OLED Robot</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/198/a-star-32u4-robot-controller"><img alt="" src="https://a.pololu-files.com/picture/0J7079.50x40.jpg?38745f5f10394e97d0d7a52cb0493721" /></a>
+</td>
+<td><a href="/category/198/a-star-32u4-robot-controller">A-Star 32U4 Robot Controller</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/125/arduino-compatible"><img alt="" src="https://a.pololu-files.com/picture/0J3981.50x40.jpg?848021ba139d19a107d5b3e38d875ca9" /></a>
+</td>
+<td><a href="/category/125/arduino-compatible">Arduino-Compatible</a></td>
+</tr>
+</table>
+</div>
+</div></div>
+<script>
+product_ui.update();
+</script>
+
+
+<!-- CONTENTS_END -->
+<div id='footer'>
+<p class='share'>
+<span class="image_text_link"><a href="/product/4975?print=1"><img alt="" src="https://a.pololu-files.com/assets/printer-448cebb2a5016700db2565421ada6e98f90fabe5885d8cd3cca1a3854748e146.png" /></a><a href="/product/4975?print=1">Print</a></span>
+<span class="image_text_link"><a href="mailto:?body=https%3A%2F%2Fwww.pololu.com%2Fproduct%2F4975&amp;subject"><img alt="" src="https://a.pololu-files.com/assets/email-f2957b324fa09a7d81ed64679a6b9454647ad40514cd7b1ce501aefd946f5593.png" /></a><a href="mailto:?body=https%3A%2F%2Fwww.pololu.com%2Fproduct%2F4975&amp;subject">Email a friend</a></span>
+<span class="image_text_link"><a href="/feeds"><img alt="" src="https://a.pololu-files.com/assets/feed-icon-12x12-ad0e7f1965647f9414a76a1f32fb46dc73c1b2d295201b0abb56f2b2cf88bfb2.png" /></a><a href="/feeds">Feeds</a></span>
+</p>
+<p class='links'>
+<a href="/">Home</a>
+|
+<a href="https://forum.pololu.com/">Forum</a>
+|
+<a href="/blog">Blog</a>
+|
+<a href="/support">Support</a>
+|
+<a href="/ordering">Ordering Information</a>
+|
+<a href="/list">Lists</a>
+|
+<a href="/distributors">Distributors</a>
+|
+<a href="/catalog/bigorderform">BIG Order Form</a>
+|
+<a href="/about">About</a>
+|
+<a href="/contact">Contact</a>
+</p>
+<p id='copyright'>&copy; 2001<a rel="nofollow" style="text-decoration: none; color: inherit;" href="/pot/0?from=https%3A%2F%2Fwww.pololu.com%2Fproduct%2F4975">–</a>2026 Pololu Corporation</p>
+</div>
+</div>
+</div>
+<div id='right_col'>
+<div class='menu' data-my-quotes='1'></div>
+<script>quote.display_list()</script>
+<div class='menu' data-mini-cart='1'></div>
+<script>cart.display_mini_cart_content()</script>
+<div><h2>Related Products</h2>
+<div>
+<table class='linkable_item_list'>
+<tr>
+<td class='img'>
+<a href="/product/3725"><img alt="" src="https://a.pololu-files.com/picture/0J11047.50x40.jpg?b9883e17785885c130e08d95e9b8eb2a" /></a>
+</td>
+<td><a href="/product/3725">3pi+ Chassis Kit (No Motors or Electronics)</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4976"><img alt="" src="https://a.pololu-files.com/picture/0J11323.50x40.jpg?bf2f67dbe8c5a1035409af8b78b78f97" /></a>
+</td>
+<td><a href="/product/4976">3pi+ 32U4 OLED Robot - Turtle Edition (75:1 LP Motors), Assembled</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4974"><img alt="" src="https://a.pololu-files.com/picture/0J11323.50x40.jpg?bf2f67dbe8c5a1035409af8b78b78f97" /></a>
+</td>
+<td><a href="/product/4974">3pi+ 32U4 OLED Robot - Hyper Edition (15:1 HPCB Motors), Assembled</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4978"><img alt="" src="https://a.pololu-files.com/picture/0J11342.50x40.jpg?34ac925a9d6e599ae92a722ff877e959" /></a>
+</td>
+<td><a href="/product/4978">3pi+ 32U4 OLED Robot Kit with 30:1 MP Motors (Standard Edition Kit)</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4979"><img alt="" src="https://a.pololu-files.com/picture/0J11342.50x40.jpg?34ac925a9d6e599ae92a722ff877e959" /></a>
+</td>
+<td><a href="/product/4979">3pi+ 32U4 OLED Robot Kit with 75:1 LP Motors (Turtle Edition Kit)</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4977"><img alt="" src="https://a.pololu-files.com/picture/0J11341.50x40.jpg?0d5347edf24baa49bcfb8bb7c1be9fef" /></a>
+</td>
+<td><a href="/product/4977">3pi+ 32U4 OLED Robot Kit with 15:1 HPCB Motors (Hyper Edition Kit)</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/2072"><img alt="" src="https://a.pololu-files.com/picture/0J5632.50x40.jpg?4c1f5d96ba38eafb579441136a97ed19" /></a>
+</td>
+<td><a href="/product/2072">Thin (2mm) USB Cable A to Micro-B, 6 ft, Low/Full-Speed Only</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/1002"><img alt="" src="https://a.pololu-files.com/picture/0J3189.50x40.jpg?e639d70dc884fad2d2f85e548fabcd5f" /></a>
+</td>
+<td><a href="/product/1002">Rechargeable NiMH AAA Battery: 1.2 V, 900 mAh, 1 cell</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4973"><img alt="" src="https://a.pololu-files.com/picture/0J11317.50x40.jpg?1395a07a5b72258a15cf453c2333fd7a" /></a>
+</td>
+<td><a href="/product/4973">3pi+ 32U4 OLED Control Board</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/1088"><img alt="" src="https://a.pololu-files.com/picture/0J10441.50x40.jpg?fcc74d4cbfe1a59b16edefdfa4397652" /></a>
+</td>
+<td><a href="/product/1088">Pololu Wheel 32×7mm Pair - White</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/1087"><img alt="" src="https://a.pololu-files.com/picture/0J10440.50x40.jpg?44318cdc8b5116945880482c26aa817c" /></a>
+</td>
+<td><a href="/product/1087">Pololu Wheel 32×7mm Pair - Black</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/3407"><img alt="" src="https://a.pololu-files.com/picture/0J10185.50x40.jpg?127e91da5ec07aa3572d0ae5124ba428" /></a>
+</td>
+<td><a href="/product/3407">Silicone Tire Pair for 32×7mm Pololu Wheels</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/957"><img alt="" src="https://a.pololu-files.com/picture/0J9823.50x40.jpg?d3bbfa55080d7c0675461b3df63be60b" /></a>
+</td>
+<td><a href="/product/957">Replacement 3pi Ball Caster with 1/2″ Plastic Ball</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/3761"><img alt="" src="https://a.pololu-files.com/picture/0J12448.50x40.jpg?17fa325466097d60ba59d179b6df36e8" /></a>
+</td>
+<td><a href="/product/3761">Graphical OLED Display: 128x64, 1.3&quot;, White Pixels, SPI, Black PCB</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/2378"><img alt="" src="https://a.pololu-files.com/picture/0J12478.50x40.jpg?567e81f6f9e0f794ac70fd41793e2f13" /></a>
+</td>
+<td><a href="/product/2378">30:1 Micro Metal Gearmotor MP 6V with Extended Motor Shaft</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/2209"><img alt="" src="https://a.pololu-files.com/picture/0J12478.50x40.jpg?567e81f6f9e0f794ac70fd41793e2f13" /></a>
+</td>
+<td><a href="/product/2209">75:1 Micro Metal Gearmotor LP 6V with Extended Motor Shaft</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/4787"><img alt="" src="https://a.pololu-files.com/picture/0J6830.50x40.jpg?3a4674227a0cec37acfd2d30f3f091b1" /></a>
+</td>
+<td><a href="/product/4787">15:1 Micro Metal Gearmotor HPCB 6V with Extended Motor Shaft</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/3117"><img alt="" src="https://a.pololu-files.com/picture/0J6664.50x40.jpg?21d48e6f85a306fb87c8f4dc2bd66510" /></a>
+</td>
+<td><a href="/product/3117">A-Star 32U4 Robot Controller LV with Raspberry Pi Bridge</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/product/3119"><img alt="" src="https://a.pololu-files.com/picture/0J7080.50x40.jpg?dc92d4918338366e8030cc75c59476ab" /></a>
+</td>
+<td><a href="/product/3119">A-Star 32U4 Robot Controller SV with Raspberry Pi Bridge</a></td>
+</tr>
+</table>
+</div>
+</div><div><h2>Related Categories</h2>
+<div>
+<table class='linkable_item_list'>
+<tr>
+<td class='img'>
+<a href="/category/280/3pi-plus-32u4-oled-robot"><img alt="" src="https://a.pololu-files.com/picture/0J11323.50x40.jpg?bf2f67dbe8c5a1035409af8b78b78f97" /></a>
+</td>
+<td><a href="/category/280/3pi-plus-32u4-oled-robot">3pi+ 32U4 OLED Robot</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/4/robot-kits-without-soldering"><img alt="" src="https://a.pololu-files.com/picture/0J12327.50x40.jpg?ed09e59ebe4ce0f23fc4baa207abbadb" /></a>
+</td>
+<td><a href="/category/4/robot-kits-without-soldering">Robot Kits without Soldering</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/300/3pi-plus-2040-robot"><img alt="" src="https://a.pololu-files.com/picture/0J12003.50x40.jpg?afe1131c6d71cc10bc34d0244f259d84" /></a>
+</td>
+<td><a href="/category/300/3pi-plus-2040-robot">3pi+ 2040 Robot</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/141/micro-metal-gearmotors-with-extended-motor-shafts"><img alt="" src="https://a.pololu-files.com/picture/0J6830.50x40.jpg?3a4674227a0cec37acfd2d30f3f091b1" /></a>
+</td>
+<td><a href="/category/141/micro-metal-gearmotors-with-extended-motor-shafts">Micro Metal Gearmotors with Extended Motor Shafts</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/7/sensors"><img alt="" src="https://a.pololu-files.com/picture/0J6783.50x40.jpg?f14b5e870845363550254e8131ed7fd8" /></a>
+</td>
+<td><a href="/category/7/sensors">Sensors</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/65/premium-jumper-wires"><img alt="" src="https://a.pololu-files.com/picture/0J11599.50x40.jpg?7f829c2badab1ad82f4da395e4a46cb8" /></a>
+</td>
+<td><a href="/category/65/premium-jumper-wires">Premium Jumper Wires</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/71/wires-with-pre-crimped-terminals"><img alt="" src="https://a.pololu-files.com/picture/0J11614.50x40.jpg?0c44e46f7c16b54a162ac2f0a59b3c6f" /></a>
+</td>
+<td><a href="/category/71/wires-with-pre-crimped-terminals">Wires with Pre-Crimped Terminals</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/70/crimp-connector-housings"><img alt="" src="https://a.pololu-files.com/picture/0J1609.50x40.jpg?687aa9508c4bf82816071c7171531377" /></a>
+</td>
+<td><a href="/category/70/crimp-connector-housings">Crimp Connector Housings</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/81/switches-buttons-and-relays"><img alt="" src="https://a.pololu-files.com/picture/0J10791.50x40.jpg?008fabd26852e6063e3f62a5a2e252b8" /></a>
+</td>
+<td><a href="/category/81/switches-buttons-and-relays">Switches, Buttons, and Relays</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/50/0.1-2.54-mm-female-headers"><img alt="" src="https://a.pololu-files.com/picture/0J5956.50x40.jpg?9bc4b2ad12029928c0e5fd81a1a70723" /></a>
+</td>
+<td><a href="/category/50/0.1-2.54-mm-female-headers">0.1″ (2.54 mm) Female Headers</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/134/0.1-2.54-mm-male-headers"><img alt="" src="https://a.pololu-files.com/picture/0J6364.50x40.jpg?b92e2c6bfb49aca0b3331cce41b7f230" /></a>
+</td>
+<td><a href="/category/134/0.1-2.54-mm-male-headers">0.1″ (2.54 mm) Male Headers</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/101/nuts-and-screws"><img alt="" src="https://a.pololu-files.com/picture/0J2957.50x40.jpg?57a60dcdce827b74d37d05ec82fbf249" /></a>
+</td>
+<td><a href="/category/101/nuts-and-screws">Nuts and Screws</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/5/tools"><img alt="" src="https://a.pololu-files.com/picture/0J5167.50x40.jpg?552590c281a6b3ec3693e8a22259ea4e" /></a>
+</td>
+<td><a href="/category/5/tools">Tools</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/202/romi-chassis-and-accessories"><img alt="" src="https://a.pololu-files.com/picture/0J9181.50x40.jpg?bc7ca8965253d4f72879c88f5e9d49ec" /></a>
+</td>
+<td><a href="/category/202/romi-chassis-and-accessories">Romi Chassis and Accessories</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/210/balboa-robot-and-accessories"><img alt="" src="https://a.pololu-files.com/picture/0J7789.50x40.jpg?20c083508c6f7684bbc18a96bb66c1ef" /></a>
+</td>
+<td><a href="/category/210/balboa-robot-and-accessories">Balboa Robot and Accessories</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/170/zumo-32u4-oled-robot"><img alt="" src="https://a.pololu-files.com/picture/0J11450.50x40.jpg?4736b9fdad24db9bea4a461bbfc9d9d5" /></a>
+</td>
+<td><a href="/category/170/zumo-32u4-oled-robot">Zumo 32U4 OLED Robot</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/198/a-star-32u4-robot-controller"><img alt="" src="https://a.pololu-files.com/picture/0J7079.50x40.jpg?38745f5f10394e97d0d7a52cb0493721" /></a>
+</td>
+<td><a href="/category/198/a-star-32u4-robot-controller">A-Star 32U4 Robot Controller</a></td>
+</tr>
+<tr>
+<td class='img'>
+<a href="/category/125/arduino-compatible"><img alt="" src="https://a.pololu-files.com/picture/0J3981.50x40.jpg?848021ba139d19a107d5b3e38d875ca9" /></a>
+</td>
+<td><a href="/category/125/arduino-compatible">Arduino-Compatible</a></td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+
+<div id='lightbox_holder'>
+<div id='lightbox_gray_screen'></div>
+<div id='lightbox'>
+<div id='lightbox_gallery'></div>
+<div id='lightbox_content'></div>
+<div id='lightbox_right'><i class="fa fa-chevron-right" aria-hidden="true"></i></div>
+<div id='lightbox_left'><i class="fa fa-chevron-left" aria-hidden="true"></i></div>
+<div id='lightbox_close'>
+<a href='#' title='Close'><i class="fa fa-times" aria-hidden="true"></i></a>
+</div>
+<div id='lightbox_full'>
+<a href='#' title='View image'><i class="fa fa-expand" aria-hidden="true"></i></a>
+</div>
+</div>
+</div>
+
+<div id='header_small_top'>
+<!-- / this has to go first since it takes up 100% of the width and would block clicking on other parts -->
+<div id='header_center_right'>
+<span data-login-ui='login'>
+<a href="/account/login?account%5Burl%5D=https%3A%2F%2Fwww.pololu.com%2Fproduct%2F4975">Log In</a>
+</span>
+<span data-login-ui='my_account'>
+<a title="My account" data-login-ui="my_account_link" href="/account"></a>
+</span>
+
+</div>
+<div id='header_small_left'>
+<a href="/"><img width="118" height="30" alt="Pololu Robotics &amp; Electronics" class="logo_pololu_only" src="https://a.pololu-files.com/assets/header_pololu_only-fff6349c8769e6b2e59624d6dceacac4422156c5ac8b8b23532f0e93678bb981.png" /></a>
+</div>
+<div id='header_small_right'>
+<a href="/cart"><img width="30" height="30" alt="Shopping cart" src="https://a.pololu-files.com/assets/cart-bf4bf66669c9b9288e6e972718067855ecdcdfc80622cfea29ac04b29478f873.png" /></a>
+</div>
+</div>
+<div id='header_small_bottom'>
+<div id='header_small_right'>
+(702) 262-6648<br/>
+<a href="/ordering">Same-day shipping, worldwide</a>
+</div>
+<div id='header_small_left'>
+<a id="menu_button" onclick="return false;" href="/catalog/menu"><img width="30" height="30" alt="Menu" src="https://a.pololu-files.com/assets/menu-2023bba099d8fd2a25d8e1803c5bdf0aa0a024d9d585000ff9aec2c8a436b29a.png" /></a>
+</div>
+</div>
+<div id='header_small_menu'>
+<div class='header_small_menu_columns'>
+<a href="/catalog/menu">Shop</a>
+<a href="/blog">Blog</a>
+<a href="https://forum.pololu.com/">Forum</a>
+<a href="/support">Support</a>
+</div>
+<!-- / specify local variable id to set an id for the form, mainly for use with testing -->
+<form action='/search' id='header_small_search'>
+<div class='search'><input autocomplete='off' class='search_input mini_search_input' data-autocomplete-search='true' id='header_small_search_input' name='query' placeholder='Search' type='text'><input alt='' class='search_button' src='https://a.pololu-files.com/assets/magglass-d28c6b7b9d1f35858a702b71e13b678bfdee962d795c7ad2426ed9b19ccac5e8.png' type='image' value='go'>
+</div>
+</form>
+
+<a title="My account" href="/account">My account</a>
+<a data-feedback="true" href="/feedback/new?account%5Burl%5D=https%3A%2F%2Fwww.pololu.com%2Fproduct%2F4975">Comments or questions?</a>
+<a href="/about">About Pololu</a>
+<a href="/contact">Contact</a>
+<a href="/ordering">Ordering information</a>
+<a href="/distributors">Distributors</a>
+</div>
+<div id='gray_screen'></div>
+<script>
+menuInit();
+</script>
+
+<div id='header_holder'>
+<table id='header'>
+<tr id='header_top'>
+<td id='header_logo' rowspan='2'>
+<a href="/"><img width="219" height="69" alt="Pololu Robotics and Electronics" class="logo" style="max-width: 230px;" src="https://a.pololu-files.com/assets/header_pololu_no_padding-e37eb899d2ec2ded9153a53ad9e0e6e12861f762e2c3bafb4ca40e79a85d149e.png" /></a>
+</td>
+<td colspan='16' id='header_address'>
+<div id='header_account_links'>
+<span data-login-ui='login'>
+<a href="/account/login?account%5Burl%5D=https%3A%2F%2Fwww.pololu.com%2Fproduct%2F4975">Log In</a>
+</span>
+<span data-login-ui='my_account'>
+<a title="My account" data-login-ui="my_account_link" href="/account"></a>
+|
+<a href="/account">My Account</a>
+|
+</span>
+<div data-login-ui='logout'>
+<form data-login-ui="logout" action="https://www.pololu.com/account/logout" accept-charset="UTF-8" method="post"><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="session_id" value="**SESSION_ID_STUB**" /><button class="btn-link" name="log-out-button">Log Out</button></form>
+</div>
+
+|
+<a href="/cart">Shopping Cart <img width="16" height="16" alt="" src="https://a.pololu-files.com/assets/cart-bf4bf66669c9b9288e6e972718067855ecdcdfc80622cfea29ac04b29478f873.png" /></a>
+<script>dynamic_user_login.init()</script>
+</div>
+<p class='phone_number'>
+US toll free: 1-877-7-POLOLU ~
+(702) 262-6648<br/>
+<a href="/ordering">Same-day shipping, worldwide</a>
+</p>
+</td>
+</tr>
+<tr id='header_links'>
+<th class='selected'>
+<a href="/">Catalog</a>
+</th>
+<td>&nbsp;</td>
+<th>
+<a href="https://forum.pololu.com/">Forum</a>
+</th>
+<td>&nbsp;</td>
+<th class=''>
+<a href="/blog">Blog</a>
+</th>
+<td>&nbsp;</td>
+<th class=''>
+<a href="/support">Support</a>
+</th>
+<td>&nbsp;</td>
+<th class=''>
+<a href="/ordering">Ordering</a>
+</th>
+<td>&nbsp;</td>
+<th class=''>
+<a href="/distributors">Distributors</a>
+</th>
+<td>&nbsp;</td>
+<th class=''>
+<a href="/about">About</a>
+</th>
+<td>&nbsp;</td>
+<th class=''>
+<a href="/contact">Contact</a>
+</th>
+<td class='last'></td>
+</tr>
+</table>
+</div>
+<div id='left_col'>
+<div class='menu' id='menu_search'>
+<div>
+<!-- / specify local variable id to set an id for the form, mainly for use with testing -->
+<form action='/search' id='sidebar_search'>
+<div class='search'><input autocomplete='off' class='search_input mini_search_input' data-autocomplete-search='true' id='sidebar_search_input' name='query' placeholder='Search' type='text'><input alt='' class='search_button' src='https://a.pololu-files.com/assets/magglass-d28c6b7b9d1f35858a702b71e13b678bfdee962d795c7ad2426ed9b19ccac5e8.png' type='image' value='go'>
+</div>
+</form>
+
+</div>
+</div>
+<div class='menu'>
+<h2><a data-feedback="true" href="">Feedback</a></h2>
+<div>
+<a class="menu_visible_link" data-feedback="true" href="">Comments or questions?</a>
+</div>
+</div>
+<div class='menu'>
+<h2><a href="/category/31/services">Services</a></h2>
+<div>
+<ul>
+<li>
+<a href="/product/749">Custom Laser Cutting</a>
+</li>
+<li>
+<a href="/product/446">SMT Stencils</a>
+</li>
+</ul>
+</div>
+</div>
+<div class='menu'>
+<h2><a href="/">Products</a></h2>
+<div>
+<!-- sidebar_categories --><h3><a href="/category/42/new-products">New Products</a></h3>
+<h3><span class="specials_category"><a href="/specials">Specials!</a></span></h3>
+<hr />
+<h3><a href="/category/2/robot-kits">Robots</a></h3>
+<ul>
+	<li><a href="/category/76/3pi-robots-and-accessories">3pi</a></li>
+	<li><a href="/category/210/balboa-robot-and-accessories">Balboa</a></li>
+	<li><a href="/category/327/collaborative-robots">Cobot</a></li>
+	<li><a href="/category/202/romi-chassis-and-accessories">Romi</a></li>
+	<li><a href="/category/129/zumo-robots-and-accessories">Zumo</a></li>
+	<li><a href="/category/3/robot-kits-with-soldering">Kits, Soldering</a></li>
+	<li><a href="/category/4/robot-kits-without-soldering">Kits, No Soldering</a></li>
+</ul>
+<h3><a href="/category/6/electronics">Electronics</a></h3>
+<ul>
+	<li><a href="/category/125/arduino-compatible">Arduino</a></li>
+	<li><a href="/category/39/cables-and-wire">Cables and Wires</a></li>
+	<li><a href="/category/13/computer-interface">Computer Interface</a></li>
+	<li><a href="/category/19/connectors">Connectors</a></li>
+	<li><a href="/category/64/development-boards-programmable-controllers">Development Boards</a></li>
+	<li><a href="/category/334/isolation">Isolation</a></li>
+	<li><a href="/category/20/leds">LEDs</a></li>
+	<li><a href="/category/9/motion-control-modules">Motor Control</a></li>
+	<li><a href="/category/321/power">Power</a></li>
+	<li><a href="/category/14/electronics-prototyping">Prototyping</a></li>
+	<li><a href="/category/150/raspberry-pi">Raspberry Pi</a></li>
+	<li><a href="/category/135/relay-modules">Relays</a></li>
+	<li><a href="/category/7/sensors">Sensors</a></li>
+	<li><a href="/category/102/maestro-usb-servo-controllers">Servo Control</a></li>
+	<li><a href="/category/136/voltage-regulators">Voltage Regulators</a></li>
+</ul>
+<h3><a href="/category/21/mechanical-components">Mechanical</a></h3>
+<ul>
+	<li><a href="/category/231/ball-casters">Ball Casters</a></li>
+	<li><a href="/category/230/brackets">Brackets</a></li>
+	<li><a href="/category/26/chassis">Chassis</a></li>
+	<li><a href="/category/25/hardware">Hardware</a></li>
+	<li><a href="/category/127/linear-actuators">Linear Actuators</a></li>
+	<li><a href="/category/22/motors-and-gearboxes">Motors</a></li>
+	<li><a href="/category/179/motor-shaft-adapters">Motor Shaft Adapters</a></li>
+	<li><a href="/category/205/servos">Servos</a></li>
+	<li><a href="/category/87/stepper-motors">Stepper Motors</a></li>
+	<li><a href="/category/61/tamiya-products">Tamiya Products</a></li>
+	<li><a href="/category/5/tools">Tools</a></li>
+	<li><a href="/category/232/tracks">Tracks</a></li>
+	<li><a href="/category/234/wheels">Wheels</a></li>
+</ul>
+<h3><a href="/category/109/shirts">Shirts</a></h3>
+<ul>
+	<li><a href="/category/237/pololu-balboa-t-shirts">Balboa T-Shirts</a></li>
+	<li><a href="/category/194/pololu-zumo-t-shirts">Zumo T-Shirts</a></li>
+	<li><a href="/category/193/pololu-circuit-logo-t-shirts">Logo T-Shirts</a></li>
+</ul>
+</div>
+</div>
+
+<div class='menu'>
+<h2>Community</h2>
+<div>
+<ul>
+<li>
+<a data-lightbox-link="true" data-lightbox-height="34rem" data-lightbox-width="36rem" href="/account/communication-preferences">Mailing list</a>
+</li>
+<li>
+<a href="/blog">Pololu Blog</a>
+</li>
+<li>
+<a href="/blog/engage-your-brain">Engage Your Brain</a>
+</li>
+<li>
+<a href="/blog/community-projects">Community Projects</a>
+</li>
+<li>
+<span class="image_text_link"><a href="/feeds"><img alt="" src="https://a.pololu-files.com/assets/feed-icon-12x12-ad0e7f1965647f9414a76a1f32fb46dc73c1b2d295201b0abb56f2b2cf88bfb2.png" /></a><a href="/feeds">Feeds</a></span>
+</li>
+<li>
+<span class="image_text_link"><a href="mailto:?body=https%3A%2F%2Fwww.pololu.com%2Fproduct%2F4975&amp;subject"><img alt="" src="https://a.pololu-files.com/assets/email-f2957b324fa09a7d81ed64679a6b9454647ad40514cd7b1ce501aefd946f5593.png" /></a><a href="mailto:?body=https%3A%2F%2Fwww.pololu.com%2Fproduct%2F4975&amp;subject">Email a friend</a></span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div id='mathjax'></div>
+</body>
+</html>

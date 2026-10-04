@@ -1,0 +1,14 @@
+{
+  "page": "Overview",
+  "sentences": 36,
+  "words": 322,
+  "wordsPerSentence": 8.94,
+  "syllablesPerWord": 1.261,
+  "fleschKincaidGrade": 2.78,
+  "fleschReadingEase": 91.1,
+  "longest": [
+    "In the latest saved sweep (6 runs of 50 robots on Crazyflie 2.1), robots delivered 191.3 units of food on average at 8 bits and 208.0 at float32.",
+    "This project asks one question: if each number is squeezed to 8 bits, does that chatter fit inside a real robot’s radio?",
+    "The size below is for the whole map in this simulation: 120 by 80 cells, two scents per cell."
+  ]
+}

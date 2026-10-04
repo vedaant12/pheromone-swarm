@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "scripts/*.{ts,mjs}",
+    "e2e/*.spec.ts",
+    "e2e/global-*.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx,css}",
+    "scripts/**/*.{ts,mjs}",
+    "e2e/**/*.ts"
+  ],
+  "ignore": [
+    "src/api/schema.gen.ts"
+  ],
+  "ignoreBinaries": [
+    "diff"
+  ]
+}

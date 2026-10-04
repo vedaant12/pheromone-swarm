@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-10-03T19:35:15+00:00",
+  "command": "npm run paper",
+  "params_path": "shared/sim_params.json",
+  "params_sha256": "29411e82fe6086176cf2e67c71a78a6a78513e291db9638a2f0b63d942d36a09",
+  "params_schema_version": 2,
+  "robots_sha256": "627d086ad8a73d0f6577cdd73d30bc5fa0335fb8dd506cce86f4a8890e3f87d5",
+  "git_commit": "none (not a git repository)",
+  "python": "3.12.10",
+  "numpy": "2.5.3",
+  "matplotlib": "3.11.2",
+  "machine": "Darwin arm64",
+  "grid": {
+    "preset": "crowd",
+    "platforms": [
+      "crazyflie-2-1",
+      "thymio-ii",
+      "e-puck"
+    ],
+    "robots": [
+      10,
+      25,
+      50
+    ],
+    "bit_depths": [
+      4,
+      8,
+      32
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ticks": 2000,
+    "speed": "default"
+  },
+  "runs": 135,
+  "wall_seconds": 44.8
+}

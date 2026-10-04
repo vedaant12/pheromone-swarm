@@ -1,0 +1,38 @@
+{
+  "theme": "dark",
+  "at": "2026-10-04T10:05:26.226Z",
+  "pages": {
+    "Overview": {
+      "passes": 30,
+      "violations": []
+    },
+    "Simulator": {
+      "passes": 29,
+      "violations": []
+    },
+    "Experiments": {
+      "passes": 24,
+      "violations": []
+    },
+    "Replay": {
+      "passes": 20,
+      "violations": []
+    },
+    "Robots": {
+      "passes": 28,
+      "violations": []
+    },
+    "Method": {
+      "passes": 26,
+      "violations": []
+    },
+    "Glossary": {
+      "passes": 26,
+      "violations": []
+    },
+    "Design": {
+      "passes": 31,
+      "violations": []
+    }
+  }
+}

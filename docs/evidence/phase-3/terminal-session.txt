@@ -1,0 +1,511 @@
+# Terminal session: final run-through
+#
+# `npm run dev` from a clean backend state (data/swarm.db and logs/ deleted), web half on
+# 5176 because the owner's Vite held 5174. Colour codes removed; otherwise exactly as printed.
+# Includes two restarts (persistence check, then a backend code update) and, near the end,
+# Vite reload lines from the documentation-edit test that led to the watch fix.
+
+
+> pheromone-swarm@0.1.0 dev
+> concurrently -k -n api,web -c cyan,magenta "npm:dev:api" "npm:dev:web"
+
+[web] 
+[web] > pheromone-swarm@0.1.0 dev:web
+[web] > vite
+[web] 
+[api] 
+[api] > pheromone-swarm@0.1.0 dev:api
+[api] > cd python && FORCE_COLOR=1 .venv/bin/python -m api
+[api] 
+[web] 
+[web]   VITE v8.3.2  ready in 100 ms
+[web] 
+[web]   ➜  Local:   http://localhost:5176/
+[web]   ➜  Network: use --host to expose
+[api] 00:42:10  DATA    loaded sim_params.json | schema=2 | sha256=29411e82fe60
+[api] 00:42:10  DB      applied migration 0001 (init) | ms=1.3
+[api] 00:42:10  DB      database ready at /Users/vedaantuttarkar/Documents/EDI/data/swarm.db | schema_version=1 | mode=WAL
+[api] 00:42:10  DATA    robot catalogue: 17 platforms | gaps=17
+[api] 00:42:10  DB      seeded 17 robots and 20 presets | ms=1
+[api] 00:42:10  BOOT    backend ready on http://127.0.0.1:8787 | version=1.0.0
+[api] 00:42:17  WS      client connected | page=Overview
+[api] 00:42:17  NAV     Opened page "Overview"
+[web] 12:43:07 AM [vite] (client) hmr update /src/components/layout/AppShell.tsx, /src/index.css
+[api] 00:43:11  WS      client disconnected (code 1001) | page=Overview
+[api] 00:43:11  WS      client reconnected | page=Simulator
+[api] 00:43:11  NAV     Opened page "Simulator"
+[api] 00:43:20  SET     Robot platform: Ideal channel -> Thymio II (Wireless)  (comms radius 60 cells, budget 250 kbit/s nominal) | page=Simulator
+[api] 00:43:21  SET     Robot platform: Thymio II (Wireless) -> Crazyflie 2.1  (comms radius 60 cells, budget 2000 kbit/s nominal) | page=Simulator
+[api] 00:43:40  CLICK   Simulator -> "Tour closed"  (step 1)
+[api] 00:43:40  CLICK   Simulator -> "Command palette"  (via keyboard)
+[api] 00:44:00  CLICK   Simulator -> "Run"  (20 robots, seed 7, 8-bit, 4x ticks, via button)
+[api] 00:44:00  SIM     run_040604 started | arena=Two food patches | robots=20 | seed=7 | bits=8-bit | platform=ideal channel
+[api] 00:44:00  DB      registered run_040604 | ms=1.1
+[api] 00:44:00  API     POST /api/runs -> 201 | ms=3.3
+[api] 00:44:00  SIM     run_040604 arena event at tick 0: comms.commsRadius -> 60
+[api] 00:44:00  SIM     run_040604 arena event at tick 0: robot.speed -> 0.14
+[api] 00:44:00  SIM     run_040604 arena event at tick 0: radio.bitrateKbps -> 250
+[api] 00:44:00  SIM     run_040604 arena event at tick 0: comms.commsRadius -> 60
+[api] 00:44:00  SIM     run_040604 arena event at tick 0: robot.speed -> 0.5
+[api] 00:44:00  SIM     run_040604 arena event at tick 0: radio.bitrateKbps -> 2000
+[api] 00:44:00  DB      stored 4 telemetry rows for run_040604 (through tick 4) | ms=1.1
+[api] 00:44:02  CLICK   Simulator -> "Pause"  (20 robots, seed 7, 8-bit, 4x ticks, via button)
+[api] 00:44:02  SIM     run_040604 paused at tick 16
+[api] 00:44:03  SET     Theme: dark -> light | page=Simulator
+[web] 12:44:45 AM [vite] (client) hmr update /src/pages/Simulator.tsx, /src/index.css
+[api] 00:44:46  SIM     run_040604 finished at tick 16
+[api] 00:44:46  DB      saved run_040604 (metrics 16 rows) | ms=3.5
+[web] 12:44:55 AM [vite] (client) hmr update /src/index.css
+[web] 12:46:13 AM [vite] (client) hmr update /src/index.css, /src/pages/Simulator.tsx
+[web] 12:46:13 AM [vite] (client) hmr update /src/pages/Simulator.tsx, /src/index.css
+[api] 00:46:28  WS      client disconnected (code 1001) | page=Simulator
+[api] 00:46:28  NAV     Opened page "Experiments"
+[api] 00:46:28  WS      client reconnected | page=Experiments
+[api] 00:46:34  CLICK   Experiments -> "Run sweep"  (24 runs, Crowded arena, crazyflie-2-1, 8-bit vs float32)
+[api] 00:46:34  SWEEP   sweep_79ea15f5 queued: 24 runs (4 sizes x 3 seeds x 2 bit depths) | arena=Crowded arena | platform=Crazyflie 2.1 | bits=8-bit, float32 | ticks=2000
+[api] 00:46:34  API     POST /api/sweeps -> 202 | ms=4.1
+[api] 00:46:34  SWEEP   sweep_79ea15f5 started: 24 runs on 6 worker processes
+[api] 00:46:34  SWEEP   sweep_79ea15f5 run 1/24: 5 robots, seed 1, float32 -> food 13, 17.2 kbit/s per robot | ms=406
+[api] 00:46:34  SWEEP   sweep_79ea15f5 run 2/24: 5 robots, seed 2, float32 -> food 3, 17.2 kbit/s per robot | ms=397
+[api] 00:46:34  SWEEP   sweep_79ea15f5 run 3/24: 5 robots, seed 3, float32 -> food 18, 17.2 kbit/s per robot | ms=402
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 4/24: 5 robots, seed 1, 8-bit -> food 15, 5.2 kbit/s per robot | ms=479
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 5/24: 5 robots, seed 2, 8-bit -> food 3, 5.2 kbit/s per robot | ms=488
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 6/24: 5 robots, seed 3, 8-bit -> food 16, 5.2 kbit/s per robot | ms=507
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 7/24: 10 robots, seed 1, float32 -> food 41, 17.2 kbit/s per robot | ms=544
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 8/24: 10 robots, seed 2, float32 -> food 48, 17.2 kbit/s per robot | ms=521
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 9/24: 10 robots, seed 2, 8-bit -> food 25, 5.2 kbit/s per robot | ms=648
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 10/24: 10 robots, seed 3, float32 -> food 41, 17.2 kbit/s per robot | ms=569
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 11/24: 10 robots, seed 1, 8-bit -> food 42, 5.2 kbit/s per robot | ms=712
+[api] 00:46:35  SWEEP   sweep_79ea15f5 run 12/24: 10 robots, seed 3, 8-bit -> food 41, 5.2 kbit/s per robot | ms=674
+[api] 00:46:36  SWEEP   sweep_79ea15f5 run 13/24: 20 robots, seed 1, float32 -> food 69, 17.2 kbit/s per robot | ms=854
+[api] 00:46:36  SWEEP   sweep_79ea15f5 run 14/24: 20 robots, seed 2, float32 -> food 63, 17.2 kbit/s per robot | ms=900
+[api] 00:46:36  SWEEP   sweep_79ea15f5 run 15/24: 20 robots, seed 3, float32 -> food 70, 17.2 kbit/s per robot | ms=843
+[api] 00:46:36  SWEEP   sweep_79ea15f5 run 16/24: 20 robots, seed 1, 8-bit -> food 55, 5.2 kbit/s per robot | ms=1149
+[api] 00:46:36  SWEEP   sweep_79ea15f5 run 17/24: 20 robots, seed 2, 8-bit -> food 75, 5.2 kbit/s per robot | ms=1138
+[api] 00:46:36  SWEEP   sweep_79ea15f5 run 18/24: 20 robots, seed 3, 8-bit -> food 71, 5.2 kbit/s per robot | ms=1182
+[api] 00:46:39  SWEEP   sweep_79ea15f5 run 19/24: 50 robots, seed 2, float32 -> food 202, 17.2 kbit/s per robot | ms=2437
+[api] 00:46:39  SWEEP   sweep_79ea15f5 run 20/24: 50 robots, seed 1, float32 -> food 226, 17.2 kbit/s per robot | ms=2558
+[api] 00:46:39  SWEEP   sweep_79ea15f5 run 21/24: 50 robots, seed 3, float32 -> food 196, 17.2 kbit/s per robot | ms=2387
+[api] 00:46:39  SWEEP   sweep_79ea15f5 run 22/24: 50 robots, seed 1, 8-bit -> food 226, 5.2 kbit/s per robot | ms=3009
+[api] 00:46:39  SWEEP   sweep_79ea15f5 run 23/24: 50 robots, seed 2, 8-bit -> food 162, 5.2 kbit/s per robot | ms=2952
+[api] 00:46:39  SWEEP   sweep_79ea15f5 run 24/24: 50 robots, seed 3, 8-bit -> food 186, 5.2 kbit/s per robot | ms=2897
+[api] 00:46:39  SWEEP   sweep_79ea15f5 finished: 24 runs
+[web] 12:47:43 AM [vite] (client) hmr update /src/index.css, /src/pages/Overview.tsx, /src/pages/Simulator.tsx, /src/pages/Experiments.tsx
+[web] 12:47:43 AM [vite] (client) hmr update /src/pages/Experiments.tsx, /src/index.css
+[web] 12:47:43 AM [vite] (client) hmr update /src/index.css
+[web] 12:47:43 AM [vite] (client) [Unhandled error] ReferenceError: platformLabel is not defined
+[web]  > Experiments src/pages/Experiments.tsx:404:63
+[web]     402 |                      <div className="flex flex-wrap items-center justify-between gap-3">
+[web]     403 |                        <p className="text-sm text-muted">
+[web]     404 |  ...                     {getPreset(detail.data.request.preset).label}, {platformLabel(presets.data?.comms, detail.dat...
+[web]         |                                                                 ^
+[web]     405 |                          {!detail.data.params_current && <span className="ml-1 text-warn">Recorded with an older sim_p...
+[web]     406 |                          {detail.data.error && <span className="ml-1 text-danger">{detail.data.error}</span>}
+[web]  > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+[web]  > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+[web]  > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+[web]  > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+[web]  > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+[web]  > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21
+[web]  > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40
+[web]  > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10
+[web]  > performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:34
+[web] 
+[web] 12:47:43 AM [vite] (client) [console.warn] An error occurred in the <Experiments> component.
+[web] 
+[web] Consider adding an error boundary to your tree to customize error handling behavior.
+[web] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[web] 
+[api] 00:47:43  ERROR   browser error on Experiments: Uncaught ReferenceError: platformLabel is not defined
+[web] 12:47:45 AM [vite] (client) hmr update /src/pages/Experiments.tsx, /src/index.css
+[api] 00:47:46  NAV     Opened page "Experiments"
+[web] 12:47:49 AM [vite] (client) hmr update /src/index.css
+[api] 00:47:59  WS      client disconnected (code 1001) | page=Experiments
+[api] 00:47:59  NAV     Opened page "Robots"
+[api] 00:47:59  WS      client reconnected | page=Robots
+[api] 00:48:07  CLICK   Robots -> "Robot details"  (robot Crazyflie 2.1)
+[api] 00:48:13  WS      client disconnected (code 1001) | page=Robots
+[api] 00:48:14  NAV     Opened page "Replay"
+[api] 00:48:14  WS      client reconnected | page=Replay
+[api] 00:48:23  WS      client disconnected (code 1005) | page=Replay
+[web] npm run dev:web exited with code 143
+--> Sending SIGTERM to other processes..
+[api] 00:48:23  BOOT    backend stopping
+[api] npm run dev:api exited with code SIGTERM
+----- restart -----
+
+> pheromone-swarm@0.1.0 dev
+> concurrently -k -n api,web -c cyan,magenta "npm:dev:api" "npm:dev:web"
+
+[web] 
+[web] > pheromone-swarm@0.1.0 dev:web
+[web] > vite
+[web] 
+[api] 
+[api] > pheromone-swarm@0.1.0 dev:api
+[api] > cd python && FORCE_COLOR=1 .venv/bin/python -m api
+[api] 
+[web] 
+[web]   VITE v8.3.2  ready in 143 ms
+[web] 
+[web]   ➜  Local:   http://localhost:5176/
+[web]   ➜  Network: use --host to expose
+[api] 00:48:54  DATA    loaded sim_params.json | schema=2 | sha256=29411e82fe60
+[api] 00:48:54  DB      database ready at /Users/vedaantuttarkar/Documents/EDI/data/swarm.db | schema_version=1 | mode=WAL
+[api] 00:48:54  DATA    robot catalogue: 17 platforms | gaps=17
+[api] 00:48:54  DB      seeded 17 robots and 20 presets | ms=1.8
+[api] 00:48:54  BOOT    backend ready on http://127.0.0.1:8787 | version=1.0.0
+[api] 00:48:58  WS      client connected | page=Replay
+[api] 00:49:11  WS      client connected | page=Overview
+[api] 00:49:11  NAV     Opened page "Simulator"
+[api] 00:49:12  SET     Robot platform: Ideal channel -> Crazyflie 2.1  (comms radius 60 cells, budget 2000 kbit/s nominal) | page=Simulator
+[api] 00:49:12  SET     Ticks per frame: 4x -> 16x | page=Simulator
+[api] 00:49:12  CLICK   Simulator -> "Run"  (20 robots, seed 7, 8-bit, 16x ticks, via button)
+[api] 00:49:12  SIM     run_8b581a started | arena=Two food patches | robots=20 | seed=7 | bits=8-bit | platform=Crazyflie 2.1
+[api] 00:49:12  DB      registered run_8b581a | ms=1.8
+[api] 00:49:12  API     POST /api/runs -> 201 | ms=4.1
+[api] 00:49:12  SIM     run_8b581a arena event at tick 0: comms.commsRadius -> 60
+[api] 00:49:12  SIM     run_8b581a arena event at tick 0: robot.speed -> 0.5
+[api] 00:49:12  SIM     run_8b581a arena event at tick 0: radio.bitrateKbps -> 2000
+[api] 00:49:12  DB      stored 48 telemetry rows for run_8b581a (through tick 48) | ms=1.5
+[api] 00:49:13  SET     Render quality: High -> Medium | page=Simulator
+[api] 00:49:13  STATS   run_8b581a at tick 500: 4 of 396 food delivered, 35% of the arena explored, 15.0 neighbours on average, radio delivering 1,508 kbit/s across the swarm
+[api] 00:49:14  STATS   run_8b581a at tick 1,000: 30 of 396 food delivered, 38% of the arena explored, 17.4 neighbours on average, radio delivering 1,789 kbit/s across the swarm
+[api] 00:49:15  STATS   run_8b581a at tick 1,500: 56 of 396 food delivered, 39% of the arena explored, 17.6 neighbours on average, radio delivering 1,862 kbit/s across the swarm
+[api] 00:49:15  CLICK   Simulator -> "Pause"  (20 robots, seed 7, 8-bit, 16x ticks, via button)
+[api] 00:49:15  SIM     run_8b581a paused at tick 1872
+[api] 00:49:15  CLICK   Simulator -> "Save run"  (tick 1872)
+[api] 00:49:15  SIM     saved run_8b581a as "Two food patches, seed 7, Crazyflie 2.1, 8-bit" | ticks=1872
+[api] 00:49:15  API     PATCH /api/runs/run_8b581a -> 200 | ms=1.9
+[api] 00:49:15  WS      client disconnected (code 1001) | page=Overview
+[api] 00:49:16  WS      client reconnected | page=Replay
+[api] 00:49:16  NAV     Opened page "Replay"
+[api] 00:49:16  WS      client disconnected (code 1001) | page=Replay
+[api] 00:49:57  WS      client connected | page=Overview
+[api] 00:49:57  NAV     Opened page "Overview"
+[api] 00:50:01  SET     Render quality: High -> Medium | page=Overview
+[api] 00:50:01  SET     Render quality: High -> Medium | page=Overview
+[api] 00:50:01  SET     Render quality: High -> Medium | page=Overview
+[api] 00:50:01  WS      client disconnected (code 1001) | page=Overview
+[api] 00:50:01  WS      client reconnected | page=Simulator
+[api] 00:50:01  NAV     Opened page "Simulator"
+[api] 00:50:04  SET     Render quality: High -> Medium | page=Simulator
+[api] 00:50:05  WS      client disconnected (code 1001) | page=Simulator
+[api] 00:50:06  WS      client reconnected | page=Experiments
+[api] 00:50:06  NAV     Opened page "Experiments"
+[api] 00:50:10  WS      client disconnected (code 1001) | page=Experiments
+[api] 00:50:10  WS      client reconnected | page=Replay
+[api] 00:50:10  NAV     Opened page "Replay"
+[api] 00:50:13  SET     Render quality: High -> Medium | page=Replay
+[api] 00:50:14  WS      client disconnected (code 1001) | page=Replay
+[api] 00:50:14  WS      client reconnected | page=Robots
+[api] 00:50:14  NAV     Opened page "Robots"
+[api] 00:50:18  WS      client disconnected (code 1001) | page=Robots
+[api] 00:50:19  NAV     Opened page "Method"
+[api] 00:50:19  WS      client reconnected | page=Method
+[api] 00:50:23  WS      client disconnected (code 1001) | page=Method
+[api] 00:50:23  WS      client reconnected | page=Glossary
+[api] 00:50:23  NAV     Opened page "Glossary"
+[api] 00:50:27  WS      client disconnected (code 1001) | page=Glossary
+[api] 00:50:27  WS      client reconnected | page=Design system
+[api] 00:50:27  NAV     Opened page "Design system"
+[api] 00:50:31  WS      client disconnected (code 1001) | page=Design system
+[api] 00:50:32  WS      client connected | page=Overview
+[api] 00:50:32  NAV     Opened page "Overview"
+[api] 00:50:36  SET     Render quality: High -> Medium | page=Overview
+[api] 00:50:36  SET     Render quality: High -> Medium | page=Overview
+[api] 00:50:36  SET     Render quality: High -> Medium | page=Overview
+[api] 00:50:36  WS      client disconnected (code 1001) | page=Overview
+[api] 00:50:37  NAV     Opened page "Simulator"
+[api] 00:50:37  WS      client reconnected | page=Simulator
+[api] 00:50:39  SET     Render quality: High -> Medium | page=Simulator
+[api] 00:50:41  WS      client disconnected (code 1001) | page=Simulator
+[api] 00:50:41  NAV     Opened page "Experiments"
+[api] 00:50:41  WS      client reconnected | page=Experiments
+[api] 00:50:45  WS      client disconnected (code 1001) | page=Experiments
+[api] 00:50:45  NAV     Opened page "Replay"
+[api] 00:50:45  WS      client reconnected | page=Replay
+[api] 00:50:48  SET     Render quality: High -> Medium | page=Replay
+[api] 00:50:49  WS      client disconnected (code 1001) | page=Replay
+[api] 00:50:50  WS      client reconnected | page=Robots
+[api] 00:50:50  NAV     Opened page "Robots"
+[api] 00:50:54  WS      client disconnected (code 1001) | page=Robots
+[api] 00:50:54  WS      client reconnected | page=Method
+[api] 00:50:54  NAV     Opened page "Method"
+[api] 00:50:58  WS      client disconnected (code 1001) | page=Method
+[api] 00:50:58  WS      client reconnected | page=Glossary
+[api] 00:50:58  NAV     Opened page "Glossary"
+[api] 00:51:02  WS      client disconnected (code 1001) | page=Glossary
+[api] 00:51:03  WS      client reconnected | page=Design system
+[api] 00:51:03  NAV     Opened page "Design system"
+[api] 00:51:07  WS      client disconnected (code 1001) | page=Design system
+[web] 12:51:30 AM [vite] (client) hmr update /src/index.css, /src/components/charts/DotPlot.tsx
+[web] 12:51:30 AM [vite] (client) hmr update /src/pages/Experiments.tsx, /src/index.css
+[web] 12:51:36 AM [vite] (client) hmr update /src/index.css, /src/components/charts/DotPlot.tsx
+[web] 12:51:38 AM [vite] (client) hmr update /src/pages/Experiments.tsx, /src/index.css
+[web] 12:51:44 AM [vite] (client) hmr update /src/index.css, /src/components/charts/DotPlot.tsx
+[api] 00:51:52  WS      client connected | page=Overview
+[api] 00:51:52  NAV     Opened page "Experiments"
+[api] 00:51:56  WS      client disconnected (code 1001) | page=Overview
+[api] 00:51:56  WS      client reconnected | page=Replay
+[api] 00:51:56  NAV     Opened page "Replay"
+[api] 00:51:59  SET     Render quality: High -> Medium | page=Replay
+[api] 00:52:00  WS      client disconnected (code 1001) | page=Replay
+[api] 00:53:06  WS      client disconnected (code 1005) | page=Replay
+[web] npm run dev:web exited with code 143
+--> Sending SIGTERM to other processes..
+[api] 00:53:06  BOOT    backend stopping
+[api] npm run dev:api exited with code SIGTERM
+----- restart (backend code updated) -----
+
+> pheromone-swarm@0.1.0 dev
+> concurrently -k -n api,web -c cyan,magenta "npm:dev:api" "npm:dev:web"
+
+[api] 
+[api] > pheromone-swarm@0.1.0 dev:api
+[api] > cd python && FORCE_COLOR=1 .venv/bin/python -m api
+[api] 
+[web] 
+[web] > pheromone-swarm@0.1.0 dev:web
+[web] > vite
+[web] 
+[web] 
+[web]   VITE v8.3.2  ready in 149 ms
+[web] 
+[web]   ➜  Local:   http://localhost:5176/
+[web]   ➜  Network: use --host to expose
+[api] 00:53:19  DATA    loaded sim_params.json | schema=2 | sha256=29411e82fe60
+[api] 00:53:19  DB      database ready at /Users/vedaantuttarkar/Documents/EDI/data/swarm.db | schema_version=1 | mode=WAL
+[api] 00:53:19  DB      marked 1 run(s) left open by the last session as interrupted
+[api] 00:53:19  DATA    robot catalogue: 17 platforms | gaps=17
+[api] 00:53:19  DB      seeded 17 robots and 20 presets | ms=1.5
+[api] 00:53:19  BOOT    backend ready on http://127.0.0.1:8787 | version=1.0.0
+[web] 12:53:19 AM [vite] (client) hmr update /src/index.css
+[api] 00:53:21  WS      client connected | page=Overview
+[api] 00:53:21  NAV     Opened page "Simulator"
+[api] 00:53:22  SET     Robot platform: Ideal channel -> Thymio II (Wireless)  (comms radius 60 cells, budget 250 kbit/s nominal) | page=Simulator
+[api] 00:53:22  SET     Robots: 20 -> 50 | page=Simulator
+[api] 00:53:22  SET     Ticks per frame: 4x -> 16x | page=Simulator
+[api] 00:53:22  CLICK   Simulator -> "Run"  (50 robots, seed 7, 8-bit, 16x ticks, via button)
+[api] 00:53:23  SIM     run_b0d993 started | arena=Two food patches | robots=50 | seed=7 | bits=8-bit | platform=Thymio II (Wireless)
+[api] 00:53:23  DB      registered run_b0d993 | ms=1.4
+[api] 00:53:23  API     POST /api/runs -> 201 | ms=3.8
+[api] 00:53:23  DB      stored 48 telemetry rows for run_b0d993 (through tick 48) | ms=2.2
+[api] 00:53:23  SET     Render quality: High -> Medium | page=Simulator
+[api] 00:53:24  STATS   run_b0d993 at tick 500: 9 of 396 food delivered, 59% of the arena explored, 10.0 neighbours on average, radio delivering 2,610 kbit/s across the swarm
+[api] 00:53:24  STATS   run_b0d993 at tick 1,000: 71 of 396 food delivered, 61% of the arena explored, 16.7 neighbours on average, radio delivering 4,451 kbit/s across the swarm
+[api] 00:53:25  STATS   run_b0d993 at tick 1,500: 127 of 396 food delivered, 61% of the arena explored, 14.5 neighbours on average, radio delivering 3,754 kbit/s across the swarm
+[api] 00:53:25  CLICK   Simulator -> "Pause"  (50 robots, seed 7, 8-bit, 16x ticks, via button)
+[api] 00:53:25  SIM     run_b0d993 paused at tick 1872
+[api] 00:53:25  CLICK   Simulator -> "Save run"  (tick 1872)
+[api] 00:53:25  SIM     saved run_b0d993 as "Two food patches, seed 7, Thymio II (Wireless), 8-bit" | ticks=1872
+[api] 00:53:25  API     PATCH /api/runs/run_b0d993 -> 200 | ms=2
+[api] 00:53:25  WS      client disconnected (code 1001) | page=Simulator
+[api] 00:53:25  SIM     run_b0d993: its browser tab closed, so the run ends at tick 1872
+[api] 00:53:25  SIM     run_b0d993 finished at tick 1872
+[api] 00:53:25  DB      saved run_b0d993 (metrics 1872 rows) | ms=1.1
+[api] 00:53:25  WS      client connected | page=Replay
+[web] 12:53:25 AM [vite] (client) hmr update /src/index.css
+[api] 00:53:35  WS      client connected | page=Overview
+[api] 00:53:35  NAV     Opened page "Overview"
+[api] 00:53:39  SET     Render quality: High -> Medium | page=Overview
+[api] 00:53:39  SET     Render quality: High -> Medium | page=Overview
+[api] 00:53:39  SET     Render quality: High -> Medium | page=Overview
+[api] 00:53:39  WS      client disconnected (code 1001) | page=Overview
+[api] 00:53:40  WS      client reconnected | page=Simulator
+[api] 00:53:40  NAV     Opened page "Simulator"
+[api] 00:53:42  SET     Render quality: High -> Medium | page=Simulator
+[api] 00:53:44  WS      client disconnected (code 1001) | page=Simulator
+[api] 00:53:44  NAV     Opened page "Experiments"
+[api] 00:53:44  WS      client reconnected | page=Experiments
+[api] 00:53:48  WS      client disconnected (code 1001) | page=Experiments
+[api] 00:53:48  WS      client reconnected | page=Replay
+[api] 00:53:48  NAV     Opened page "Replay"
+[api] 00:53:51  SET     Render quality: High -> Medium | page=Replay
+[api] 00:53:52  WS      client disconnected (code 1001) | page=Replay
+[api] 00:53:53  WS      client reconnected | page=Robots
+[api] 00:53:53  NAV     Opened page "Robots"
+[api] 00:53:57  WS      client disconnected (code 1001) | page=Robots
+[api] 00:53:57  WS      client reconnected | page=Method
+[api] 00:53:57  NAV     Opened page "Method"
+[api] 00:54:01  WS      client disconnected (code 1001) | page=Method
+[api] 00:54:02  WS      client reconnected | page=Glossary
+[api] 00:54:02  NAV     Opened page "Glossary"
+[api] 00:54:05  WS      client disconnected (code 1001) | page=Glossary
+[api] 00:54:06  WS      client reconnected | page=Design system
+[api] 00:54:06  NAV     Opened page "Design system"
+[api] 00:54:10  WS      client disconnected (code 1001) | page=Design system
+[api] 00:54:10  WS      client connected | page=Overview
+[api] 00:54:11  NAV     Opened page "Overview"
+[api] 00:54:14  SET     Render quality: High -> Medium | page=Overview
+[api] 00:54:14  SET     Render quality: High -> Medium | page=Overview
+[api] 00:54:14  SET     Render quality: High -> Medium | page=Overview
+[api] 00:54:15  WS      client disconnected (code 1001) | page=Overview
+[api] 00:54:15  NAV     Opened page "Simulator"
+[api] 00:54:15  WS      client reconnected | page=Simulator
+[api] 00:54:18  SET     Render quality: High -> Medium | page=Simulator
+[api] 00:54:19  WS      client disconnected (code 1001) | page=Simulator
+[api] 00:54:19  NAV     Opened page "Experiments"
+[api] 00:54:19  WS      client reconnected | page=Experiments
+[api] 00:54:23  WS      client disconnected (code 1001) | page=Experiments
+[api] 00:54:24  NAV     Opened page "Replay"
+[api] 00:54:24  WS      client reconnected | page=Replay
+[api] 00:54:27  SET     Render quality: High -> Medium | page=Replay
+[api] 00:54:28  WS      client disconnected (code 1001) | page=Replay
+[api] 00:54:28  NAV     Opened page "Robots"
+[api] 00:54:28  WS      client reconnected | page=Robots
+[api] 00:54:32  WS      client disconnected (code 1001) | page=Robots
+[api] 00:54:32  WS      client reconnected | page=Method
+[api] 00:54:32  NAV     Opened page "Method"
+[api] 00:54:36  WS      client disconnected (code 1001) | page=Method
+[api] 00:54:37  WS      client reconnected | page=Glossary
+[api] 00:54:37  NAV     Opened page "Glossary"
+[api] 00:54:41  WS      client disconnected (code 1001) | page=Glossary
+[api] 00:54:41  WS      client reconnected | page=Design system
+[api] 00:54:41  NAV     Opened page "Design system"
+[api] 00:54:45  WS      client disconnected (code 1001) | page=Design system
+[web] 12:54:57 AM [vite] (client) hmr update /src/index.css, /src/components/sim/SimCanvas.tsx
+[api] 00:55:03  WS      client connected | page=Overview
+[api] 00:55:03  NAV     Opened page "Overview"
+[api] 00:55:07  SET     Render quality: High -> Medium | page=Overview
+[api] 00:55:07  SET     Render quality: High -> Medium | page=Overview
+[api] 00:55:07  SET     Render quality: High -> Medium | page=Overview
+[api] 00:55:07  WS      client disconnected (code 1001) | page=Overview
+[api] 00:55:07  WS      client connected | page=Overview
+[api] 00:55:07  NAV     Opened page "Overview"
+[api] 00:55:11  SET     Render quality: High -> Medium | page=Overview
+[api] 00:55:11  SET     Render quality: High -> Medium | page=Overview
+[api] 00:55:11  SET     Render quality: High -> Medium | page=Overview
+[api] 00:55:11  WS      client disconnected (code 1001) | page=Overview
+[web] 12:55:38 AM [vite] (client) hmr update /src/index.css, /src/pages/Simulator.tsx, /src/components/sim/SimCanvas.tsx, /src/pages/Overview.tsx, /src/pages/Replay.tsx
+[api] 00:56:03  WS      client connected | page=Overview
+[api] 00:56:03  NAV     Opened page "Overview"
+[api] 00:56:07  SET     Render quality: High -> Medium | page=Overview
+[api] 00:56:07  SET     Render quality: High -> Medium | page=Overview
+[api] 00:56:07  SET     Render quality: High -> Medium | page=Overview
+[api] 00:56:07  WS      client disconnected (code 1001) | page=Overview
+[api] 00:56:08  NAV     Opened page "Simulator"
+[api] 00:56:08  WS      client reconnected | page=Simulator
+[api] 00:56:10  SET     Render quality: High -> Medium | page=Simulator
+[api] 00:56:12  WS      client disconnected (code 1001) | page=Simulator
+[api] 00:56:12  WS      client connected | page=Overview
+[api] 00:56:12  NAV     Opened page "Overview"
+[api] 00:56:16  SET     Render quality: High -> Medium | page=Overview
+[api] 00:56:16  SET     Render quality: High -> Medium | page=Overview
+[api] 00:56:16  SET     Render quality: High -> Medium | page=Overview
+[api] 00:56:16  WS      client disconnected (code 1001) | page=Overview
+[api] 00:56:17  NAV     Opened page "Simulator"
+[api] 00:56:17  WS      client reconnected | page=Simulator
+[api] 00:56:19  SET     Render quality: High -> Medium | page=Simulator
+[api] 00:56:21  WS      client disconnected (code 1001) | page=Simulator
+[api] 00:57:17  WARN    closing an idle WebSocket (no message for 60 s)
+[api] 00:57:18  WS      client reconnected | page=Replay
+[api] 01:00:17  WARN    closing an idle WebSocket (no message for 60 s)
+[api] 01:00:18  WS      client reconnected | page=Replay
+[api] 01:02:21  WS      client connected | page=Overview
+[api] 01:02:21  NAV     Opened page "Design system"
+[api] 01:02:23  WS      client disconnected (code 1001) | page=Design system
+[api] 01:02:23  WS      client reconnected | page=Design system
+[api] 01:02:23  NAV     Opened page "Design system"
+[api] 01:02:25  WS      client disconnected (code 1001) | page=Design system
+[api] 01:02:25  WS      client reconnected | page=Design system
+[api] 01:02:25  NAV     Opened page "Design system"
+[api] 01:02:31  WS      client disconnected (code 1001) | page=Design system
+[api] 01:02:31  WS      client reconnected | page=Design system
+[api] 01:02:31  NAV     Opened page "Design system"
+[api] 01:02:33  WS      client disconnected (code 1001) | page=Design system
+[api] 01:02:33  WS      client reconnected | page=Design system
+[api] 01:02:33  NAV     Opened page "Design system"
+[api] 01:02:35  WS      client disconnected (code 1001) | page=Design system
+[web] 1:02:35 AM [vite] (client) hmr update /src/index.css
+[web] 1:02:50 AM [vite] (client) hmr update /src/index.css
+[web] 1:02:57 AM [vite] (client) hmr update /src/index.css
+[web] 1:03:06 AM [vite] (client) hmr update /src/index.css
+[api] 01:03:07  WS      client connected | page=Overview
+[api] 01:03:07  NAV     Opened page "Design system"
+[web] 1:03:09 AM [vite] (client) page reload CHANGELOG.md
+[api] 01:03:09  WS      client disconnected (code 1001) | page=Design system
+[api] 01:03:10  WS      client reconnected | page=Design system
+[api] 01:03:10  NAV     Opened page "Design system"
+[web] 1:03:11 AM [vite] (client) page reload CHANGELOG.md
+[api] 01:03:11  WS      client disconnected (code 1001) | page=Design system
+[api] 01:03:11  WS      client reconnected | page=Design system
+[api] 01:03:11  NAV     Opened page "Design system"
+[web] 1:03:13 AM [vite] (client) page reload README.md
+[api] 01:03:13  WS      client disconnected (code 1001) | page=Design system
+[api] 01:03:14  WS      client reconnected | page=Design system
+[api] 01:03:14  NAV     Opened page "Design system"
+[web] 1:03:15 AM [vite] (client) page reload README.md
+[api] 01:03:15  WS      client disconnected (code 1001) | page=Design system
+[api] 01:03:15  WS      client reconnected | page=Design system
+[api] 01:03:16  NAV     Opened page "Design system"
+[web] 1:03:17 AM [vite] (client) page reload STATUS.md
+[api] 01:03:17  WS      client disconnected (code 1001) | page=Design system
+[api] 01:03:18  WS      client reconnected | page=Design system
+[api] 01:03:18  NAV     Opened page "Design system"
+[web] 1:03:19 AM [vite] (client) page reload STATUS.md
+[api] 01:03:19  WS      client disconnected (code 1001) | page=Design system
+[api] 01:03:20  WS      client reconnected | page=Design system
+[api] 01:03:20  NAV     Opened page "Design system"
+[web] 1:03:21 AM [vite] (client) page reload scripts/.reload-tmp.ts
+[api] 01:03:21  WS      client disconnected (code 1001) | page=Design system
+[web] 1:03:21 AM [vite] (client) page reload scripts/.reload-tmp.ts
+[web] 1:03:26 AM [vite] (client) page reload README.md
+[web] 1:03:26 AM [vite] (client) page reload CHANGELOG.md
+[web] 1:03:36 AM [vite] (client) page reload CHANGELOG.md
+[web] 1:03:49 AM [vite] vite.config.ts changed, restarting server...
+[api] 01:03:49  WS      client disconnected (code 1005) | page=Replay
+[web] 1:03:49 AM [vite] server restarted.
+[api] 01:03:50  WS      client reconnected | page=Replay
+[web] 1:04:30 AM [vite] (client) hmr update /src/index.css
+[web] 1:06:11 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:33 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:35 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:36 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:38 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:39 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:41 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:43 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:44 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:06:57 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[web] 1:07:12 AM [vite] (client) [Unhandled error] SyntaxError: The requested module '/node_modules/.vite/deps/react-dom.js?v=bfd949d3' does not provide an export named 't'
+[web] 
+[api] 01:07:34  WS      client connected | page=Overview
+[api] 01:07:34  NAV     Opened page "Simulator"
+[api] 01:07:37  SET     Render quality: High -> Medium | page=Simulator
+[api] 01:07:37  WS      client disconnected (code 1001) | page=Simulator
+[api] 01:08:17  WARN    closing an idle WebSocket (no message for 60 s)
+[api] 01:08:18  WS      client reconnected | page=Replay
+[web] 1:10:28 AM [vite] (client) hmr update /src/index.css
+[web] 1:10:28 AM [vite] (client) hmr update /src/index.css
+[web] 1:10:28 AM [vite] (client) hmr update /src/index.css
+[web] 1:10:44 AM [vite] (client) hmr update /src/index.css
+[web] 1:11:14 AM [vite] vite.config.ts changed, restarting server...
+[api] 01:11:14  WS      client disconnected (code 1005) | page=Replay
+[web] 1:11:14 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+[web] 1:11:14 AM [vite] server restarted.
+[web] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[web] 
+[web]   price_notification (imported by /Users/vedaantuttarkar/Documents/EDI/data/raw/4377623e7460bdf5.html?id=1)
+[web]   stock_notification (imported by /Users/vedaantuttarkar/Documents/EDI/data/raw/4377623e7460bdf5.html?id=1)
+[web]   application (imported by /Users/vedaantuttarkar/Documents/EDI/data/raw/4377623e7460bdf5.html?id=0)
+[web] 
+[web] Are they installed?
+[web]     at file:///Users/vedaantuttarkar/Documents/EDI/node_modules/vite/dist/node/chunks/node.js:28293:33
+[web]     at async file:///Users/vedaantuttarkar/Documents/EDI/node_modules/vite/dist/node/chunks/node.js:35613:15
+[api] 01:11:15  WS      client reconnected | page=Replay
+[api] 01:13:23  WS      client disconnected (code 1012) | page=Replay
+[web] npm run dev:web exited with code SIGTERM
+--> Sending SIGTERM to other processes..
+[api] 01:13:23  BOOT    backend stopping
+[api] npm run dev:api exited with code SIGTERM

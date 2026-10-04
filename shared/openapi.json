@@ -1,0 +1,3868 @@
+{
+  "components": {
+    "schemas": {
+      "ArenaPreset": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "robots": {
+            "title": "Robots",
+            "type": "integer"
+          },
+          "source": {
+            "const": "sim_params.json",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "description",
+          "robots",
+          "source"
+        ],
+        "title": "ArenaPreset",
+        "type": "object"
+      },
+      "Assumption": {
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "minLength": 1,
+            "title": "Note",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "assumption",
+              "derived",
+              "published"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "unit": {
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "status",
+          "note"
+        ],
+        "title": "Assumption",
+        "type": "object"
+      },
+      "Assumptions": {
+        "additionalProperties": false,
+        "properties": {
+          "cellSizeM": {
+            "$ref": "#/components/schemas/Assumption"
+          },
+          "channelEfficiency": {
+            "$ref": "#/components/schemas/Assumption"
+          },
+          "headerBits": {
+            "$ref": "#/components/schemas/Assumption"
+          },
+          "senderBearingKnown": {
+            "$ref": "#/components/schemas/Assumption"
+          },
+          "tickSeconds": {
+            "$ref": "#/components/schemas/Assumption"
+          }
+        },
+        "required": [
+          "tickSeconds",
+          "cellSizeM",
+          "channelEfficiency",
+          "headerBits",
+          "senderBearingKnown"
+        ],
+        "title": "Assumptions",
+        "type": "object"
+      },
+      "BandwidthResult": {
+        "properties": {
+          "available_bps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Bps"
+          },
+          "channel_efficiency": {
+            "title": "Channel Efficiency",
+            "type": "number"
+          },
+          "demand_bps": {
+            "title": "Demand Bps",
+            "type": "number"
+          },
+          "header_bits": {
+            "title": "Header Bits",
+            "type": "number"
+          },
+          "nominal_bitrate_kbps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nominal Bitrate Kbps"
+          },
+          "patch_bits": {
+            "title": "Patch Bits",
+            "type": "number"
+          },
+          "utilisation_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utilisation Pct"
+          }
+        },
+        "required": [
+          "patch_bits",
+          "demand_bps",
+          "available_bps",
+          "utilisation_pct",
+          "nominal_bitrate_kbps",
+          "channel_efficiency",
+          "header_bits"
+        ],
+        "title": "BandwidthResult",
+        "type": "object"
+      },
+      "Comms": {
+        "additionalProperties": false,
+        "properties": {
+          "commsRadius": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000.0,
+            "title": "Commsradius",
+            "type": "number"
+          },
+          "modelVersion": {
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Modelversion",
+            "type": "integer"
+          },
+          "msgHz": {
+            "exclusiveMinimum": 0.0,
+            "title": "Msghz",
+            "type": "number"
+          },
+          "patchSize": {
+            "maximum": 15.0,
+            "minimum": 1.0,
+            "title": "Patchsize",
+            "type": "integer"
+          },
+          "quantBits": {
+            "title": "Quantbits",
+            "type": "integer"
+          },
+          "recruitThreshold": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Recruitthreshold",
+            "type": "number"
+          },
+          "recruitTurn": {
+            "minimum": 0.0,
+            "title": "Recruitturn",
+            "type": "number"
+          }
+        },
+        "required": [
+          "commsRadius",
+          "patchSize",
+          "quantBits",
+          "msgHz",
+          "modelVersion",
+          "recruitTurn",
+          "recruitThreshold"
+        ],
+        "title": "Comms",
+        "type": "object"
+      },
+      "CommsPreset": {
+        "description": "Simulation settings derived from one robot's primary link.",
+        "properties": {
+          "bitrate_kbps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bitrate Kbps"
+          },
+          "comms_radius_cells": {
+            "title": "Comms Radius Cells",
+            "type": "number"
+          },
+          "comms_radius_clamped": {
+            "title": "Comms Radius Clamped",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max_speed_m_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Speed M S"
+          },
+          "medium": {
+            "enum": [
+              "rf",
+              "ir",
+              "wifi",
+              "bluetooth",
+              "ble",
+              "uwb",
+              "other"
+            ],
+            "title": "Medium",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "radio_name": {
+            "title": "Radio Name",
+            "type": "string"
+          },
+          "range_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Range M"
+          },
+          "robot_id": {
+            "title": "Robot Id",
+            "type": "string"
+          },
+          "source": {
+            "const": "robots.json",
+            "title": "Source",
+            "type": "string"
+          },
+          "speed_cells_per_tick": {
+            "title": "Speed Cells Per Tick",
+            "type": "number"
+          },
+          "speed_clamped": {
+            "title": "Speed Clamped",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "robot_id",
+          "label",
+          "radio_name",
+          "medium",
+          "bitrate_kbps",
+          "range_m",
+          "comms_radius_cells",
+          "comms_radius_clamped",
+          "max_speed_m_s",
+          "speed_cells_per_tick",
+          "speed_clamped",
+          "notes",
+          "source"
+        ],
+        "title": "CommsPreset",
+        "type": "object"
+      },
+      "DbStatus": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ok",
+          "path",
+          "schema_version"
+        ],
+        "title": "DbStatus",
+        "type": "object"
+      },
+      "Deposit": {
+        "additionalProperties": false,
+        "properties": {
+          "nestEmit": {
+            "minimum": 0.0,
+            "title": "Nestemit",
+            "type": "number"
+          },
+          "returnFood": {
+            "minimum": 0.0,
+            "title": "Returnfood",
+            "type": "number"
+          },
+          "returnHome": {
+            "minimum": 0.0,
+            "title": "Returnhome",
+            "type": "number"
+          },
+          "trailFalloff": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Trailfalloff",
+            "type": "number"
+          }
+        },
+        "required": [
+          "returnFood",
+          "returnHome",
+          "trailFalloff",
+          "nestEmit"
+        ],
+        "title": "Deposit",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorEnvelope": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorEnvelope",
+        "type": "object"
+      },
+      "EventsAck": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "rejected": {
+            "title": "Rejected",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "accepted",
+          "rejected"
+        ],
+        "title": "EventsAck",
+        "type": "object"
+      },
+      "EventsBatch": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 200,
+            "title": "Events",
+            "type": "array"
+          },
+          "session_id": {
+            "maxLength": 64,
+            "minLength": 4,
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "events"
+        ],
+        "title": "EventsBatch",
+        "type": "object"
+      },
+      "FieldChannel": {
+        "additionalProperties": false,
+        "properties": {
+          "decay": {
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Decay",
+            "type": "number"
+          },
+          "diffusion": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Diffusion",
+            "type": "number"
+          },
+          "max": {
+            "exclusiveMinimum": 0.0,
+            "title": "Max",
+            "type": "number"
+          }
+        },
+        "required": [
+          "decay",
+          "diffusion",
+          "max"
+        ],
+        "title": "FieldChannel",
+        "type": "object"
+      },
+      "Fields": {
+        "additionalProperties": false,
+        "properties": {
+          "food": {
+            "$ref": "#/components/schemas/FieldChannel"
+          },
+          "home": {
+            "$ref": "#/components/schemas/FieldChannel"
+          },
+          "normScale": {
+            "exclusiveMinimum": 0.0,
+            "title": "Normscale",
+            "type": "number"
+          },
+          "zeroBelow": {
+            "minimum": 0.0,
+            "title": "Zerobelow",
+            "type": "number"
+          }
+        },
+        "required": [
+          "food",
+          "home",
+          "zeroBelow",
+          "normScale"
+        ],
+        "title": "Fields",
+        "type": "object"
+      },
+      "FoodDef": {
+        "additionalProperties": false,
+        "properties": {
+          "perCell": {
+            "minimum": 1.0,
+            "title": "Percell",
+            "type": "integer"
+          },
+          "radius": {
+            "exclusiveMinimum": 0.0,
+            "title": "Radius",
+            "type": "number"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "radius",
+          "perCell"
+        ],
+        "title": "FoodDef",
+        "type": "object"
+      },
+      "Grid": {
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "maximum": 1000.0,
+            "minimum": 8.0,
+            "title": "Height",
+            "type": "integer"
+          },
+          "width": {
+            "maximum": 1000.0,
+            "minimum": 8.0,
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "width",
+          "height"
+        ],
+        "title": "Grid",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "db": {
+            "$ref": "#/components/schemas/DbStatus"
+          },
+          "params": {
+            "$ref": "#/components/schemas/ParamsInfo"
+          },
+          "protocol_version": {
+            "title": "Protocol Version",
+            "type": "integer"
+          },
+          "robots": {
+            "title": "Robots",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "uptime_s": {
+            "title": "Uptime S",
+            "type": "number"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version",
+          "protocol_version",
+          "uptime_s",
+          "db",
+          "params",
+          "robots"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Hero": {
+        "additionalProperties": false,
+        "properties": {
+          "preset": {
+            "title": "Preset",
+            "type": "string"
+          },
+          "robots": {
+            "exclusiveMinimum": 0.0,
+            "title": "Robots",
+            "type": "integer"
+          },
+          "seed": {
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "warmupTicks": {
+            "minimum": 0.0,
+            "title": "Warmupticks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "preset",
+          "robots",
+          "seed",
+          "warmupTicks"
+        ],
+        "title": "Hero",
+        "type": "object"
+      },
+      "MinOnly": {
+        "additionalProperties": false,
+        "properties": {
+          "min": {
+            "exclusiveMinimum": 0.0,
+            "title": "Min",
+            "type": "number"
+          }
+        },
+        "required": [
+          "min"
+        ],
+        "title": "MinOnly",
+        "type": "object"
+      },
+      "NestDef": {
+        "additionalProperties": false,
+        "properties": {
+          "radius": {
+            "exclusiveMinimum": 0.0,
+            "title": "Radius",
+            "type": "number"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "radius"
+        ],
+        "title": "NestDef",
+        "type": "object"
+      },
+      "ParamsInfo": {
+        "properties": {
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sha256",
+          "schema_version"
+        ],
+        "title": "ParamsInfo",
+        "type": "object"
+      },
+      "ParamsResponse": {
+        "properties": {
+          "params": {
+            "$ref": "#/components/schemas/SimParams"
+          },
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sha256",
+          "schema_version",
+          "params"
+        ],
+        "title": "ParamsResponse",
+        "type": "object"
+      },
+      "PresetsResponse": {
+        "properties": {
+          "arenas": {
+            "items": {
+              "$ref": "#/components/schemas/ArenaPreset"
+            },
+            "title": "Arenas",
+            "type": "array"
+          },
+          "comms": {
+            "items": {
+              "$ref": "#/components/schemas/CommsPreset"
+            },
+            "title": "Comms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "arenas",
+          "comms"
+        ],
+        "title": "PresetsResponse",
+        "type": "object"
+      },
+      "Radio": {
+        "additionalProperties": false,
+        "properties": {
+          "bitrateKbps": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bitratekbps"
+          }
+        },
+        "required": [
+          "bitrateKbps"
+        ],
+        "title": "Radio",
+        "type": "object"
+      },
+      "RadioSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "medium": {
+            "enum": [
+              "rf",
+              "ir",
+              "wifi",
+              "bluetooth",
+              "ble",
+              "uwb",
+              "other"
+            ],
+            "title": "Medium",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "nominal_bitrate_kbps": {
+            "$ref": "#/components/schemas/SpecValue"
+          },
+          "primary": {
+            "title": "Primary",
+            "type": "boolean"
+          },
+          "protocol": {
+            "title": "Protocol",
+            "type": "string"
+          },
+          "range_m": {
+            "$ref": "#/components/schemas/SpecValue"
+          }
+        },
+        "required": [
+          "name",
+          "medium",
+          "protocol",
+          "primary",
+          "nominal_bitrate_kbps",
+          "range_m"
+        ],
+        "title": "RadioSpec",
+        "type": "object"
+      },
+      "Range": {
+        "additionalProperties": false,
+        "properties": {
+          "max": {
+            "title": "Max",
+            "type": "number"
+          },
+          "min": {
+            "title": "Min",
+            "type": "number"
+          }
+        },
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "Range",
+        "type": "object"
+      },
+      "RectDef": {
+        "additionalProperties": false,
+        "properties": {
+          "h": {
+            "minimum": 1.0,
+            "title": "H",
+            "type": "integer"
+          },
+          "w": {
+            "minimum": 1.0,
+            "title": "W",
+            "type": "integer"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "title": "RectDef",
+        "type": "object"
+      },
+      "RobotList": {
+        "properties": {
+          "gaps": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Gaps",
+            "type": "object"
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RobotSpec"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "generated_at",
+          "gaps"
+        ],
+        "title": "RobotList",
+        "type": "object"
+      },
+      "RobotP": {
+        "additionalProperties": false,
+        "properties": {
+          "bounceTurnBase": {
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Bounceturnbase",
+            "type": "number"
+          },
+          "detourJitter": {
+            "maximum": 3.141592653589793,
+            "minimum": 0.0,
+            "title": "Detourjitter",
+            "type": "number"
+          },
+          "detourTicks": {
+            "minimum": 0.0,
+            "title": "Detourticks",
+            "type": "integer"
+          },
+          "homingTurn": {
+            "minimum": 0.0,
+            "title": "Homingturn",
+            "type": "number"
+          },
+          "senseFloor": {
+            "minimum": 0.0,
+            "title": "Sensefloor",
+            "type": "number"
+          },
+          "sensorAngle": {
+            "maximum": 3.141592653589793,
+            "minimum": 0.0,
+            "title": "Sensorangle",
+            "type": "number"
+          },
+          "sensorDist": {
+            "exclusiveMinimum": 0.0,
+            "title": "Sensordist",
+            "type": "number"
+          },
+          "spawnRadiusFactor": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Spawnradiusfactor",
+            "type": "number"
+          },
+          "speed": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 5.0,
+            "title": "Speed",
+            "type": "number"
+          },
+          "turnRate": {
+            "minimum": 0.0,
+            "title": "Turnrate",
+            "type": "number"
+          },
+          "wander": {
+            "minimum": 0.0,
+            "title": "Wander",
+            "type": "number"
+          }
+        },
+        "required": [
+          "speed",
+          "sensorAngle",
+          "sensorDist",
+          "turnRate",
+          "wander",
+          "homingTurn",
+          "senseFloor",
+          "detourTicks",
+          "spawnRadiusFactor",
+          "bounceTurnBase",
+          "detourJitter"
+        ],
+        "title": "RobotP",
+        "type": "object"
+      },
+      "RobotSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "battery_min": {
+            "$ref": "#/components/schemas/SpecValue"
+          },
+          "class": {
+            "enum": [
+              "ground",
+              "aerial"
+            ],
+            "title": "Class",
+            "type": "string"
+          },
+          "diameter_mm": {
+            "$ref": "#/components/schemas/SpecValue"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "identity_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identity Notes"
+          },
+          "maker": {
+            "$ref": "#/components/schemas/TextSpec"
+          },
+          "mass_g": {
+            "$ref": "#/components/schemas/SpecValue"
+          },
+          "max_speed_m_s": {
+            "$ref": "#/components/schemas/SpecValue"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "onboard_compute": {
+            "$ref": "#/components/schemas/TextSpec"
+          },
+          "radios": {
+            "items": {
+              "$ref": "#/components/schemas/RadioSpec"
+            },
+            "title": "Radios",
+            "type": "array"
+          },
+          "retrieved_at": {
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "sensors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sensors",
+            "type": "array"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "year": {
+            "$ref": "#/components/schemas/SpecValue"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "maker",
+          "year",
+          "class",
+          "diameter_mm",
+          "mass_g",
+          "max_speed_m_s",
+          "sensors",
+          "radios",
+          "battery_min",
+          "onboard_compute",
+          "source_url",
+          "retrieved_at"
+        ],
+        "title": "RobotSpec",
+        "type": "object"
+      },
+      "Run": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "overrides": {
+            "additionalProperties": true,
+            "title": "Overrides",
+            "type": "object"
+          },
+          "params_current": {
+            "title": "Params Current",
+            "type": "boolean"
+          },
+          "params_sha256": {
+            "title": "Params Sha256",
+            "type": "string"
+          },
+          "params_version": {
+            "title": "Params Version",
+            "type": "integer"
+          },
+          "platform_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform Id"
+          },
+          "preset": {
+            "title": "Preset",
+            "type": "string"
+          },
+          "robots": {
+            "title": "Robots",
+            "type": "integer"
+          },
+          "saved": {
+            "title": "Saved",
+            "type": "boolean"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "running",
+              "finished",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ticks": {
+            "title": "Ticks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "finished_at",
+          "status",
+          "saved",
+          "name",
+          "preset",
+          "seed",
+          "robots",
+          "platform_id",
+          "overrides",
+          "params_sha256",
+          "params_version",
+          "params_current",
+          "ticks",
+          "summary"
+        ],
+        "title": "Run",
+        "type": "object"
+      },
+      "RunCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "overrides": {
+            "additionalProperties": true,
+            "title": "Overrides",
+            "type": "object"
+          },
+          "platform_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform Id"
+          },
+          "preset": {
+            "title": "Preset",
+            "type": "string"
+          },
+          "robots": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Robots",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "preset",
+          "seed",
+          "robots"
+        ],
+        "title": "RunCreate",
+        "type": "object"
+      },
+      "RunCreated": {
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "title": "RunCreated",
+        "type": "object"
+      },
+      "RunDetail": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/RunEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "keyframes": {
+            "items": {
+              "$ref": "#/components/schemas/RunKeyframe"
+            },
+            "title": "Keyframes",
+            "type": "array"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "overrides": {
+            "additionalProperties": true,
+            "title": "Overrides",
+            "type": "object"
+          },
+          "params_current": {
+            "title": "Params Current",
+            "type": "boolean"
+          },
+          "params_sha256": {
+            "title": "Params Sha256",
+            "type": "string"
+          },
+          "params_version": {
+            "title": "Params Version",
+            "type": "integer"
+          },
+          "platform_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform Id"
+          },
+          "preset": {
+            "title": "Preset",
+            "type": "string"
+          },
+          "robots": {
+            "title": "Robots",
+            "type": "integer"
+          },
+          "saved": {
+            "title": "Saved",
+            "type": "boolean"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "series": {
+            "$ref": "#/components/schemas/RunSeries"
+          },
+          "status": {
+            "enum": [
+              "running",
+              "finished",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ticks": {
+            "title": "Ticks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "finished_at",
+          "status",
+          "saved",
+          "name",
+          "preset",
+          "seed",
+          "robots",
+          "platform_id",
+          "overrides",
+          "params_sha256",
+          "params_version",
+          "params_current",
+          "ticks",
+          "summary",
+          "series",
+          "events",
+          "keyframes"
+        ],
+        "title": "RunDetail",
+        "type": "object"
+      },
+      "RunEvent": {
+        "properties": {
+          "event": {
+            "additionalProperties": true,
+            "title": "Event",
+            "type": "object"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "tick": {
+            "title": "Tick",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seq",
+          "tick",
+          "event"
+        ],
+        "title": "RunEvent",
+        "type": "object"
+      },
+      "RunKeyframe": {
+        "properties": {
+          "collected": {
+            "title": "Collected",
+            "type": "integer"
+          },
+          "crc": {
+            "title": "Crc",
+            "type": "integer"
+          },
+          "tick": {
+            "title": "Tick",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tick",
+          "crc",
+          "collected"
+        ],
+        "title": "RunKeyframe",
+        "type": "object"
+      },
+      "RunList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Run"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "RunList",
+        "type": "object"
+      },
+      "RunPatch": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saved"
+          }
+        },
+        "title": "RunPatch",
+        "type": "object"
+      },
+      "RunSeries": {
+        "properties": {
+          "collected": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Collected",
+            "type": "array"
+          },
+          "coverage": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Coverage",
+            "type": "array"
+          },
+          "dropped_bytes": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Dropped Bytes",
+            "type": "array"
+          },
+          "mean_degree": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Mean Degree",
+            "type": "array"
+          },
+          "msgs": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Msgs",
+            "type": "array"
+          },
+          "recruited": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Recruited",
+            "type": "array"
+          },
+          "rx_bytes": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Rx Bytes",
+            "type": "array"
+          },
+          "stride": {
+            "title": "Stride",
+            "type": "integer"
+          },
+          "tick": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Tick",
+            "type": "array"
+          },
+          "tx_bytes": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Tx Bytes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stride",
+          "tick",
+          "tx_bytes",
+          "rx_bytes",
+          "dropped_bytes",
+          "msgs",
+          "collected",
+          "coverage",
+          "mean_degree",
+          "recruited"
+        ],
+        "title": "RunSeries",
+        "type": "object"
+      },
+      "RunSummary": {
+        "properties": {
+          "collected": {
+            "title": "Collected",
+            "type": "integer"
+          },
+          "coverage": {
+            "title": "Coverage",
+            "type": "number"
+          },
+          "dropped_bytes": {
+            "title": "Dropped Bytes",
+            "type": "integer"
+          },
+          "rx_bytes": {
+            "title": "Rx Bytes",
+            "type": "integer"
+          },
+          "ticks": {
+            "title": "Ticks",
+            "type": "integer"
+          },
+          "tx_bytes": {
+            "title": "Tx Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ticks",
+          "collected",
+          "coverage",
+          "tx_bytes",
+          "rx_bytes",
+          "dropped_bytes"
+        ],
+        "title": "RunSummary",
+        "type": "object"
+      },
+      "SimParams": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "$Schema"
+          },
+          "assumptions": {
+            "$ref": "#/components/schemas/Assumptions"
+          },
+          "comms": {
+            "$ref": "#/components/schemas/Comms"
+          },
+          "defaultPreset": {
+            "title": "Defaultpreset",
+            "type": "string"
+          },
+          "deposit": {
+            "$ref": "#/components/schemas/Deposit"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/Fields"
+          },
+          "grid": {
+            "$ref": "#/components/schemas/Grid"
+          },
+          "presets": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WorldPreset"
+            },
+            "title": "Presets",
+            "type": "object"
+          },
+          "radio": {
+            "$ref": "#/components/schemas/Radio"
+          },
+          "robot": {
+            "$ref": "#/components/schemas/RobotP"
+          },
+          "schemaVersion": {
+            "const": 2,
+            "title": "Schemaversion",
+            "type": "integer"
+          },
+          "ui": {
+            "$ref": "#/components/schemas/Ui"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "grid",
+          "fields",
+          "deposit",
+          "robot",
+          "comms",
+          "radio",
+          "assumptions",
+          "ui",
+          "presets",
+          "defaultPreset"
+        ],
+        "title": "SimParams",
+        "type": "object"
+      },
+      "SpecValue": {
+        "additionalProperties": false,
+        "description": "One numeric spec with its provenance.",
+        "properties": {
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "status": {
+            "enum": [
+              "published",
+              "derived",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value",
+          "unit",
+          "status"
+        ],
+        "title": "SpecValue",
+        "type": "object"
+      },
+      "StreamProtocol": {
+        "description": "Self-description of ``/api/stream`` (also gives the frontend generated types).",
+        "properties": {
+          "client_example": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "event": "#/components/schemas/WsClientEvents",
+                    "hello": "#/components/schemas/WsHelloClient",
+                    "ping": "#/components/schemas/WsPing",
+                    "run_state": "#/components/schemas/WsRunStateClient",
+                    "telemetry": "#/components/schemas/WsTelemetry"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/WsHelloClient"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsPing"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsTelemetry"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsRunStateClient"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsClientEvents"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Example"
+          },
+          "heartbeat_s": {
+            "title": "Heartbeat S",
+            "type": "number"
+          },
+          "idle_timeout_s": {
+            "title": "Idle Timeout S",
+            "type": "number"
+          },
+          "server_example": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "ack": "#/components/schemas/WsAck",
+                    "error": "#/components/schemas/WsError",
+                    "hello": "#/components/schemas/WsHelloServer",
+                    "pong": "#/components/schemas/WsPong",
+                    "run_state": "#/components/schemas/WsRunStateServer",
+                    "sweep_progress": "#/components/schemas/WsSweepProgress"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/WsHelloServer"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsPong"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsAck"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsRunStateServer"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsSweepProgress"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WsError"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server Example"
+          },
+          "telemetry_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Telemetry Columns",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "telemetry_columns",
+          "heartbeat_s",
+          "idle_timeout_s"
+        ],
+        "title": "StreamProtocol",
+        "type": "object"
+      },
+      "Sweep": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "done": {
+            "title": "Done",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "params_current": {
+            "title": "Params Current",
+            "type": "boolean"
+          },
+          "params_sha256": {
+            "title": "Params Sha256",
+            "type": "string"
+          },
+          "request": {
+            "$ref": "#/components/schemas/SweepCreate"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "finished",
+              "cancelled",
+              "failed",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "finished_at",
+          "status",
+          "request",
+          "params_sha256",
+          "params_current",
+          "total",
+          "done",
+          "error"
+        ],
+        "title": "Sweep",
+        "type": "object"
+      },
+      "SweepCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "bit_depths": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Bit Depths",
+            "type": "array"
+          },
+          "platform_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform Id"
+          },
+          "preset": {
+            "title": "Preset",
+            "type": "string"
+          },
+          "seeds": {
+            "items": {
+              "maximum": 4294967295.0,
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Seeds",
+            "type": "array"
+          },
+          "sizes": {
+            "items": {
+              "maximum": 200.0,
+              "minimum": 1.0,
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Sizes",
+            "type": "array"
+          },
+          "ticks": {
+            "minimum": 10.0,
+            "title": "Ticks",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "preset",
+          "sizes",
+          "seeds",
+          "ticks",
+          "bit_depths"
+        ],
+        "title": "SweepCreate",
+        "type": "object"
+      },
+      "SweepCreated": {
+        "properties": {
+          "sweep_id": {
+            "title": "Sweep Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sweep_id"
+        ],
+        "title": "SweepCreated",
+        "type": "object"
+      },
+      "SweepDetail": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "done": {
+            "title": "Done",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "params_current": {
+            "title": "Params Current",
+            "type": "boolean"
+          },
+          "params_sha256": {
+            "title": "Params Sha256",
+            "type": "string"
+          },
+          "request": {
+            "$ref": "#/components/schemas/SweepCreate"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SweepRunResult"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "finished",
+              "cancelled",
+              "failed",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "finished_at",
+          "status",
+          "request",
+          "params_sha256",
+          "params_current",
+          "total",
+          "done",
+          "error",
+          "results"
+        ],
+        "title": "SweepDetail",
+        "type": "object"
+      },
+      "SweepList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Sweep"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "SweepList",
+        "type": "object"
+      },
+      "SweepMetrics": {
+        "properties": {
+          "bits_sent": {
+            "title": "Bits Sent",
+            "type": "integer"
+          },
+          "bytes_per_robot_tick": {
+            "title": "Bytes Per Robot Tick",
+            "type": "number"
+          },
+          "collected": {
+            "title": "Collected",
+            "type": "integer"
+          },
+          "coverage": {
+            "title": "Coverage",
+            "type": "number"
+          },
+          "delivery_ratio": {
+            "title": "Delivery Ratio",
+            "type": "number"
+          },
+          "demand_kbps_per_robot": {
+            "title": "Demand Kbps Per Robot",
+            "type": "number"
+          },
+          "dropped_bytes": {
+            "title": "Dropped Bytes",
+            "type": "integer"
+          },
+          "field_error_max": {
+            "title": "Field Error Max",
+            "type": "number"
+          },
+          "field_error_mean": {
+            "title": "Field Error Mean",
+            "type": "number"
+          },
+          "mean_degree": {
+            "title": "Mean Degree",
+            "type": "number"
+          },
+          "rx_bytes": {
+            "title": "Rx Bytes",
+            "type": "integer"
+          },
+          "tx_bytes": {
+            "title": "Tx Bytes",
+            "type": "integer"
+          },
+          "utilisation_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Utilisation Pct"
+          }
+        },
+        "required": [
+          "collected",
+          "coverage",
+          "tx_bytes",
+          "rx_bytes",
+          "dropped_bytes",
+          "bits_sent",
+          "mean_degree",
+          "bytes_per_robot_tick",
+          "delivery_ratio",
+          "demand_kbps_per_robot",
+          "utilisation_pct",
+          "field_error_mean",
+          "field_error_max"
+        ],
+        "title": "SweepMetrics",
+        "type": "object"
+      },
+      "SweepRunResult": {
+        "properties": {
+          "bit_depth": {
+            "title": "Bit Depth",
+            "type": "integer"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms"
+          },
+          "idx": {
+            "title": "Idx",
+            "type": "integer"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SweepMetrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "robots": {
+            "title": "Robots",
+            "type": "integer"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "finished",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx",
+          "robots",
+          "seed",
+          "bit_depth",
+          "status",
+          "metrics",
+          "duration_ms"
+        ],
+        "title": "SweepRunResult",
+        "type": "object"
+      },
+      "SweepUi": {
+        "additionalProperties": false,
+        "properties": {
+          "bitDepths": {
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1,
+            "title": "Bitdepths",
+            "type": "array"
+          },
+          "maxRuns": {
+            "exclusiveMinimum": 0.0,
+            "title": "Maxruns",
+            "type": "integer"
+          },
+          "maxTicks": {
+            "exclusiveMinimum": 0.0,
+            "title": "Maxticks",
+            "type": "integer"
+          },
+          "seeds": {
+            "items": {
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "minItems": 1,
+            "title": "Seeds",
+            "type": "array"
+          },
+          "sizes": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "minItems": 1,
+            "title": "Sizes",
+            "type": "array"
+          },
+          "ticks": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "minItems": 1,
+            "title": "Ticks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sizes",
+          "seeds",
+          "ticks",
+          "bitDepths",
+          "maxRuns",
+          "maxTicks"
+        ],
+        "title": "SweepUi",
+        "type": "object"
+      },
+      "TextSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "status": {
+            "enum": [
+              "published",
+              "derived",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value",
+          "status"
+        ],
+        "title": "TextSpec",
+        "type": "object"
+      },
+      "Ui": {
+        "additionalProperties": false,
+        "properties": {
+          "bitDepths": {
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1,
+            "title": "Bitdepths",
+            "type": "array"
+          },
+          "commsRadius": {
+            "$ref": "#/components/schemas/Range"
+          },
+          "decay": {
+            "$ref": "#/components/schemas/Range"
+          },
+          "defaultSeed": {
+            "minimum": 0.0,
+            "title": "Defaultseed",
+            "type": "integer"
+          },
+          "diffusion": {
+            "$ref": "#/components/schemas/Range"
+          },
+          "hero": {
+            "$ref": "#/components/schemas/Hero"
+          },
+          "msgHz": {
+            "$ref": "#/components/schemas/MinOnly"
+          },
+          "patchSizes": {
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1,
+            "title": "Patchsizes",
+            "type": "array"
+          },
+          "robotSpeed": {
+            "$ref": "#/components/schemas/Range"
+          },
+          "robots": {
+            "$ref": "#/components/schemas/Range"
+          },
+          "sweep": {
+            "$ref": "#/components/schemas/SweepUi"
+          },
+          "ticksPerFrame": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "minItems": 1,
+            "title": "Ticksperframe",
+            "type": "array"
+          }
+        },
+        "required": [
+          "defaultSeed",
+          "ticksPerFrame",
+          "bitDepths",
+          "patchSizes",
+          "robots",
+          "commsRadius",
+          "robotSpeed",
+          "msgHz",
+          "decay",
+          "diffusion",
+          "sweep",
+          "hero"
+        ],
+        "title": "Ui",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorldPreset": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "food": {
+            "items": {
+              "$ref": "#/components/schemas/FoodDef"
+            },
+            "title": "Food",
+            "type": "array"
+          },
+          "label": {
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "nest": {
+            "$ref": "#/components/schemas/NestDef"
+          },
+          "obstacles": {
+            "items": {
+              "$ref": "#/components/schemas/RectDef"
+            },
+            "title": "Obstacles",
+            "type": "array"
+          },
+          "robots": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Robots",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "description",
+          "robots",
+          "nest",
+          "food",
+          "obstacles"
+        ],
+        "title": "WorldPreset",
+        "type": "object"
+      },
+      "WsAck": {
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "through_tick": {
+            "title": "Through Tick",
+            "type": "integer"
+          },
+          "type": {
+            "const": "ack",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "run_id",
+          "through_tick"
+        ],
+        "title": "WsAck",
+        "type": "object"
+      },
+      "WsClientEvents": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 200,
+            "title": "Events",
+            "type": "array"
+          },
+          "type": {
+            "const": "event",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "events"
+        ],
+        "title": "WsClientEvents",
+        "type": "object"
+      },
+      "WsError": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "const": "error",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "code",
+          "message"
+        ],
+        "title": "WsError",
+        "type": "object"
+      },
+      "WsHelloClient": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "session_id": {
+            "maxLength": 64,
+            "minLength": 4,
+            "title": "Session Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "hello",
+            "title": "Type",
+            "type": "string"
+          },
+          "v": {
+            "title": "V",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "v",
+          "session_id"
+        ],
+        "title": "WsHelloClient",
+        "type": "object"
+      },
+      "WsHelloServer": {
+        "properties": {
+          "server_version": {
+            "title": "Server Version",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "telemetry_columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Telemetry Columns",
+            "type": "array"
+          },
+          "type": {
+            "const": "hello",
+            "title": "Type",
+            "type": "string"
+          },
+          "v": {
+            "title": "V",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "v",
+          "server_version",
+          "session_id",
+          "telemetry_columns"
+        ],
+        "title": "WsHelloServer",
+        "type": "object"
+      },
+      "WsPing": {
+        "additionalProperties": false,
+        "properties": {
+          "t": {
+            "title": "T",
+            "type": "number"
+          },
+          "type": {
+            "const": "ping",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "t"
+        ],
+        "title": "WsPing",
+        "type": "object"
+      },
+      "WsPong": {
+        "properties": {
+          "t": {
+            "title": "T",
+            "type": "number"
+          },
+          "type": {
+            "const": "pong",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "t"
+        ],
+        "title": "WsPong",
+        "type": "object"
+      },
+      "WsRunStateClient": {
+        "additionalProperties": false,
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "running",
+              "paused",
+              "finished"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "tick": {
+            "title": "Tick",
+            "type": "integer"
+          },
+          "type": {
+            "const": "run_state",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "run_id",
+          "state",
+          "tick"
+        ],
+        "title": "WsRunStateClient",
+        "type": "object"
+      },
+      "WsRunStateServer": {
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "running",
+              "finished",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "ticks": {
+            "title": "Ticks",
+            "type": "integer"
+          },
+          "type": {
+            "const": "run_state",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "run_id",
+          "status",
+          "ticks"
+        ],
+        "title": "WsRunStateServer",
+        "type": "object"
+      },
+      "WsSweepProgress": {
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "integer"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SweepRunResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "finished",
+              "cancelled",
+              "failed",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "sweep_id": {
+            "title": "Sweep Id",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "type": {
+            "const": "sweep_progress",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "sweep_id",
+          "status",
+          "done",
+          "total"
+        ],
+        "title": "WsSweepProgress",
+        "type": "object"
+      },
+      "WsTelemetry": {
+        "additionalProperties": false,
+        "description": "A batch of per-tick rows for one run (columns: ``TELEMETRY_COLUMNS``).",
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/RunEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "keyframes": {
+            "items": {
+              "$ref": "#/components/schemas/RunKeyframe"
+            },
+            "title": "Keyframes",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "maxItems": 20000,
+            "title": "Rows",
+            "type": "array"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "telemetry",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "run_id",
+          "rows"
+        ],
+        "title": "WsTelemetry",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Runs, sweeps, robot catalogue and live telemetry for the Pheromone Swarm research instrument.",
+    "title": "Pheromone Swarm API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/bandwidth": {
+      "get": {
+        "description": "Evaluate the bandwidth model: message size, demand, available capacity and radio use.",
+        "operationId": "bandwidth_model_api_bandwidth_get",
+        "parameters": [
+          {
+            "description": "1-16, or 32 for float32",
+            "in": "query",
+            "name": "bit_depth",
+            "required": true,
+            "schema": {
+              "description": "1-16, or 32 for float32",
+              "title": "Bit Depth",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "patch_size",
+            "required": true,
+            "schema": {
+              "maximum": 15,
+              "minimum": 1,
+              "title": "Patch Size",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "msg_hz",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Msg Hz",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "neighbours",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Neighbours",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "platform_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Platform Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BandwidthResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Bandwidth Model",
+        "tags": [
+          "core"
+        ]
+      }
+    },
+    "/api/events": {
+      "post": {
+        "description": "Accept a batch of browser events (Appendix A schema) and narrate them in the terminal.",
+        "operationId": "post_events_api_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventsBatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventsAck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Post Events",
+        "tags": [
+          "events"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "description": "Liveness, versions, database status and the loaded parameter hash.",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "core"
+        ]
+      }
+    },
+    "/api/params": {
+      "get": {
+        "description": "The validated simulation parameters (`shared/sim_params.json`) and their sha256.",
+        "operationId": "params_api_params_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParamsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Params",
+        "tags": [
+          "core"
+        ]
+      }
+    },
+    "/api/presets": {
+      "get": {
+        "description": "Arena presets and the comms presets derived from each robot's primary radio.",
+        "operationId": "presets_api_presets_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresetsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Presets",
+        "tags": [
+          "core"
+        ]
+      }
+    },
+    "/api/robots": {
+      "get": {
+        "description": "The robot catalogue, with per-field provenance and the fields marked unavailable.",
+        "operationId": "robots_api_robots_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RobotList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Robots",
+        "tags": [
+          "core"
+        ]
+      }
+    },
+    "/api/robots/{robot_id}": {
+      "get": {
+        "description": "One robot from the catalogue, with sources and quotes for every spec.",
+        "operationId": "robot_api_robots__robot_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "robot_id",
+            "required": true,
+            "schema": {
+              "title": "Robot Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RobotSpec"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Robot",
+        "tags": [
+          "core"
+        ]
+      }
+    },
+    "/api/runs": {
+      "get": {
+        "description": "List recorded runs, newest first by default, with paging and sorting.",
+        "operationId": "list_runs_api_runs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "-created_at",
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "saved",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Saved",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "List Runs",
+        "tags": [
+          "runs"
+        ]
+      },
+      "post": {
+        "description": "Register a new interactive run before its telemetry streams in.",
+        "operationId": "create_run_api_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunCreated"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Create Run",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/runs/{run_id}": {
+      "delete": {
+        "description": "Delete a run and all its telemetry.",
+        "operationId": "delete_run_api_runs__run_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Delete Run",
+        "tags": [
+          "runs"
+        ]
+      },
+      "get": {
+        "description": "One run with its telemetry series, arena events and replay keyframes.",
+        "operationId": "get_run_api_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_points",
+            "required": false,
+            "schema": {
+              "default": 800,
+              "maximum": 5000,
+              "minimum": 10,
+              "title": "Max Points",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Get Run",
+        "tags": [
+          "runs"
+        ]
+      },
+      "patch": {
+        "description": "Rename a run or mark it saved.",
+        "operationId": "patch_run_api_runs__run_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Patch Run",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/stream/protocol": {
+      "get": {
+        "description": "The WebSocket message schema for `/api/stream`, as JSON Schema.",
+        "operationId": "protocol_api_stream_protocol_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamProtocol"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Protocol",
+        "tags": [
+          "stream"
+        ]
+      }
+    },
+    "/api/sweeps": {
+      "get": {
+        "description": "List sweeps with their status and progress.",
+        "operationId": "list_sweeps_api_sweeps_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SweepList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "List Sweeps",
+        "tags": [
+          "sweeps"
+        ]
+      },
+      "post": {
+        "description": "Queue a sweep (sizes \u00d7 seeds \u00d7 bit depths) to run on the server's worker processes.",
+        "operationId": "create_sweep_api_sweeps_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SweepCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SweepCreated"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Create Sweep",
+        "tags": [
+          "sweeps"
+        ]
+      }
+    },
+    "/api/sweeps/{sweep_id}": {
+      "get": {
+        "description": "One sweep with every run's metrics.",
+        "operationId": "get_sweep_api_sweeps__sweep_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SweepDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Get Sweep",
+        "tags": [
+          "sweeps"
+        ]
+      }
+    },
+    "/api/sweeps/{sweep_id}/cancel": {
+      "post": {
+        "description": "Cancel a queued or running sweep; finished runs are kept.",
+        "operationId": "cancel_sweep_api_sweeps__sweep_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sweep_id",
+            "required": true,
+            "schema": {
+              "title": "Sweep Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sweep"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Cancel Sweep",
+        "tags": [
+          "sweeps"
+        ]
+      }
+    }
+  }
+}

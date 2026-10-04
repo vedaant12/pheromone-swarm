@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)})
+(window,'GTM-TL6ZG3CC','google_tags_first_party');</script><script>(function(w,d,s,l){w[l]=w[l]||[];(function(){w[l].push(arguments);})('set', 'developer_id.dYzg1YT', true);
+		w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s);j.async=true;j.src='/g4sg/';
+		f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer');</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Duckiebot Configurations — The Duckiebot Operation Manual - daffy</title>
+<!-- Loaded before other Sphinx assets -->
+<link href="../../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet"/>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet"/>
+<link href="../../_static/vendor/fontawesome/5.13.0/css/all.min.css" rel="stylesheet"/>
+<link as="font" crossorigin="" href="../../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="../../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
+<link href="../../_static/pygments.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" rel="stylesheet" type="text/css"/>
+<link href="../../_static/togglebutton.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/copybutton.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/mystnb.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/sphinx-thebe.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/header.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/todo.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/framed_figure.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/sidebar.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/no_download_button.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/text.css" rel="stylesheet" type="text/css"/>
+<link href="../../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" rel="stylesheet" type="text/css"/>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf" rel="preload"/>
+<script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+<script src="../../_static/jquery.js"></script>
+<script src="../../_static/underscore.js"></script>
+<script src="../../_static/doctools.js"></script>
+<script src="../../_static/clipboard.min.js"></script>
+<script src="../../_static/copybutton.js"></script>
+<script src="../../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+<script>let toggleHintShow = 'Click to show';</script>
+<script>let toggleHintHide = 'Click to hide';</script>
+<script>let toggleOpenOnPrint = 'true';</script>
+<script src="../../_static/togglebutton.js"></script>
+<script defer="defer" id="hs-script-loader" src="//js.hs-scripts.com/8795519.js" sync="sync"></script>
+<script src="../../_static/header.js"></script>
+<script src="../../_static/sidebar.js"></script>
+<script src="../../_static/iframe.embedded.js"></script>
+<script src="../../_static/string.format.js"></script>
+<script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+<script src="../../_static/design-tabs.js"></script>
+<script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+<script async="async" src="../../_static/sphinx-thebe.js"></script>
+<script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link href="https://docs.duckietown.com/daffy/opmanual-duckiebot/preliminaries_hardware/duckiebot_configurations/index.html" rel="canonical"/>
+<link href="../../_static/favicon.ico" rel="shortcut icon"/>
+<link href="../../genindex.html" rel="index" title="Index"/>
+<link href="../../search.html" rel="search" title="Search"/>
+<link href="../get_hardware/index.html" rel="next" title="Getting the Duckiebot hardware"/>
+<link href="../../intro.html" rel="prev" title="The Duckiebot Operation Manual"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en-US" name="docsearch:language"/>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-ZFHTM2XNBD"></script>
+<script>
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag(){ dataLayer.push(arguments); }
+                    gtag('js', new Date());
+                    gtag('config', 'G-ZFHTM2XNBD');
+                </script>
+<meta content="There have been many iterations of Duckiebots models and versions. Find the distinctions here." name="description"/><meta content="Duckietown, Duckiebot, configurations" name="keywords"/></head>
+<body data-offset="60" data-spy="scroll" data-target="#bd-toc-nav">
+<!-- Checkboxes to toggle the left sidebar -->
+<input aria-label="Toggle navigation sidebar" class="sidebar-toggle" id="__navigation" name="__navigation" type="checkbox"/>
+<label class="overlay overlay-navbar" for="__navigation">
+<div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input aria-label="Toggle in-page Table of Contents" class="sidebar-toggle" id="__page-toc" name="__page-toc" type="checkbox"/>
+<label class="overlay overlay-pagetoc" for="__page-toc">
+<div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"> </div>
+<div class="header header-item noprint"></div>
+<div class="container-fluid" id="banner"></div>
+<div class="container-xl">
+<div class="row">
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+<div class="bd-sidebar__content">
+<div class="bd-sidebar__top"><div class="navbar-brand-box">
+<a class="navbar-brand text-wrap" href="../../index.html">
+<!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+<img alt="logo" class="logo" src="../../_static/logo.png"/>
+<h1 class="site-logo" id="site-title">The Duckiebot Operation Manual - daffy</h1>
+</a>
+</div><form action="../../search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="icon fas fa-search"></i>
+<input aria-label="Search this book..." autocomplete="off" class="form-control" id="search-input" name="q" placeholder="Search this book..." type="search"/>
+</form><nav aria-label="Main" class="bd-links" id="bd-docs-nav">
+<div class="bd-toc-item active">
+<ul class="nav bd-sidenav bd-sidenav__home-link">
+<li class="toctree-l1">
+<a class="reference internal" href="../../intro.html">
+                    The Duckiebot Operation Manual
+                </a>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+<span class="caption-text">
+  Duckiebot Assembly
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active">
+<a class="current reference internal" href="#">
+   Duckiebot Configurations
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../get_hardware/index.html">
+   Getting the Duckiebot hardware
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../assembly/db21j/index.html">
+   Assembly - Duckiebot
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB21J
+    </span>
+</code>
+</a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../assembly/db21m/index.html">
+   Assembly - Duckiebot
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB21M
+    </span>
+</code>
+</a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/faq/index.html">
+   Duckiebot FAQ Guide
+  </a>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+<span class="caption-text">
+  Software Setup
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children">
+<a class="reference internal" href="../../setup/setup_laptop/index.html">
+   Setup - Laptop
+  </a>
+<input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/>
+<label for="toctree-checkbox-1">
+<i class="fas fa-chevron-down">
+</i>
+</label>
+<ul>
+<li class="toctree-l2">
+<a class="reference internal" href="../../setup/setup_laptop/setup_dependencies.html">
+     Step 1: Dependency Installation
+    </a>
+</li>
+<li class="toctree-l2">
+<a class="reference internal" href="../../setup/setup_laptop/setup_docker.html">
+     Step 2: Docker Installation
+    </a>
+</li>
+<li class="toctree-l2">
+<a class="reference internal" href="../../setup/setup_laptop/setup_dt_shell.html">
+     Step 3: Duckietown Shell Installation
+    </a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children">
+<a class="reference internal" href="../../setup/setup_account/index.html">
+   Setup - Accounts
+  </a>
+<input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/>
+<label for="toctree-checkbox-2">
+<i class="fas fa-chevron-down">
+</i>
+</label>
+<ul>
+<li class="toctree-l2">
+<a class="reference internal" href="../../setup/setup_account/duckietown_accounts.html">
+     Step 1: Duckietown Account Setup
+    </a>
+</li>
+<li class="toctree-l2">
+<a class="reference internal" href="../../setup/setup_account/docker_accounts.html">
+     Step 2: Docker Account Setup
+    </a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children">
+<a class="reference internal" href="../../setup/setup_sd_card/index.html">
+   Setup - Duckiebot SD Card
+  </a>
+<input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/>
+<label for="toctree-checkbox-3">
+<i class="fas fa-chevron-down">
+</i>
+</label>
+<ul>
+<li class="toctree-l2">
+<a class="reference internal" href="../../setup/setup_sd_card/gui.html">
+     Burn the SD card - GUI
+    </a>
+</li>
+<li class="toctree-l2">
+<a class="reference internal" href="../../setup/setup_sd_card/cli.html">
+     Burn the SD card - CLI
+    </a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../setup/setup_boot/index.html">
+   Setup - Booting the Duckiebot
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../setup/setup_dashboard/index.html">
+   Setup - Duckiebot Dashboard
+  </a>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+<span class="caption-text">
+  Duckiebot Operations
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1">
+<a class="reference internal" href="../../operations/handling/db21.html">
+   Handling - Duckiebot
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB21
+    </span>
+</code>
+</a>
+</li>
+<li class="toctree-l1 has-children">
+<a class="reference internal" href="../../operations/dashboard/index.html">
+   Operation - Use the Dashboard
+  </a>
+<input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/>
+<label for="toctree-checkbox-4">
+<i class="fas fa-chevron-down">
+</i>
+</label>
+<ul>
+<li class="toctree-l2">
+<a class="reference internal" href="../../operations/dashboard/user_hardware_testing_tools.html">
+     Hardware Component Testing
+    </a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../operations/make_it_move/index.html">
+   Operation - Make it Move
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../operations/make_it_see/index.html">
+   Operation - Make it See
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../operations/make_it_shine/index.html">
+   Operation - Make it Shine
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../operations/software_tools/index.html">
+   Operation - Software Tools
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../operations/calibration_camera/index.html">
+   Calibration - Camera
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../operations/calibration_wheels/index.html">
+   Calibration - Wheels
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../operations/logs/index.html">
+   Operation - Taking and verifying a log
+  </a>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+<span class="caption-text">
+  Demos
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1">
+<a class="reference internal" href="../../demos/index.html">
+   Introduction to Demos
+  </a>
+</li>
+<li class="toctree-l1 has-children">
+<a class="reference internal" href="../../demos/supported/index.html">
+   Duckiebot Supported Demos
+  </a>
+<input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/>
+<label for="toctree-checkbox-5">
+<i class="fas fa-chevron-down">
+</i>
+</label>
+<ul>
+<li class="toctree-l2">
+<a class="reference internal" href="../../demos/supported/lane_following.html">
+     Lane following (
+     <code class="docutils literal notranslate">
+<span class="pre">
+       LF
+      </span>
+</code>
+     )
+    </a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children">
+<a class="reference internal" href="../../demos/legacy/index.html">
+   Duckiebot Legacy Demos
+  </a>
+<input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/>
+<label for="toctree-checkbox-6">
+<i class="fas fa-chevron-down">
+</i>
+</label>
+<ul>
+<li class="toctree-l2">
+<a class="reference internal" href="../../demos/legacy/running_demos.html">
+     General Demo Running Procedure
+    </a>
+</li>
+<li class="toctree-l2">
+<a class="reference internal" href="../../demos/legacy/lane_following_with_obstacles.html">
+     Lane following with obstacles
+    </a>
+</li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+<span class="caption-text">
+  Learning Experiences
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1">
+<a class="reference internal" href="../../lx/index.html">
+   Introduction to Learning Experiences
+  </a>
+</li>
+<li class="toctree-l1 has-children">
+<a class="reference internal" href="../../lx/supported/index.html">
+   Supported Learning Experiences
+  </a>
+<input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"/>
+<label for="toctree-checkbox-7">
+<i class="fas fa-chevron-down">
+</i>
+</label>
+<ul>
+<li class="toctree-l2">
+<a class="reference internal" href="../../lx/supported/general_running_lx.html">
+     General Exercise Running Procedure
+    </a>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children">
+<a class="reference internal" href="../../lx/experimental/index.html">
+   Experimental Learning Experiences
+  </a>
+<input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"/>
+<label for="toctree-checkbox-8">
+<i class="fas fa-chevron-down">
+</i>
+</label>
+<ul>
+<li class="toctree-l2">
+<a class="reference internal" href="../../lx/experimental/simulator_ROS_interface_lx.html">
+     Creating a Simulator ROS Wrapper
+    </a>
+</li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+<span class="caption-text">
+  Troubleshooting Guides
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/network_config/index.html">
+   Operation - Networking
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/how-to-reflash-jetson-nano-4gb-with-overlay-patch.html">
+   Debug - How to (re)flash the NVIDIA Jetson Nano 4GB developer kit
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/flashing-okdo-jetson-nano.html">
+   Flashing Instructions for the OKDO Jetson Nano C100
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/reflash_mc/index.html">
+   Debug - Re-flash Microcontroller
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/update/duckiebattery-update.html">
+   Debug - Updating a Duckiebattery
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/update/index.html">
+   Debug - Duckiebot Update
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/support/index.html">
+   Support - Requesting a Support Connection
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../debugging_and_troubleshooting/reset_dashboard.html">
+   Reset Dashboard
+  </a>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+<span class="caption-text">
+  Reference Reading
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1">
+<a class="reference internal" href="../../preliminaries_software/git/index.html">
+   Version Control with Git
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../preliminaries_software/docker/index.html">
+   Docker Basics
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../preliminaries_software/ssh/index.html">
+   Secure shell (SSH)
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../circuits_batteries/index.html">
+   Handling circuits and batteries
+  </a>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+<span class="caption-text">
+  Protips
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1">
+<a class="reference internal" href="../../protips/introduction-to-protips.html">
+   Introduction to “Protips”
+  </a>
+</li>
+<li class="toctree-l1">
+<a class="reference internal" href="../../protips/duckiebot-remote-connection.html">
+   Duckiebot Remote Connection
+  </a>
+</li>
+</ul>
+</div>
+</nav></div>
+<div class="bd-sidebar__bottom">
+<!-- To handle the deprecated key -->
+<div class="navbar_extra_footer">
+<a class="dt-book-title d-none" data-value="The Duckiebot Operation Manual" href="#"></a>
+<a class="dt-book-repository-name d-none" data-value="book-opmanual-duckiebot" href="#"></a>
+<a class="dt-book-repository-url d-none" data-value="https://github.com/duckietown/book-opmanual-duckiebot" href="#"></a>
+<a class="dt-book-branch d-none" data-value="daffy" href="#"></a>
+<a class="dt-library-distro d-none" data-value="daffy" href="#"></a>
+</div>
+</div>
+</div>
+<div id="rtd-footer-container"></div>
+</div>
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+<div class="header-article row sticky-top noprint">
+<div class="col py-1 d-flex header-article-main">
+<div class="header-article__left">
+<label class="headerbtn" data-placement="right" data-toggle="tooltip" for="__navigation" title="Toggle navigation">
+<span class="headerbtn__icon-container">
+<i class="fas fa-bars"></i>
+</span>
+</label>
+</div>
+<div class="header-article__right">
+<button class="headerbtn" data-placement="bottom" data-toggle="tooltip" onclick="toggleFullScreen()" title="Fullscreen mode">
+<span class="headerbtn__icon-container">
+<i class="fas fa-expand"></i>
+</span>
+</button>
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+<button aria-label="Source repositories" class="headerbtn menu-dropdown__trigger">
+<i class="fab fa-github"></i>
+</button>
+<div class="menu-dropdown__content">
+<ul>
+<li>
+<a class="headerbtn" data-placement="left" data-toggle="tooltip" href="https://github.com/duckietown/book-opmanual-duckiebot" title="Source repository">
+<span class="headerbtn__icon-container">
+<i class="fab fa-github"></i>
+</span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+</li>
+<li>
+<a class="headerbtn" data-placement="left" data-toggle="tooltip" href="https://github.com/duckietown/book-opmanual-duckiebot/issues/new?title=Issue%20on%20page%20%2Fpreliminaries_hardware/duckiebot_configurations/index.html&amp;body=Your%20issue%20content%20here." title="Open an issue">
+<span class="headerbtn__icon-container">
+<i class="fas fa-lightbulb"></i>
+</span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+</li>
+<li>
+<a class="headerbtn" data-placement="left" data-toggle="tooltip" href="https://github.com/duckietown/book-opmanual-duckiebot/edit//daffy/src/preliminaries_hardware/duckiebot_configurations/index.md" title="Edit this page">
+<span class="headerbtn__icon-container">
+<i class="fas fa-pencil-alt"></i>
+</span>
+<span class="headerbtn__text-container">suggest edit</span>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="menu-dropdown menu-dropdown-download-buttons">
+<button aria-label="Download this page" class="headerbtn menu-dropdown__trigger">
+<i class="fas fa-download"></i>
+</button>
+<div class="menu-dropdown__content">
+<ul>
+<li>
+<a class="headerbtn" data-placement="left" data-toggle="tooltip" href="../../_sources/preliminaries_hardware/duckiebot_configurations/index.md" title="Download source file">
+<span class="headerbtn__icon-container">
+<i class="fas fa-file"></i>
+</span>
+<span class="headerbtn__text-container">.md</span>
+</a>
+</li>
+<li>
+<button class="headerbtn" data-placement="left" data-toggle="tooltip" onclick="printPdf(this)" title="Print to PDF">
+<span class="headerbtn__icon-container">
+<i class="fas fa-file-pdf"></i>
+</span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+</li>
+</ul>
+</div>
+</div>
+<label class="headerbtn headerbtn-page-toc" for="__page-toc">
+<span class="headerbtn__icon-container">
+<i class="fas fa-list"></i>
+</span>
+</label>
+</div>
+</div>
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+<div class="tocsection onthispage pt-5 pb-3">
+<i class="fas fa-list"></i> Contents
+    </div>
+<nav aria-label="Page" id="bd-toc-nav">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#overview">
+   Overview
+  </a>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-version-2021-or-db21">
+   Duckiebot version 2021, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB21
+    </span>
+</code>
+</a>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-mooc-founder-s-edition-or-db21m">
+   Duckiebot MOOC Founder’s edition, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB21M
+    </span>
+</code>
+</a>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-version-2019-or-db19">
+   Duckiebot version 2019, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB19
+    </span>
+</code>
+</a>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-version-2018-or-db18">
+   Duckiebot version 2018, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB18
+    </span>
+</code>
+</a>
+<ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry">
+<a class="reference internal nav-link" href="#the-db18-configuration">
+     The
+     <code class="docutils literal notranslate">
+<span class="pre">
+       DB18
+      </span>
+</code>
+     configuration
+    </a>
+</li>
+<li class="toc-h3 nav-item toc-entry">
+<a class="reference internal nav-link" href="#the-db18-robotarium-configuration">
+     The
+     <code class="docutils literal notranslate">
+<span class="pre">
+       DB18-Robotarium
+      </span>
+</code>
+     configuration
+    </a>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-versions-2017-or-db17">
+   Duckiebot versions 2017, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB17
+    </span>
+</code>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+<div class="article row">
+<div class="col pl-md-3 pl-lg-5 content-container">
+<!-- Table of contents that is only displayed when printing the page -->
+<div class="onlyprint" id="jb-print-docs-body">
+<h1>Duckiebot Configurations</h1>
+<!-- Table of contents -->
+<div id="print-main-content">
+<div id="jb-print-toc">
+<div>
+<h2> Contents </h2>
+</div>
+<nav aria-label="Page">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#overview">
+   Overview
+  </a>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-version-2021-or-db21">
+   Duckiebot version 2021, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB21
+    </span>
+</code>
+</a>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-mooc-founder-s-edition-or-db21m">
+   Duckiebot MOOC Founder’s edition, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB21M
+    </span>
+</code>
+</a>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-version-2019-or-db19">
+   Duckiebot version 2019, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB19
+    </span>
+</code>
+</a>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-version-2018-or-db18">
+   Duckiebot version 2018, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB18
+    </span>
+</code>
+</a>
+<ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry">
+<a class="reference internal nav-link" href="#the-db18-configuration">
+     The
+     <code class="docutils literal notranslate">
+<span class="pre">
+       DB18
+      </span>
+</code>
+     configuration
+    </a>
+</li>
+<li class="toc-h3 nav-item toc-entry">
+<a class="reference internal nav-link" href="#the-db18-robotarium-configuration">
+     The
+     <code class="docutils literal notranslate">
+<span class="pre">
+       DB18-Robotarium
+      </span>
+</code>
+     configuration
+    </a>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry">
+<a class="reference internal nav-link" href="#duckiebot-versions-2017-or-db17">
+   Duckiebot versions 2017, or
+   <code class="docutils literal notranslate">
+<span class="pre">
+     DB17
+    </span>
+</code>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<main id="main-content" role="main">
+<div>
+<div hidden="" id="seo">
+{"description": "There have been many iterations of Duckiebots models and versions. Find the distinctions here.", "keywords": "Duckietown, Duckiebot, configurations"}
+</div>
+<div class="tex2jax_ignore mathjax_ignore section" id="duckiebot-configurations">
+<span id="id1"></span><h1>Duckiebot Configurations<a class="headerlink" href="#duckiebot-configurations" title="Permalink to this headline">#</a></h1>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-container-fluid sd-sphinx-override sd-m-0 docutils">
+<div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-3 sd-col-md-3 sd-col-lg-2 sd-p-0 sd-text-right docutils">
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">What you will need</span></p>
+</div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-9 sd-col-md-9 sd-col-lg-10 docutils">
+<ul class="simple">
+<li><p class="sd-card-text">Nothing</p></li>
+</ul>
+</div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-12 sd-col-lg-12 docutils">
+</div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-3 sd-col-md-3 sd-col-lg-2 sd-p-0 sd-text-right docutils">
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">What you will get</span></p>
+</div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-9 sd-col-md-9 sd-col-lg-10 docutils">
+<ul class="simple">
+<li><p class="sd-card-text">Knowledge of Duckiebot configuration naming conventions and their respective functionalities.</p></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>We define the different Duckiebot configurations, from the first <code class="docutils literal notranslate"><span class="pre">DB17</span></code> used during the MIT course 2.166 in 2017 to the latest available.</p>
+<p>Duckiebots <code class="docutils literal notranslate"><span class="pre">DB18</span></code> onwards can be obtained from the <a class="reference external" href="https://cutt.ly/u81K1MU">Duckietown project store</a>.</p>
+<div class="section" id="overview">
+<span id="duckiebot-configurations-overview"></span><h2>Overview<a class="headerlink" href="#overview" title="Permalink to this headline">#</a></h2>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="text-align:center head"><p>Computation</p></th>
+<th class="text-align:center head"><p>Sensing</p></th>
+<th class="text-align:center head"><p>Actuation</p></th>
+<th class="text-align:center head"><p>Memory</p></th>
+<th class="text-align:center head"><p>Power</p></th>
+<th class="text-align:center head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#duckiebot-config-db17"><span class="std std-ref">DB17</span></a></p></td>
+<td class="text-align:center"><p>RPI3</p></td>
+<td class="text-align:center"><p>Camera</p></td>
+<td class="text-align:center"><p>2x DC motors, 5x RGB LEDs</p></td>
+<td class="text-align:center"><p>32GB</p></td>
+<td class="text-align:center"><p>Off-the-shelf</p></td>
+<td class="text-align:center"><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#duckiebot-config-db18"><span class="std std-ref">DB18</span></a></p></td>
+<td class="text-align:center"><p>RPI3B+</p></td>
+<td class="text-align:center"><p>Camera</p></td>
+<td class="text-align:center"><p>2x DC motors, 5x RGB LEDs</p></td>
+<td class="text-align:center"><p>32GB</p></td>
+<td class="text-align:center"><p><a class="reference external" href="%7B#db-opmanual-dtbattery-v1%7D">Duckie-power bank</a></p></td>
+<td class="text-align:center"><p>addressable LEDs</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#duckiebot-config-db19"><span class="std std-ref">DB19</span></a></p></td>
+<td class="text-align:center"><p>RPI3B+</p></td>
+<td class="text-align:center"><p>Camera, Wheel Encoders</p></td>
+<td class="text-align:center"><p>2x DC motors, 5x RGB LEDs</p></td>
+<td class="text-align:center"><p>32GB</p></td>
+<td class="text-align:center"><p><a class="reference external" href="%7B#db-opmanual-dtbattery-v1%7D">Duckie-power bank</a></p></td>
+<td class="text-align:center"><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#duckiebot-config-db21m"><span class="std std-ref">DB21M</span></a></p></td>
+<td class="text-align:center"><p>JN2GB</p></td>
+<td class="text-align:center"><p>Camera, Wheel Encoders, ToF, IMU</p></td>
+<td class="text-align:center"><p>2x DC motors, 4x RGB LEDs, Screen</p></td>
+<td class="text-align:center"><p>32GB</p></td>
+<td class="text-align:center"><p><a class="reference external" href="%7B#db-opmanual-dtbattery-v2%7D">Duckiebattery</a></p></td>
+<td class="text-align:center"><p>Chassis v1</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#duckiebot-config-db21"><span class="std std-ref">DB21</span></a></p></td>
+<td class="text-align:center"><p>JN2GB / JN4GB</p></td>
+<td class="text-align:center"><p>Camera, Wheel Encoders, ToF, IMU</p></td>
+<td class="text-align:center"><p>2x DC motors, 4x RGB LEDs, Screen</p></td>
+<td class="text-align:center"><p>64GB</p></td>
+<td class="text-align:center"><p><a class="reference external" href="%7B#db-opmanual-dtbattery-v2%7D">Duckiebattery</a></p></td>
+<td class="text-align:center"><p>Chassis v2</p></td>
+</tr>
+</tbody>
+</table>
+<p>Legend:</p>
+<ul class="simple">
+<li><p>“JN”: NVIDIA Jetson Nano</p></li>
+<li><p>“RPI”: Raspberry Pi</p></li>
+<li><p>“ToF”: Time of flight</p></li>
+<li><p>“IMU”: Inertial Measurement Unit (Accelerometer, Gyroscope)</p></li>
+</ul>
+</div>
+<div class="section" id="duckiebot-version-2021-or-db21">
+<span id="duckiebot-config-db21"></span><h2>Duckiebot version 2021, or <code class="docutils literal notranslate"><span class="pre">DB21</span></code><a class="headerlink" href="#duckiebot-version-2021-or-db21" title="Permalink to this headline">#</a></h2>
+<p>The Duckiebot <code class="docutils literal notranslate"><span class="pre">DB21</span></code> debuted with the “<a class="reference external" href="https://www.duckietown.org/mooc">Self-Driving Cars with Duckietown</a>” massive open online course, as version <a class="reference internal" href="#duckiebot-config-db21m"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">DB21M</span></code></span></a>.</p>
+<p>Later revisions, referred to under the broader label <code class="docutils literal notranslate"><span class="pre">DB21</span></code> and then <code class="docutils literal notranslate"><span class="pre">DB21J</span></code>, improve the <code class="docutils literal notranslate"><span class="pre">DB21M</span></code> by:</p>
+<ul class="simple">
+<li><p>expanding the onboard memory from 32 GB to 64 GB;</p></li>
+<li><p>tweaking the chassis design (v1.0 -&gt; v2.0) for reduced complexity and increased stiffness;</p></li>
+<li><p>introducing a newer version of the <code class="docutils literal notranslate"><span class="pre">HUT</span></code> (v3.15); which is backwards compatible and removes the need for an additional resistor on the top button;</p></li>
+<li><p>downgrades the IMU version from <code class="docutils literal notranslate"><span class="pre">MPU-9250</span></code> to <code class="docutils literal notranslate"><span class="pre">MPU-6050</span></code> due to global chip shortages (2021-2022 chip crisis).</p></li>
+</ul>
+<p>To assemble a <code class="docutils literal notranslate"><span class="pre">DB21J</span></code> Duckiebot, follow <a class="reference internal" href="../../assembly/db21j/index.html#assembling-duckiebot-db21j"><span class="std std-ref">these</span></a> instructions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can obtain a <code class="docutils literal notranslate"><span class="pre">DB21J</span></code> Duckiebot from the <a class="reference external" href="https://cutt.ly/Q81Lg4q">Duckietown project shop</a>.</p>
+</div>
+</div>
+<div class="section" id="duckiebot-mooc-founder-s-edition-or-db21m">
+<span id="duckiebot-config-db21m"></span><h2>Duckiebot MOOC Founder’s edition, or <code class="docutils literal notranslate"><span class="pre">DB21M</span></code><a class="headerlink" href="#duckiebot-mooc-founder-s-edition-or-db21m" title="Permalink to this headline">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">DB21M</span></code> is the first Duckiebot equipped with an NVIDIA Jetson Nano 2 GB computational unit instead of a Raspberry Pi.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">DB21M</span></code> debuts in 2021 with the <a class="reference external" href="https://cutt.ly/n81LRus">first edition</a> of the massive open online course, hosted on the edX platform.</p>
+<div class="figure align-default" id="fig-db21m">
+<a class="reference internal image-reference" href="../../_images/db21m.jpg"><img alt="../../_images/db21m.jpg" loading="lazy" src="../../_images/db21m.jpg" style="width: 400px;" width="400"/></a>
+<p class="caption"><span class="caption-number">Fig. 1 </span><span class="caption-text">The Duckiebot version <code class="docutils literal notranslate"><span class="pre">DB21M</span></code>.</span><a class="headerlink" href="#fig-db21m" title="Permalink to this image">#</a></p>
+</div>
+<!--
+<div figure-id="fig:02-legacy" figure-caption="The Duckiebot version `DB21M`.">
+   <img src="02-legacy.jpg" style='width: 20em'/>
+</div>
+-->
+<p>The <code class="docutils literal notranslate"><span class="pre">DB21M</span></code> is readily recognized by its blazing blue chassis and triple-decker configuration. It is equipped with a sensor suite including: camera, time-of-flight sensor, inertial measurement unit (IMU) and wheel encoders. Moreover, the <code class="docutils literal notranslate"><span class="pre">DB21M</span></code> features new electronics (HUT v3.1, front and back bumpers), a screen, a button and a custom designed <a class="reference internal" href="../circuits_batteries/index.html#db-opmanual-dtbattery-v2"><span class="std std-ref">Duckiebattery</span></a> (not to be confused with the <a class="reference internal" href="../circuits_batteries/index.html#db-opmanual-dtbattery-v1"><span class="std std-ref">Duckie-power-bank</span></a>).</p>
+<p>To assemble a <code class="docutils literal notranslate"><span class="pre">DB21M</span></code> Duckiebot, follow <a class="reference internal" href="../../assembly/db21m/index.html#assembling-duckiebot-db21m"><span class="std std-ref">these</span></a> instructions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">DB21M</span></code> Duckiebots are no longer manufactured. If you want to obtain one you might try to find inventory leftovers from Duckietown official distributors, or reach out to the <a class="reference external" href="/cdn-cgi/l/email-protection#660e071402110714034352560213050d0f03120911084805090b">Duckietown hardware team</a>.</p>
+</div>
+<!--
+[Duckietown project shop](https://get.duckietown.com/collections/dt-robots/products/duckiebot-db21-m).  
+-->
+</div>
+<div class="section" id="duckiebot-version-2019-or-db19">
+<span id="duckiebot-config-db19"></span><h2>Duckiebot version 2019, or <code class="docutils literal notranslate"><span class="pre">DB19</span></code><a class="headerlink" href="#duckiebot-version-2019-or-db19" title="Permalink to this headline">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">DB19</span></code> is the latest version of the Duckiebot. You have a <code class="docutils literal notranslate"><span class="pre">DB19</span></code> Duckiebot for sure if you have the blue motors shown in figure <a class="reference internal" href="#fig-dc-motor-db19"><span class="std std-ref">The motors for the version DB19.</span></a>.</p>
+<div class="figure align-default" id="fig-dc-motor-db19">
+<a class="reference internal image-reference" href="../../_images/dc-motor-db19.png"><img alt="../../_images/dc-motor-db19.png" loading="lazy" src="../../_images/dc-motor-db19.png" style="width: 400px;" width="400"/></a>
+<p class="caption"><span class="caption-number">Fig. 2 </span><span class="caption-text">The motors for the version <code class="docutils literal notranslate"><span class="pre">DB19</span></code>.</span><a class="headerlink" href="#fig-dc-motor-db19" title="Permalink to this image">#</a></p>
+</div>
+<!--
+<div figure-id="fig:dc-motor-db19" figure-caption="The motors for the version `DB19`.">
+   <img src="dc-motor-db19.png" style='width: 20em'/>
+</div>
+-->
+<p>Apart from the new motors and another HUT (v. 2.1), the <code class="docutils literal notranslate"><span class="pre">DB19</span></code> is identical with the <code class="docutils literal notranslate"><span class="pre">DB18</span></code>. A complete version can be seen here:</p>
+<div class="figure align-default" id="fig-db19-complete-cad">
+<a class="reference internal image-reference" href="../../_images/db19-complete-cad.png"><img alt="../../_images/db19-complete-cad.png" loading="lazy" src="../../_images/db19-complete-cad.png" style="width: 400px;" width="400"/></a>
+<p class="caption"><span class="caption-number">Fig. 3 </span><span class="caption-text">The complete Duckiebot <code class="docutils literal notranslate"><span class="pre">DB19</span></code>.</span><a class="headerlink" href="#fig-db19-complete-cad" title="Permalink to this image">#</a></p>
+</div>
+<!--
+<div figure-id="fig:db19-complete-cad" figure-caption="The complete Duckiebot 19">
+   <img src="db19-complete-cad.png" style='width: 20em'/>
+</div>
+-->
+<p>To assemble a <code class="docutils literal notranslate"><span class="pre">DB19</span></code> Duckiebot, follow <span class="xref myst">these</span> instructions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">DB19</span></code> Duckiebots have been extremely successful but are no longer manufactured, and to the best of our knowledge only a few still exist unboxed.</p>
+</div>
+<!--
+You can obtain a `DB19` Duckiebot from the [Duckietown project shop](https://get.duckietown.com/products/duckiebot-db19).  
+-->
+</div>
+<div class="section" id="duckiebot-version-2018-or-db18">
+<span id="duckiebot-config-db18"></span><h2>Duckiebot version 2018, or <code class="docutils literal notranslate"><span class="pre">DB18</span></code><a class="headerlink" href="#duckiebot-version-2018-or-db18" title="Permalink to this headline">#</a></h2>
+<p>You have a <code class="docutils literal notranslate"><span class="pre">DB18</span></code> Duckiebot if, e.g., you have pledged to the Kickstarter.</p>
+<p>There are two configuration of the <code class="docutils literal notranslate"><span class="pre">DB18</span></code>.</p>
+<div class="section" id="the-db18-configuration">
+<span id="duckiebot-config-db18-insight"></span><h3>The <code class="docutils literal notranslate"><span class="pre">DB18</span></code> configuration<a class="headerlink" href="#the-db18-configuration" title="Permalink to this headline">#</a></h3>
+<p>The main configuration is labeled plainly as <code class="docutils literal notranslate"><span class="pre">DB18</span></code> and is designed to operate on any Duckietown. You have the <code class="docutils literal notranslate"><span class="pre">DB18</span></code> if, e.g., you are a student attending the 2019 graduate level classes in ETH or the University of Montreal, or you have pledged to Summer 2018 Kickstarter.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">DB18</span></code> supports different power bank models depending on the geographical region, but all these solutions are functionally equivalent, although their form factor is different.</p>
+<p>You can recognize a <code class="docutils literal notranslate"><span class="pre">DB18</span></code> from previous versions for having only one board in addition to the Raspberry Pi, a backplate, and the computational stack mounted in the bottom deck.</p>
+<div class="figure align-default" id="fig-db18-battery1">
+<a class="reference internal image-reference" href="../../_images/howto_assemble_finish_milestone.jpg"><img alt="../../_images/howto_assemble_finish_milestone.jpg" loading="lazy" src="../../_images/howto_assemble_finish_milestone.jpg" style="width: 400px;" width="400"/></a>
+<p class="caption"><span class="caption-number">Fig. 4 </span><span class="caption-text">A <code class="docutils literal notranslate"><span class="pre">DB18</span></code> Duckiebot assembly.</span><a class="headerlink" href="#fig-db18-battery1" title="Permalink to this image">#</a></p>
+</div>
+<div class="figure align-default" id="fig-db18-battery2">
+<a class="reference internal image-reference" href="../../_images/howto_assemble_finish_milestone-2.jpg"><img alt="../../_images/howto_assemble_finish_milestone-2.jpg" loading="lazy" src="../../_images/howto_assemble_finish_milestone-2.jpg" style="width: 400px;" width="400"/></a>
+<p class="caption"><span class="caption-number">Fig. 5 </span><span class="caption-text">Another <code class="docutils literal notranslate"><span class="pre">DB18</span></code> Duckiebot assembly, with different battery.</span><a class="headerlink" href="#fig-db18-battery2" title="Permalink to this image">#</a></p>
+</div>
+<!--
+<div figure-id="fig:db18-battery1" figure-caption="A Duckiebot DB18 assembly.">
+   <img src="howto_assemble_finish_milestone.jpg" style='width: 20em'/>
+</div>
+
+<div figure-id="fig:db18-battery2" figure-caption="Another Duckiebot DB18 assembly, with a different battery.">
+   <img src="howto_assemble_finish_milestone-2.jpg" style='width: 20em'/>
+</div>
+-->
+<p>To assemble a <code class="docutils literal notranslate"><span class="pre">DB18</span></code> Duckiebot, follow <span class="xref myst">these</span> instructions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">DB18</span></code> Duckiebots are no longer manufactured. There are very few unopened <code class="docutils literal notranslate"><span class="pre">DB18</span></code> boxes in the world. For additional information, reach out to contact the <a class="reference external" href="/cdn-cgi/l/email-protection#3951584b5d4e584b5c1c0d095d4c5a52505c4d564e57175a5654">Duckietown hardware team</a>.</p>
+</div>
+<!--
+You can obtain a `DB18` Duckiebot from the [Duckietown project shop](https://get.duckietown.com/products/duckiebot-db18).  
+-->
+</div>
+<div class="section" id="the-db18-robotarium-configuration">
+<span id="duckiebot-config-db18-robotarium"></span><h3>The <code class="docutils literal notranslate"><span class="pre">DB18-Robotarium</span></code> configuration<a class="headerlink" href="#the-db18-robotarium-configuration" title="Permalink to this headline">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">DB18-Robotarium</span></code> configuration adds to the <code class="docutils literal notranslate"><span class="pre">DB18</span></code> the hardware necessary to operate in Robotariums (a.k.a. Duckietown Autolabs): continuously operating Duckietowns. They are otherwise identical to the <code class="docutils literal notranslate"><span class="pre">DB18</span></code>.</p>
+<p>The additional hardware consists of a top localization April Tag infrastructure and an “auto-charging” mod, which allows Duckiebots to dock to charging stations and estimate the residual battery charge.</p>
+<p>Autolabs are experimental Duckietown features, currently under development. You will find <code class="docutils literal notranslate"><span class="pre">DB18-Robotarium</span></code> models in university research labs.</p>
+<p>If you are interested in obtaining <code class="docutils literal notranslate"><span class="pre">DB18-Robotarium</span></code> Duckiebots, or in building your Duckietown Autolab, contact the <a class="reference external" href="/cdn-cgi/l/email-protection#a0c9cec6cf859490c4d5c3cbc9c5d4cfd7ce8ec3cfcd">Duckietown team</a>.</p>
+<div class="figure align-default" id="fig-db18-robotarium">
+<a class="reference internal image-reference" href="../../_images/a-glimpse-in-the-robotariums.png"><img alt="../../_images/a-glimpse-in-the-robotariums.png" loading="lazy" src="../../_images/a-glimpse-in-the-robotariums.png" style="width: 400px;" width="400"/></a>
+<p class="caption"><span class="caption-number">Fig. 6 </span><span class="caption-text">A Duckiebot in <code class="docutils literal notranslate"><span class="pre">DB18-Robotarium</span></code> configuration.</span><a class="headerlink" href="#fig-db18-robotarium" title="Permalink to this image">#</a></p>
+</div>
+<!--
+<div figure-id="fig:db18-robotarium" figure-caption="A Duckiebot in DB18-Robotarium configuration.">
+   <img src="a-glimpse-in-the-robotariums.png" style='width: 25em'/>
+</div>
+-->
+</div>
+</div>
+<div class="section" id="duckiebot-versions-2017-or-db17">
+<span id="duckiebot-config-db17"></span><h2>Duckiebot versions 2017, or <code class="docutils literal notranslate"><span class="pre">DB17</span></code><a class="headerlink" href="#duckiebot-versions-2017-or-db17" title="Permalink to this headline">#</a></h2>
+<p>In the  <code class="docutils literal notranslate"><span class="pre">DB17</span></code> version, we had several configurations.</p>
+<p>The configurations are defined with a root: <code class="docutils literal notranslate"><span class="pre">DB17-</span></code>, indicating the “bare bones” Duckiebot used in the Fall 2017 synchronized course, and an appendix <code class="docutils literal notranslate"><span class="pre">y</span></code> which can be the union (in any order) of any or all of the elements of the optional hardware set <span class="math notranslate nohighlight">\(\mathbb{O} = \{\)</span><code class="docutils literal notranslate"><span class="pre">w</span></code>, <code class="docutils literal notranslate"><span class="pre">j</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">l</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code><span class="math notranslate nohighlight">\(\}\)</span>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">DB17</span></code> Duckiebot can navigate autonomously in a Duckietown, but cannot communicate with other Duckiebots.</p>
+<p>The elements of <span class="math notranslate nohighlight">\(\mathbb{O}\)</span> are labels identifying optional hardware that aids in the development phase and enables the Duckiebot to talk to other Duckiebots. The labels stand for:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">w</span></code>: 5 GHz <strong>w</strong>ireless adapter to facilitate streaming of images;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">j</span></code>: wireless <strong>j</strong>oypad that facilitates manual remote control;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">d</span></code>: USB <strong>d</strong>rive for additional storage space;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c</span></code>: a different <strong>c</strong>astor wheel to <em>replace</em> the preexisting omni-directional wheel;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p</span></code>: <strong>P</strong>WM hat for convenient powering of the DC motor hat;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">l</span></code>: includes <strong>L</strong>EDs, LED hat, bumpers and the necessary mechanical bits to set the bumpers in place. Note that the installation of the bumpers induces the <em>replacement</em> of a few <code class="docutils literal notranslate"><span class="pre">DB17</span></code> components;</p></li>
+</ul>
+<!--
+Note: During the Fall 2017 course, three Duckietown Engineering Co. branches (Zurich, Montreal, Chicago) are using these configuration naming conventions. Moreover, all institutions release hardware to their Engineers in training in two phases.
+
+
+For information on acquiring the parts for these older configurations please see [`DB17-wjd`](https://docs.duckietown.org/DT17/opmanual_duckiebot/out/acquiring_parts_c0.html) or [`DB17-wjdlc`](https://docs.duckietown.org/DT17/opmanual_duckiebot/out/acquiring_parts_c1.html).
+-->
+<p>It may be convenient at times to refer to hybrid configurations including any of the <code class="docutils literal notranslate"><span class="pre">DB17-jwcd</span></code> in conjunction with a <em>subset</em> of the <code class="docutils literal notranslate"><span class="pre">DB17-l</span></code> components. In order to disambiguate, we define partial upgrades as:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DB17-l1</span></code>: <em>adds</em> a PWM hat to <code class="docutils literal notranslate"><span class="pre">DB17</span></code>, in addition to a short USB angled power cable and a M-M power wire;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DB17-l2</span></code>: <em>adds</em> a bumpers set to <code class="docutils literal notranslate"><span class="pre">DB17</span></code>, in addition to the mechanical bits to assemble it;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DB17-l3</span></code>: <em>adds</em> a LED hat and 5 RGB LEDs to <code class="docutils literal notranslate"><span class="pre">DB17-l1l2</span></code>, in addition to the F-F wires to connect the LEDs to the LED board.</p></li>
+</ul>
+<p>Note: introducing the PWM hat in <code class="docutils literal notranslate"><span class="pre">DB17-l1</span></code> induces a <em>replacement</em> of the <span class="xref myst">spliced cable</span> powering solution for the DC motor hat. Details can be found in <span class="xref myst"></span>.</p>
+<ul class="simple">
+<li><p><strong>Functions</strong>: <code class="docutils literal notranslate"><span class="pre">DB17-l</span></code> is the necessary configuration to enable communication between Duckiebots, hence fleet behaviors (e.g., negotiating the crossing of an intersection). Subset configurations are sometimes used in a standalone way for: (<code class="docutils literal notranslate"><span class="pre">DB17-l1</span></code>) avoid using a sliced power cable to power the DC motor hat in <code class="docutils literal notranslate"><span class="pre">DB17</span></code>, and (<code class="docutils literal notranslate"><span class="pre">DB17-l2</span></code>) for purely aesthetic reasons.</p></li>
+</ul>
+</div>
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./preliminaries_hardware/duckiebot_configurations"
+        },
+        predefinedOutput: true
+    }
+    </script>
+<script>kernelName = 'python3'</script>
+</div>
+</main>
+<footer class="footer-article noprint">
+<!-- Previous / next buttons -->
+<div class="prev-next-area">
+<a class="left-prev" href="../../intro.html" id="prev-link" title="previous page">
+<i class="fas fa-angle-left"></i>
+<div class="prev-next-info">
+<p class="prev-next-subtitle">previous</p>
+<p class="prev-next-title">The Duckiebot Operation Manual</p>
+</div>
+</a>
+<a class="right-next" href="../get_hardware/index.html" id="next-link" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Getting the Duckiebot hardware</p>
+</div>
+<i class="fas fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+</div>
+<div class="footer-content row">
+<footer class="col footer"><p>
+  
+    By Duckietown, Inc.<br/>
+  
+      © Copyright 2025.<br/>
+</p>
+</footer>
+</div>
+</div>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"49d5aa38160a46638f91b5e7da4fd092","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

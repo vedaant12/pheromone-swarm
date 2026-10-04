@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-03T00:00:00Z",
+  "robots": [
+    {
+      "id": "test-bot",
+      "name": "Test Bot",
+      "maker": { "value": "Test Lab", "status": "published", "source_url": "https://example.org/bot", "quote": "Test Lab" },
+      "year": { "value": 2020, "unit": "year", "status": "published", "source_url": "https://example.org/bot", "quote": "2020" },
+      "class": "ground",
+      "diameter_mm": { "value": 70, "unit": "mm", "status": "published", "source_url": "https://example.org/bot", "quote": "70 mm" },
+      "mass_g": { "value": null, "unit": "g", "status": "unavailable", "notes": "not published" },
+      "max_speed_m_s": { "value": 0.25, "unit": "m/s", "status": "published", "source_url": "https://example.org/bot", "quote": "0.25 m/s" },
+      "sensors": ["infrared proximity"],
+      "radios": [
+        {
+          "name": "Test radio",
+          "medium": "rf",
+          "protocol": "test",
+          "primary": true,
+          "nominal_bitrate_kbps": { "value": 250, "unit": "kbit/s", "status": "published", "source_url": "https://example.org/bot", "quote": "250 kbps" },
+          "range_m": { "value": 10, "unit": "m", "status": "published", "source_url": "https://example.org/bot", "quote": "10 m" }
+        }
+      ],
+      "battery_min": { "value": null, "unit": "min", "status": "unavailable", "notes": "not published" },
+      "onboard_compute": { "value": "Test MCU", "status": "published", "source_url": "https://example.org/bot", "quote": "Test MCU" },
+      "source_url": "https://example.org/bot",
+      "retrieved_at": "2026-10-03T00:00:00Z"
+    }
+  ]
+}

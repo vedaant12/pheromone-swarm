@@ -1,0 +1,86 @@
+{
+  "at": "2026-10-03T19:04:03.105Z",
+  "base": "http://localhost:4173",
+  "machine": "Apple M4, 10 cores, Node v26.7.0",
+  "seconds": 6,
+  "frames": [
+    {
+      "robots": 20,
+      "frames": 361,
+      "meanFps": 60.1,
+      "p50Ms": 16.7,
+      "p95Ms": 16.8,
+      "worstMs": 16.8,
+      "longFrames": 0,
+      "ticksAdvanced": 1761
+    },
+    {
+      "robots": 50,
+      "frames": 361,
+      "meanFps": 60.2,
+      "p50Ms": 16.7,
+      "p95Ms": 16.8,
+      "worstMs": 16.8,
+      "longFrames": 0,
+      "ticksAdvanced": 1757
+    },
+    {
+      "robots": 100,
+      "frames": 362,
+      "meanFps": 60.2,
+      "p50Ms": 16.7,
+      "p95Ms": 16.7,
+      "worstMs": 16.8,
+      "longFrames": 0,
+      "ticksAdvanced": 1755
+    }
+  ],
+  "sim": [
+    {
+      "robots": 20,
+      "ticks": 2000,
+      "ms": 243,
+      "ticksPerSecond": 8215
+    },
+    {
+      "robots": 50,
+      "ticks": 2000,
+      "ms": 387,
+      "ticksPerSecond": 5171
+    },
+    {
+      "robots": 100,
+      "ticks": 2000,
+      "ms": 732,
+      "ticksPerSecond": 2732
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "waitsFor": "byte counts and the Crazyflie radio-use figure from /api/presets",
+      "firstDataMs": [
+        888,
+        897,
+        889
+      ],
+      "medianFirstDataMs": 889,
+      "jsFiles": 17,
+      "jsRawKb": 595.9,
+      "jsGzipKb": 190.5
+    },
+    {
+      "route": "/simulator",
+      "waitsFor": "the platform list from /api/presets and the radio-use headline",
+      "firstDataMs": [
+        894,
+        912,
+        911
+      ],
+      "medianFirstDataMs": 911,
+      "jsFiles": 23,
+      "jsRawKb": 652.9,
+      "jsGzipKb": 210.2
+    }
+  ]
+}

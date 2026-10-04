@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A research instrument: swarm robots share a digital pheromone map over real robot radios, and every byte is measured." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Every page needs the simulation parameters first; start that request with the HTML. -->
+    <link rel="preload" href="/api/params" as="fetch" crossorigin="anonymous" />
+    <!-- The three latin variable fonts. Vite rewrites these paths to the same hashed
+         files the @fontsource-variable CSS uses, so each font downloads once. -->
+    <link rel="preload" href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Pheromone Swarm</title>
+    <script>
+      // Set the theme before first paint: saved choice, else the system preference.
+      try {
+        var t = localStorage.getItem('pheromone-swarm.theme');
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

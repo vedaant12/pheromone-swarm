@@ -1,0 +1,96 @@
+ok   dark  --text           on --bg              16.17:1 (min 4.5) body text
+ok   dark  --text-muted     on --bg               7.85:1 (min 4.5) secondary text
+ok   dark  --accent-food    on --bg               8.19:1 (min 4.5) food values and links
+ok   dark  --accent-home    on --bg               7.40:1 (min 4.5) home values and links
+ok   dark  --danger         on --bg               7.04:1 (min 4.5) error text
+ok   dark  --success        on --bg               8.66:1 (min 4.5) success text
+ok   dark  --warn           on --bg              10.13:1 (min 4.5) warning text
+ok   dark  --focus-ring     on --bg              11.54:1 (min 3) focus indicator
+ok   dark  --border-strong  on --bg               3.85:1 (min 3) input and control borders
+ok   dark  --chart-food     on --bg               5.99:1 (min 3) chart series
+ok   dark  --chart-home     on --bg               6.10:1 (min 3) chart series
+ok   dark  --chart-ref      on --bg               5.40:1 (min 3) chart reference line
+ok   dark  --chart-3        on --bg               4.78:1 (min 3) chart series
+ok   dark  --text           on --surface         15.18:1 (min 4.5) body text
+ok   dark  --text-muted     on --surface          7.36:1 (min 4.5) secondary text
+ok   dark  --accent-food    on --surface          7.69:1 (min 4.5) food values and links
+ok   dark  --accent-home    on --surface          6.94:1 (min 4.5) home values and links
+ok   dark  --danger         on --surface          6.61:1 (min 4.5) error text
+ok   dark  --success        on --surface          8.12:1 (min 4.5) success text
+ok   dark  --warn           on --surface          9.51:1 (min 4.5) warning text
+ok   dark  --focus-ring     on --surface         10.83:1 (min 3) focus indicator
+ok   dark  --border-strong  on --surface          3.61:1 (min 3) input and control borders
+ok   dark  --chart-food     on --surface          5.62:1 (min 3) chart series
+ok   dark  --chart-home     on --surface          5.73:1 (min 3) chart series
+ok   dark  --chart-ref      on --surface          5.07:1 (min 3) chart reference line
+ok   dark  --chart-3        on --surface          4.49:1 (min 3) chart series
+ok   dark  --text           on --surface-raised  14.03:1 (min 4.5) body text
+ok   dark  --text-muted     on --surface-raised   6.80:1 (min 4.5) secondary text
+ok   dark  --accent-food    on --surface-raised   7.11:1 (min 4.5) food values and links
+ok   dark  --accent-home    on --surface-raised   6.42:1 (min 4.5) home values and links
+ok   dark  --danger         on --surface-raised   6.11:1 (min 4.5) error text
+ok   dark  --success        on --surface-raised   7.51:1 (min 4.5) success text
+ok   dark  --warn           on --surface-raised   8.79:1 (min 4.5) warning text
+ok   dark  --focus-ring     on --surface-raised  10.00:1 (min 3) focus indicator
+ok   dark  --border-strong  on --surface-raised   3.34:1 (min 3) input and control borders
+ok   dark  --chart-food     on --surface-raised   5.20:1 (min 3) chart series
+ok   dark  --chart-home     on --surface-raised   5.29:1 (min 3) chart series
+ok   dark  --chart-ref      on --surface-raised   4.68:1 (min 3) chart reference line
+ok   dark  --chart-3        on --surface-raised   4.15:1 (min 3) chart series
+ok   dark  --on-accent      on --text            16.17:1 (min 4.5) primary button label (button fill uses --text)
+ok   dark  --bg             on --text            16.17:1 (min 4.5) inverted chip / tooltip
+ok   dark  --on-accent      on --accent-home      7.40:1 (min 4.5) home-accent button label
+ok   dark  --robot-stroke   on --canvas-bg       15.52:1 (min 3) robot outline on arena
+ok   dark  --robot-carry    on --canvas-bg        9.01:1 (min 3) carrying robot on arena
+ok   dark  --nest           on --canvas-bg        7.63:1 (min 3) nest ring on arena
+ok   dark  --link           on --canvas-bg        9.58:1 (min 3) message links on arena
+ok   dark  --obstacle       on --canvas-bg        3.45:1 (min 3) obstacles on arena
+ok   light --text           on --bg              15.53:1 (min 4.5) body text
+ok   light --text-muted     on --bg               6.70:1 (min 4.5) secondary text
+ok   light --accent-food    on --bg               5.25:1 (min 4.5) food values and links
+ok   light --accent-home    on --bg               5.53:1 (min 4.5) home values and links
+ok   light --danger         on --bg               5.85:1 (min 4.5) error text
+ok   light --success        on --bg               4.78:1 (min 4.5) success text
+ok   light --warn           on --bg               5.31:1 (min 4.5) warning text
+ok   light --focus-ring     on --bg               5.53:1 (min 3) focus indicator
+ok   light --border-strong  on --bg               3.43:1 (min 3) input and control borders
+ok   light --chart-food     on --bg               3.81:1 (min 3) chart series
+ok   light --chart-home     on --bg               4.88:1 (min 3) chart series
+ok   light --chart-ref      on --bg               4.25:1 (min 3) chart reference line
+ok   light --chart-3        on --bg               5.37:1 (min 3) chart series
+ok   light --text           on --surface         16.94:1 (min 4.5) body text
+ok   light --text-muted     on --surface          7.30:1 (min 4.5) secondary text
+ok   light --accent-food    on --surface          5.72:1 (min 4.5) food values and links
+ok   light --accent-home    on --surface          6.03:1 (min 4.5) home values and links
+ok   light --danger         on --surface          6.38:1 (min 4.5) error text
+ok   light --success        on --surface          5.21:1 (min 4.5) success text
+ok   light --warn           on --surface          5.79:1 (min 4.5) warning text
+ok   light --focus-ring     on --surface          6.03:1 (min 3) focus indicator
+ok   light --border-strong  on --surface          3.74:1 (min 3) input and control borders
+ok   light --chart-food     on --surface          4.16:1 (min 3) chart series
+ok   light --chart-home     on --surface          5.32:1 (min 3) chart series
+ok   light --chart-ref      on --surface          4.64:1 (min 3) chart reference line
+ok   light --chart-3        on --surface          5.86:1 (min 3) chart series
+ok   light --text           on --surface-raised  17.34:1 (min 4.5) body text
+ok   light --text-muted     on --surface-raised   7.48:1 (min 4.5) secondary text
+ok   light --accent-food    on --surface-raised   5.86:1 (min 4.5) food values and links
+ok   light --accent-home    on --surface-raised   6.17:1 (min 4.5) home values and links
+ok   light --danger         on --surface-raised   6.54:1 (min 4.5) error text
+ok   light --success        on --surface-raised   5.34:1 (min 4.5) success text
+ok   light --warn           on --surface-raised   5.92:1 (min 4.5) warning text
+ok   light --focus-ring     on --surface-raised   6.17:1 (min 3) focus indicator
+ok   light --border-strong  on --surface-raised   3.83:1 (min 3) input and control borders
+ok   light --chart-food     on --surface-raised   4.26:1 (min 3) chart series
+ok   light --chart-home     on --surface-raised   5.44:1 (min 3) chart series
+ok   light --chart-ref      on --surface-raised   4.75:1 (min 3) chart reference line
+ok   light --chart-3        on --surface-raised   6.00:1 (min 3) chart series
+ok   light --on-accent      on --text            17.34:1 (min 4.5) primary button label (button fill uses --text)
+ok   light --bg             on --text            15.53:1 (min 4.5) inverted chip / tooltip
+ok   light --on-accent      on --accent-home      6.17:1 (min 4.5) home-accent button label
+ok   light --robot-stroke   on --canvas-bg       14.17:1 (min 3) robot outline on arena
+ok   light --robot-carry    on --canvas-bg        4.02:1 (min 3) carrying robot on arena
+ok   light --nest           on --canvas-bg        5.83:1 (min 3) nest ring on arena
+ok   light --link           on --canvas-bg        4.02:1 (min 3) message links on arena
+ok   light --obstacle       on --canvas-bg        9.08:1 (min 3) obstacles on arena
+
+94/94 pairs pass

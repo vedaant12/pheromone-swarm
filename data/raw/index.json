@@ -1,0 +1,182 @@
+{
+  "https://aviz.fr/wiki/uploads/Research/swarmui.pdf": {
+    "file": "ffcaef6a839cab87.pdf",
+    "retrieved_at": "2026-10-03T15:48:55+00:00",
+    "sha256": "ffcaef6a839cab873c0895cd70db01aaa3bbe9e22aaffd1523bfa6e2cc555722"
+  },
+  "https://cimlab.mie.utoronto.ca/?p=1124": {
+    "file": "88ea41b85d76dcfb.html",
+    "retrieved_at": "2026-10-03T15:48:59+00:00",
+    "sha256": "88ea41b85d76dcfb415e57349bb42213230d1859a5d59cc9dd54ee1cdd620693"
+  },
+  "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/": {
+    "file": "0d40525c4b064e54.html",
+    "retrieved_at": "2026-10-03T15:43:49+00:00",
+    "sha256": "0d40525c4b064e547a2abd255914895e6d79d43c264f069f7cb294e2921b05ee"
+  },
+  "https://docs.duckietown.com/daffy/opmanual-duckiebot/intro.html": {
+    "file": "8193535cadf8a8e9.html",
+    "retrieved_at": "2026-10-03T15:47:40+00:00",
+    "sha256": "8193535cadf8a8e91c8f9f883b4e307b3388a0b3fd3e0d7cac158c39244e3316"
+  },
+  "https://docs.duckietown.com/daffy/opmanual-duckiebot/preliminaries_hardware/duckiebot_configurations/index.html": {
+    "file": "6d7e66ec8e5f9a29.html",
+    "retrieved_at": "2026-10-03T15:51:52+00:00",
+    "sha256": "6d7e66ec8e5f9a2905d79f6bd17c7cb5ab52477e2425313395374e997e761c30"
+  },
+  "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/": {
+    "file": "2bdf27ad83faa7da.html",
+    "retrieved_at": "2026-10-03T15:43:33+00:00",
+    "sha256": "2bdf27ad83faa7dad423fa4489e0429aa8aef20a89d372d903e2cd992ea85dfa"
+  },
+  "https://en.wikipedia.org/wiki/Bluetooth": {
+    "file": "41d347ada72c7484.html",
+    "retrieved_at": "2026-10-03T15:52:24+00:00",
+    "sha256": "41d347ada72c7484b295e54f7b4e8b823e31fc425f53da61019302f993d358a3"
+  },
+  "https://en.wikipedia.org/wiki/Bluetooth_Low_Energy": {
+    "file": "16e9757bc8cc2ae7.html",
+    "retrieved_at": "2026-10-03T15:52:24+00:00",
+    "sha256": "16e9757bc8cc2ae7954bf1974dbc81a3c344e354c4844c5c986af3d3733aeda5"
+  },
+  "https://en.wikipedia.org/wiki/IEEE_802.11ac-2013": {
+    "file": "b248a16837453ccd.html",
+    "retrieved_at": "2026-10-03T15:51:56+00:00",
+    "sha256": "b248a16837453ccd4381b81df723e395db6a5b7494d4c99ddd2e1396c605248c"
+  },
+  "https://en.wikipedia.org/wiki/IEEE_802.11g-2003": {
+    "file": "88326567f44456cc.html",
+    "retrieved_at": "2026-10-03T15:51:55+00:00",
+    "sha256": "88326567f44456cce94e5a979696f20aa3244fabd5177d91f4b10ba5c751e630"
+  },
+  "https://en.wikipedia.org/wiki/IEEE_802.11n-2009": {
+    "file": "c05800fff82930b2.html",
+    "retrieved_at": "2026-10-03T15:51:54+00:00",
+    "sha256": "c05800fff82930b255c73ed238b44cec88b3fedaeb13d14e3b03be43997836b6"
+  },
+  "https://en.wikipedia.org/wiki/IEEE_802.15.4": {
+    "file": "2c80779829a5cef9.html",
+    "retrieved_at": "2026-10-03T15:51:53+00:00",
+    "sha256": "2c80779829a5cef959472a4d202cc78ad6b7a44265a5239a32fc6619d47c8090"
+  },
+  "https://en.wikipedia.org/wiki/Khepera_mobile_robot": {
+    "file": "f18b3d2d4b1e80a2.html",
+    "retrieved_at": "2026-10-03T15:49:10+00:00",
+    "sha256": "f18b3d2d4b1e80a25e44de6a1e20fa87405d8cf4e6ae7b73f6abe0210694e916"
+  },
+  "https://en.wikipedia.org/wiki/Kilobot": {
+    "file": "9bd925acfe459999.html",
+    "retrieved_at": "2026-10-03T15:43:29+00:00",
+    "sha256": "9bd925acfe459999b81d5691cd0b6c6a944dcc042dc622d988a60bbc34b7986f"
+  },
+  "https://robo-hi.jp/__/download/5ac6cc0392293817df0023fd/pressrelease_20170222.pdf": {
+    "file": "b1ad28ba8907e560.pdf",
+    "retrieved_at": "2026-10-03T15:50:04+00:00",
+    "sha256": "b1ad28ba8907e560d41718267056d1bd9a89220d0684fcd8218b0065330000a6"
+  },
+  "https://robohub.org/?p=67496": {
+    "file": "56a77adcec69d486.html",
+    "retrieved_at": "2026-10-03T15:51:50+00:00",
+    "sha256": "56a77adcec69d486de9c1298d69a48e4f3df6dc4aa2b0e92e5244810d3d6de7a"
+  },
+  "https://users.cs.northwestern.edu/~mrubenst/ICRA12.pdf": {
+    "file": "e0191e98fa554ac4.pdf",
+    "retrieved_at": "2026-10-03T15:48:31+00:00",
+    "sha256": "e0191e98fa554ac4d8e2520bbe5b23de2244d774f8c53da46e0fbcf85460cf12"
+  },
+  "https://users.cs.northwestern.edu/~mrubenst/RAS2013.pdf": {
+    "file": "c640874597ed3b0d.pdf",
+    "retrieved_at": "2026-10-03T15:50:10+00:00",
+    "sha256": "c640874597ed3b0daa2abe7199a0b35e550490dd91fc6c7169f826ccb58a8d62"
+  },
+  "https://www.bitcraze.io/documentation/hardware/crazyradio_pa/crazyradio_pa-datasheet.pdf": {
+    "file": "033a82f7b20da794.pdf",
+    "retrieved_at": "2026-10-03T15:51:47+00:00",
+    "sha256": "033a82f7b20da7947820f469fb2c60fae8ff0f0fae011a3dac95702595765d49"
+  },
+  "https://www.bitcraze.io/products/crazyflie-2-1/": {
+    "file": "78add9f26a3e88f8.html",
+    "retrieved_at": "2026-10-03T15:43:32+00:00",
+    "sha256": "78add9f26a3e88f8edf2848a8f8b0cf7dee3c10e23da33ab71ffb0659b0d1302"
+  },
+  "https://www.bitcraze.io/products/crazyradio-pa/": {
+    "file": "bd550335b25b91cf.html",
+    "retrieved_at": "2026-10-03T15:46:53+00:00",
+    "sha256": "bd550335b25b91cf200fe80c021c92926c53277131239846bc28bcbd6f2b677d"
+  },
+  "https://www.bitcraze.io/products/old-products/crazyflie-2-1/": {
+    "file": "d71d6fb7f599b9d6.html",
+    "retrieved_at": "2026-10-03T15:43:30+00:00",
+    "sha256": "d71d6fb7f599b9d61dc270baf9c2c0c2daa74d393d8d400873c096ada2b2be25"
+  },
+  "https://www.dji.com/robomaster-ep/specs": {
+    "file": "6450a8cafc154917.html",
+    "retrieved_at": "2026-10-03T15:43:55+00:00",
+    "sha256": "6450a8cafc154917ffc9663d8af70057705d6fe6b91ea7f58e06e65c6f383bd6"
+  },
+  "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf": {
+    "file": "a7917e6b47528c9d.pdf",
+    "retrieved_at": "2026-10-03T15:46:50+00:00",
+    "sha256": "a7917e6b47528c9dcab06837a49d452e582751335797db879f1cf2d17cd29adf"
+  },
+  "https://www.gctronic.com/doc/index.php/E-Puck": {
+    "file": "0c96c4e4d50c42fe.html",
+    "retrieved_at": "2026-10-03T15:43:21+00:00",
+    "sha256": "0c96c4e4d50c42fe9efc8f1c4b18d07fa3a703b27a4eee2f015620f800ef7407"
+  },
+  "https://www.gctronic.com/doc/index.php/Elisa-3": {
+    "file": "c417c51a008f9f1d.html",
+    "retrieved_at": "2026-10-03T15:43:27+00:00",
+    "sha256": "c417c51a008f9f1dfba5c0d0d74c306122f37625dc25fe2a3fda92b9c981be23"
+  },
+  "https://www.gctronic.com/doc/index.php/e-puck2": {
+    "file": "6ea906e2129877a4.html",
+    "retrieved_at": "2026-10-03T15:43:14+00:00",
+    "sha256": "6ea906e2129877a4c6cbe12ecc367847781069092b6d3b87da3950ecfa7bee86"
+  },
+  "https://www.hs-schmalkalden.de/fileadmin/portal/Bilder/Fakult%C3%A4t_ET/Studium/Labore/Pr%C3%91sentation_Khepera_IV-Intermediale2019.pdf": {
+    "file": "980915ca0d07f510.pdf",
+    "retrieved_at": "2026-10-03T15:50:01+00:00",
+    "sha256": "980915ca0d07f510bc5fcd9889b0c78b8f210f89e86aed5160b1efeff88a786a"
+  },
+  "https://www.math.ucla.edu/~bertozzi/papers/PheenoICRA2016.pdf": {
+    "file": "b7115925b03ed84f.pdf",
+    "retrieved_at": "2026-10-03T15:48:36+00:00",
+    "sha256": "b7115925b03ed84ff8b5410381a49d4d8cd81bf2190da753e5f663d9499de1dd"
+  },
+  "https://www.pololu.com/product/4975": {
+    "file": "4377623e7460bdf5.html",
+    "retrieved_at": "2026-10-03T15:43:51+00:00",
+    "sha256": "4377623e7460bdf583824487870ce31230b7386a1e800295cf7f8cd58b5c5df8"
+  },
+  "https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf": {
+    "file": "4dc3ed775dc49cd3.pdf",
+    "retrieved_at": "2026-10-03T15:46:49+00:00",
+    "sha256": "4dc3ed775dc49cd365ec95c677d1d010a43c8539614eb4b312211096ca0ddf7e"
+  },
+  "https://www.thymio.org/": {
+    "file": "e393c8d345dd4b53.html",
+    "retrieved_at": "2026-10-03T15:43:57+00:00",
+    "sha256": "e393c8d345dd4b5351924684ef8ea12902887f3543fc2e364d9975ae27a1eab1"
+  },
+  "https://www.thymio.org/products/thymio-ii/": {
+    "file": "d02b1e638bd36ad6.html",
+    "retrieved_at": "2026-10-03T15:47:32+00:00",
+    "sha256": "d02b1e638bd36ad6f8816f7233d78128e8563b62d3c1b69faad93c1d55691bbb"
+  },
+  "https://www.thymio.org/products/wireless-thymio/": {
+    "file": "481b1d01c31d6894.html",
+    "retrieved_at": "2026-10-03T15:47:39+00:00",
+    "sha256": "481b1d01c31d6894b2f783340083aa7878338b54ba60cbb346914f61d10d8fd2"
+  },
+  "https://www.waveshare.com/alphabot2-pi.htm": {
+    "file": "44ae2c896db8c5a0.html",
+    "retrieved_at": "2026-10-03T15:47:42+00:00",
+    "sha256": "44ae2c896db8c5a06fe64bbb64fc30ec3a893978ca1c16b1f8c654badbc6c085"
+  },
+  "https://www.waveshare.com/wiki/AlphaBot2-Pi": {
+    "file": "56d2eed3ab943c5b.html",
+    "retrieved_at": "2026-10-03T15:43:54+00:00",
+    "sha256": "56d2eed3ab943c5b9c2bcd7f32756d43aeb5954d95001b9294fb3ffaaed4c360"
+  }
+}

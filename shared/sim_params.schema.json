@@ -1,0 +1,746 @@
+{
+  "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "assumption",
+            "derived",
+            "published"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "note": {
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "status",
+        "note"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "Assumptions": {
+      "additionalProperties": false,
+      "properties": {
+        "tickSeconds": {
+          "$ref": "#/$defs/Assumption"
+        },
+        "cellSizeM": {
+          "$ref": "#/$defs/Assumption"
+        },
+        "channelEfficiency": {
+          "$ref": "#/$defs/Assumption"
+        },
+        "headerBits": {
+          "$ref": "#/$defs/Assumption"
+        },
+        "senderBearingKnown": {
+          "$ref": "#/$defs/Assumption"
+        }
+      },
+      "required": [
+        "tickSeconds",
+        "cellSizeM",
+        "channelEfficiency",
+        "headerBits",
+        "senderBearingKnown"
+      ],
+      "title": "Assumptions",
+      "type": "object"
+    },
+    "Comms": {
+      "additionalProperties": false,
+      "properties": {
+        "commsRadius": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Commsradius",
+          "type": "number"
+        },
+        "patchSize": {
+          "maximum": 15,
+          "minimum": 1,
+          "title": "Patchsize",
+          "type": "integer"
+        },
+        "quantBits": {
+          "title": "Quantbits",
+          "type": "integer"
+        },
+        "msgHz": {
+          "exclusiveMinimum": 0,
+          "title": "Msghz",
+          "type": "number"
+        },
+        "modelVersion": {
+          "maximum": 65535,
+          "minimum": 0,
+          "title": "Modelversion",
+          "type": "integer"
+        },
+        "recruitTurn": {
+          "minimum": 0,
+          "title": "Recruitturn",
+          "type": "number"
+        },
+        "recruitThreshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Recruitthreshold",
+          "type": "number"
+        }
+      },
+      "required": [
+        "commsRadius",
+        "patchSize",
+        "quantBits",
+        "msgHz",
+        "modelVersion",
+        "recruitTurn",
+        "recruitThreshold"
+      ],
+      "title": "Comms",
+      "type": "object"
+    },
+    "Deposit": {
+      "additionalProperties": false,
+      "properties": {
+        "returnFood": {
+          "minimum": 0,
+          "title": "Returnfood",
+          "type": "number"
+        },
+        "returnHome": {
+          "minimum": 0,
+          "title": "Returnhome",
+          "type": "number"
+        },
+        "trailFalloff": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Trailfalloff",
+          "type": "number"
+        },
+        "nestEmit": {
+          "minimum": 0,
+          "title": "Nestemit",
+          "type": "number"
+        }
+      },
+      "required": [
+        "returnFood",
+        "returnHome",
+        "trailFalloff",
+        "nestEmit"
+      ],
+      "title": "Deposit",
+      "type": "object"
+    },
+    "FieldChannel": {
+      "additionalProperties": false,
+      "properties": {
+        "decay": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Decay",
+          "type": "number"
+        },
+        "diffusion": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Diffusion",
+          "type": "number"
+        },
+        "max": {
+          "exclusiveMinimum": 0,
+          "title": "Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "decay",
+        "diffusion",
+        "max"
+      ],
+      "title": "FieldChannel",
+      "type": "object"
+    },
+    "Fields": {
+      "additionalProperties": false,
+      "properties": {
+        "food": {
+          "$ref": "#/$defs/FieldChannel"
+        },
+        "home": {
+          "$ref": "#/$defs/FieldChannel"
+        },
+        "zeroBelow": {
+          "minimum": 0,
+          "title": "Zerobelow",
+          "type": "number"
+        },
+        "normScale": {
+          "exclusiveMinimum": 0,
+          "title": "Normscale",
+          "type": "number"
+        }
+      },
+      "required": [
+        "food",
+        "home",
+        "zeroBelow",
+        "normScale"
+      ],
+      "title": "Fields",
+      "type": "object"
+    },
+    "FoodDef": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "radius": {
+          "exclusiveMinimum": 0,
+          "title": "Radius",
+          "type": "number"
+        },
+        "perCell": {
+          "minimum": 1,
+          "title": "Percell",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "radius",
+        "perCell"
+      ],
+      "title": "FoodDef",
+      "type": "object"
+    },
+    "Grid": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "maximum": 1000,
+          "minimum": 8,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 1000,
+          "minimum": 8,
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "Grid",
+      "type": "object"
+    },
+    "Hero": {
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "title": "Preset",
+          "type": "string"
+        },
+        "robots": {
+          "exclusiveMinimum": 0,
+          "title": "Robots",
+          "type": "integer"
+        },
+        "seed": {
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "warmupTicks": {
+          "minimum": 0,
+          "title": "Warmupticks",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "preset",
+        "robots",
+        "seed",
+        "warmupTicks"
+      ],
+      "title": "Hero",
+      "type": "object"
+    },
+    "MinOnly": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "exclusiveMinimum": 0,
+          "title": "Min",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min"
+      ],
+      "title": "MinOnly",
+      "type": "object"
+    },
+    "NestDef": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "radius": {
+          "exclusiveMinimum": 0,
+          "title": "Radius",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "radius"
+      ],
+      "title": "NestDef",
+      "type": "object"
+    },
+    "Radio": {
+      "additionalProperties": false,
+      "properties": {
+        "bitrateKbps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bitratekbps"
+        }
+      },
+      "required": [
+        "bitrateKbps"
+      ],
+      "title": "Radio",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "title": "Min",
+          "type": "number"
+        },
+        "max": {
+          "title": "Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "RectDef": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "title": "Y",
+          "type": "integer"
+        },
+        "w": {
+          "minimum": 1,
+          "title": "W",
+          "type": "integer"
+        },
+        "h": {
+          "minimum": 1,
+          "title": "H",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "RectDef",
+      "type": "object"
+    },
+    "RobotP": {
+      "additionalProperties": false,
+      "properties": {
+        "speed": {
+          "exclusiveMinimum": 0,
+          "maximum": 5,
+          "title": "Speed",
+          "type": "number"
+        },
+        "sensorAngle": {
+          "maximum": 3.141592653589793,
+          "minimum": 0,
+          "title": "Sensorangle",
+          "type": "number"
+        },
+        "sensorDist": {
+          "exclusiveMinimum": 0,
+          "title": "Sensordist",
+          "type": "number"
+        },
+        "turnRate": {
+          "minimum": 0,
+          "title": "Turnrate",
+          "type": "number"
+        },
+        "wander": {
+          "minimum": 0,
+          "title": "Wander",
+          "type": "number"
+        },
+        "homingTurn": {
+          "minimum": 0,
+          "title": "Homingturn",
+          "type": "number"
+        },
+        "senseFloor": {
+          "minimum": 0,
+          "title": "Sensefloor",
+          "type": "number"
+        },
+        "detourTicks": {
+          "minimum": 0,
+          "title": "Detourticks",
+          "type": "integer"
+        },
+        "spawnRadiusFactor": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Spawnradiusfactor",
+          "type": "number"
+        },
+        "bounceTurnBase": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Bounceturnbase",
+          "type": "number"
+        },
+        "detourJitter": {
+          "maximum": 3.141592653589793,
+          "minimum": 0,
+          "title": "Detourjitter",
+          "type": "number"
+        }
+      },
+      "required": [
+        "speed",
+        "sensorAngle",
+        "sensorDist",
+        "turnRate",
+        "wander",
+        "homingTurn",
+        "senseFloor",
+        "detourTicks",
+        "spawnRadiusFactor",
+        "bounceTurnBase",
+        "detourJitter"
+      ],
+      "title": "RobotP",
+      "type": "object"
+    },
+    "SweepUi": {
+      "additionalProperties": false,
+      "properties": {
+        "sizes": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Sizes",
+          "type": "array"
+        },
+        "seeds": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Seeds",
+          "type": "array"
+        },
+        "ticks": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Ticks",
+          "type": "array"
+        },
+        "bitDepths": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Bitdepths",
+          "type": "array"
+        },
+        "maxRuns": {
+          "exclusiveMinimum": 0,
+          "title": "Maxruns",
+          "type": "integer"
+        },
+        "maxTicks": {
+          "exclusiveMinimum": 0,
+          "title": "Maxticks",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sizes",
+        "seeds",
+        "ticks",
+        "bitDepths",
+        "maxRuns",
+        "maxTicks"
+      ],
+      "title": "SweepUi",
+      "type": "object"
+    },
+    "Ui": {
+      "additionalProperties": false,
+      "properties": {
+        "defaultSeed": {
+          "minimum": 0,
+          "title": "Defaultseed",
+          "type": "integer"
+        },
+        "ticksPerFrame": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Ticksperframe",
+          "type": "array"
+        },
+        "bitDepths": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Bitdepths",
+          "type": "array"
+        },
+        "patchSizes": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Patchsizes",
+          "type": "array"
+        },
+        "robots": {
+          "$ref": "#/$defs/Range"
+        },
+        "commsRadius": {
+          "$ref": "#/$defs/Range"
+        },
+        "robotSpeed": {
+          "$ref": "#/$defs/Range"
+        },
+        "msgHz": {
+          "$ref": "#/$defs/MinOnly"
+        },
+        "decay": {
+          "$ref": "#/$defs/Range"
+        },
+        "diffusion": {
+          "$ref": "#/$defs/Range"
+        },
+        "sweep": {
+          "$ref": "#/$defs/SweepUi"
+        },
+        "hero": {
+          "$ref": "#/$defs/Hero"
+        }
+      },
+      "required": [
+        "defaultSeed",
+        "ticksPerFrame",
+        "bitDepths",
+        "patchSizes",
+        "robots",
+        "commsRadius",
+        "robotSpeed",
+        "msgHz",
+        "decay",
+        "diffusion",
+        "sweep",
+        "hero"
+      ],
+      "title": "Ui",
+      "type": "object"
+    },
+    "WorldPreset": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "robots": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Robots",
+          "type": "integer"
+        },
+        "nest": {
+          "$ref": "#/$defs/NestDef"
+        },
+        "food": {
+          "items": {
+            "$ref": "#/$defs/FoodDef"
+          },
+          "title": "Food",
+          "type": "array"
+        },
+        "obstacles": {
+          "items": {
+            "$ref": "#/$defs/RectDef"
+          },
+          "title": "Obstacles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "description",
+        "robots",
+        "nest",
+        "food",
+        "obstacles"
+      ],
+      "title": "WorldPreset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "$Schema"
+    },
+    "schemaVersion": {
+      "const": 2,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "grid": {
+      "$ref": "#/$defs/Grid"
+    },
+    "fields": {
+      "$ref": "#/$defs/Fields"
+    },
+    "deposit": {
+      "$ref": "#/$defs/Deposit"
+    },
+    "robot": {
+      "$ref": "#/$defs/RobotP"
+    },
+    "comms": {
+      "$ref": "#/$defs/Comms"
+    },
+    "radio": {
+      "$ref": "#/$defs/Radio"
+    },
+    "assumptions": {
+      "$ref": "#/$defs/Assumptions"
+    },
+    "ui": {
+      "$ref": "#/$defs/Ui"
+    },
+    "presets": {
+      "additionalProperties": {
+        "$ref": "#/$defs/WorldPreset"
+      },
+      "title": "Presets",
+      "type": "object"
+    },
+    "defaultPreset": {
+      "title": "Defaultpreset",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "grid",
+    "fields",
+    "deposit",
+    "robot",
+    "comms",
+    "radio",
+    "assumptions",
+    "ui",
+    "presets",
+    "defaultPreset"
+  ],
+  "title": "sim_params.json",
+  "type": "object"
+}

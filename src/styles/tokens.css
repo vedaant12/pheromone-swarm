@@ -1,0 +1,215 @@
+/* ============ src/styles/tokens.css ============
+ * The only file allowed to contain raw colour values (scripts/check-colors.mjs).
+ * Sections 1-4 are the design brief's token file, verbatim except:
+ *   - the three font stacks add metric-matched fallback faces
+ *     (src/styles/font-fallbacks.css) so text does not reflow when fonts load;
+ *   - the base rules sit in @layer base so Tailwind utilities can still override them.
+ * Section 5 adds the tokens this app needs that the brief does not define.
+ */
+
+/* ---------- 1. scales ---------- */
+:root {
+  /* typography */
+  --font-display: "Space Grotesk Variable", "Space Grotesk Variable Fallback", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter Variable Fallback", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono Variable Fallback", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
+  --text-h1: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  --text-h2: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-h3: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-micro: 0.75rem;
+
+  /* 4px spacing scale */
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-24: 6rem;
+
+  /* radii */
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px; --radius-pill: 999px;
+
+  /* motion */
+  --dur-fast: 150ms; --dur-base: 250ms; --dur-slow: 450ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* ---------- 2. DARK (signature instrument panel) ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #070A10;
+  --bg-sunken: #05070C;
+  --surface: #0C111A;
+  --surface-raised: #121926;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-input: #66758B;
+
+  --text: #E9EFF8;
+  --text-muted: #9AA8BA;
+  --text-subtle: #74839A;
+
+  --accent-primary: #22D3EE;
+  --accent-on: #04131A;                 /* text on primary fill: 10.4:1 */
+  --accent-hot: #B79BFF;
+  --accent-gradient: linear-gradient(100deg, #22D3EE 0%, #7DD3FC 45%, #B79BFF 100%);
+  --glow-primary: 0 0 0 1px rgba(34, 211, 238, .5), 0 8px 32px rgba(34, 211, 238, .35);
+  --focus-ring: #22D3EE;
+
+  --stat-1: #34D399; --stat-2: #2DD4BF; --stat-3: #FBBF24; --stat-4: #B79BFF;
+  --success: #34D399; --warn: #FBBF24; --danger: #F87171; --info: #38BDF8;
+
+  --tint-primary: rgba(34, 211, 238, .12);
+  --tint-success: rgba(52, 211, 153, .12);
+  --tint-warn: rgba(251, 191, 36, .12);
+  --tint-danger: rgba(248, 113, 113, .12);
+
+  /* simulation canvas */
+  --field-bg: #05080D;
+  --grid-line: rgba(148, 163, 184, .08);
+  --trail-food: #FBBF24;
+  --trail-home: #38BDF8;
+  --robot-fill: #E9EFF8;
+  --robot-stroke: #070A10;
+  --field-blend-mode: screen;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .45);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, .45);
+  --shadow-3: 0 24px 64px rgba(0, 0, 0, .55);
+
+  --page-mesh:
+    radial-gradient(900px 500px at 12% -8%, rgba(34, 211, 238, .10), transparent 60%),
+    radial-gradient(800px 500px at 92% 0%, rgba(167, 139, 250, .10), transparent 60%);
+}
+
+/* ---------- 3. LIGHT (warm, vibrant, AA-verified) ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #FBF5EA;                 /* warm cream, not white */
+  --bg-sunken: #F3EADB;
+  --surface: #FFFCF6;
+  --surface-raised: #FFFFFF;
+  --border-subtle: #E6D9C4;             /* decorative dividers */
+  --border-strong: #C9B79A;
+  --border-input: #8A765B;              /* form control edges: 4.0:1 on canvas */
+
+  --text: #241A12;                      /* 15.7:1 on canvas */
+  --text-muted: #6A5846;                /* 6.3:1 */
+  --text-subtle: #766350;               /* 5.3:1 on canvas, 4.8:1 on sunken */
+
+  --accent-primary: #B93A0B;            /* burnt orange: 5.3:1 text on canvas, 5.7:1 with white on fill */
+  --accent-on: #FFFFFF;
+  --accent-hot: #BE185D;                /* rose: 5.6:1 */
+  --accent-gradient: linear-gradient(100deg, #C2410C 0%, #BE185D 55%, #7C3AED 100%);
+  --glow-primary: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 10px 28px rgba(194, 65, 12, .30);
+  --focus-ring: #1D4ED8;                /* 6.2:1 */
+
+  --stat-1: #08704D; --stat-2: #0B6E86; --stat-3: #A24D08; --stat-4: #6D28D9;
+  --success: #08704D; --warn: #8F5400; --danger: #B42318; --info: #0B6E86;
+
+  --tint-primary: rgba(185, 58, 11, .10);
+  --tint-success: rgba(8, 112, 77, .10);
+  --tint-warn: rgba(143, 84, 0, .12);
+  --tint-danger: rgba(180, 35, 24, .10);
+
+  /* simulation canvas */
+  --field-bg: #FFF7EA;
+  --grid-line: rgba(120, 90, 50, .10);
+  --trail-food: #D4640A;                /* 3.4:1+ graphics */
+  --trail-home: #0E7C99;                /* 4.4:1 */
+  --robot-fill: #FFFFFF;
+  --robot-stroke: #3B2A1C;
+  --field-blend-mode: multiply;
+
+  /* warm-tinted elevation, never grey */
+  --shadow-1: 0 1px 2px rgba(120, 70, 20, .10), 0 0 0 1px rgba(120, 70, 20, .04);
+  --shadow-2: 0 8px 24px rgba(120, 70, 20, .12);
+  --shadow-3: 0 24px 64px rgba(120, 70, 20, .18);
+
+  /* soft peach / rose / teal glows give the page colour without hurting contrast */
+  --page-mesh:
+    radial-gradient(1200px 600px at 8% -10%, rgba(251, 146, 60, .22), transparent 60%),
+    radial-gradient(900px 500px at 96% 0%, rgba(244, 114, 182, .15), transparent 60%),
+    radial-gradient(900px 500px at 50% 112%, rgba(45, 212, 191, .14), transparent 60%);
+}
+
+/* ---------- 4. base ---------- */
+@layer base {
+  html { background: var(--bg-canvas); color: var(--text); }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    background: var(--page-mesh), var(--bg-canvas);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; max-width: 72ch; }
+  .num, [data-num], td.num, .stat-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .label {
+    font-family: var(--font-mono); font-size: var(--text-micro); font-weight: 500;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--text-muted);
+  }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+/* ---------- 5. app extensions (not in the brief) ---------- */
+:root {
+  --measure: 70ch;
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+}
+
+:root,
+[data-theme="dark"] {
+  /* Primary button: cyan fill, dark text (8.9:1 on the lighter end). */
+  --button-primary: linear-gradient(100deg, #22D3EE 0%, #38BDF8 100%);
+  --header-bg: rgba(7, 10, 16, .72);
+  --scrim: rgba(2, 4, 8, .66);
+  --tint-info: rgba(56, 189, 248, .12);
+  --tint-hot: rgba(183, 155, 255, .12);
+
+  /* Chart series, fixed order, validated (dataviz validate_palette.js, all pairs):
+     8-bit, float32, a third bit depth, a fourth. Reference lines use --text-subtle. */
+  --chart-1: #D96C18;
+  --chart-2: #1494C5;
+  --chart-3: #9F5CF5;
+  --chart-4: #DC5597;
+
+  /* Arena extras: walls, a robot carrying food, message pulses, the nest ring. */
+  --obstacle: #5B6B82;
+  --robot-carry: #FBBF24;
+  --pulse: #B79BFF;
+  --nest: #38BDF8;
+}
+
+[data-theme="light"] {
+  /* Primary button: burnt orange to rose, white text (5.2:1 and 5.6:1). */
+  --button-primary: linear-gradient(100deg, #C2410C 0%, #BE185D 100%);
+  --header-bg: rgba(251, 245, 234, .78);
+  --scrim: rgba(36, 26, 18, .35);
+  --tint-info: rgba(11, 110, 134, .10);
+  --tint-hot: rgba(190, 24, 93, .10);
+
+  --chart-1: #D4640A;
+  --chart-2: #0B7EA8;
+  --chart-3: #7C3AED;
+  --chart-4: #BE185D;
+
+  --obstacle: #6B5A48;
+  --robot-carry: #B4500A;
+  --pulse: #7C3AED;
+  --nest: #0E7C99;
+}

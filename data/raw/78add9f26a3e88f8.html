@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="alternate" type="application/rss+xml" title="Bitcraze » Feed" href="/feed/" data-proofer-ignore>
+    <link rel="alternate" type="application/rss+xml" title="Bitcraze » Comments Feed" href="/comments/feed/" data-proofer-ignore>
+    <!-- Speed up the third-party CSS connections (DNS + TLS) before they are requested -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Critical site styles: kept render-blocking to avoid a flash of unstyled content -->
+    <link rel='stylesheet' href='/css/kraken.css?t=20261001-110700' type='text/css' media='all' />
+
+    <!-- Non-critical CSS: loaded asynchronously so it no longer blocks first render / LCP.
+         The media="print" + onload swap trick lets the browser fetch them at low priority
+         and apply them once ready; the <noscript> fallback covers JS-disabled clients. -->
+    <!-- Load KaTeX CSS. Note this must match the version of katex in the docker-web-builder -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.13.3/katex.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Lato:300,400,700,900|Cairo:400,300,500,600,700|Quantico:400,300,500,600,700|Droid Sans:300,400,700;&display=swap' media="print" onload="this.media='screen'" />
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.13.3/katex.min.css" type='text/css' media='all'>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Lato:300,400,700,900|Cairo:400,300,500,600,700|Quantico:400,300,500,600,700|Droid Sans:300,400,700;&display=swap' type='text/css' media='screen' />
+    </noscript>
+
+    <script type='text/javascript' src='/javascripts/bootstrap.bundle.min.js' defer></script>
+    <script type='text/javascript' src='/js/cookiepopup.js?t=20261001-110700' defer></script>
+    <script type='text/javascript' src='/js/kraken.js?t=20261001-110700' defer></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function(){
+            cookiepopup.start();
+            document.querySelectorAll('a[href^="http"]').forEach(function(link) {
+                if (link.hostname !== window.location.hostname) {
+                    link.setAttribute('target', '_blank');
+                    link.setAttribute('rel', 'noopener noreferrer');
+                }
+            });
+        });
+    </script>
+    <meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="Bitcraze &raquo; Crazyflie 2.1 back in stock! Comments Feed" href="https://www.bitcraze.io/2019/07/crazyflie-2-1-back-in-stock/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.bitcraze.io/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bitcraze.io%2F2019%2F07%2Fcrazyflie-2-1-back-in-stock%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.bitcraze.io/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bitcraze.io%2F2019%2F07%2Fcrazyflie-2-1-back-in-stock%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+
+<link rel='stylesheet' id='wp-polls-css' href='https://www.bitcraze.io/wp-content/plugins/wp-polls/polls-css.css?ver=2.77.3' media='all' />
+<style id="wp-polls-inline-css">
+.wp-polls .pollbar {
+	margin: 1px;
+	font-size: 6px;
+	line-height: 8px;
+	height: 8px;
+	background-image: url('https://www.bitcraze.io/wp-content/plugins/wp-polls/images/default/pollbg.gif');
+	border: 1px solid #c8c8c8;
+}
+
+/*# sourceURL=wp-polls-inline-css */
+</style>
+<link rel='stylesheet' id='banner-css-css' href='https://www.bitcraze.io/wp-content/themes/kraken/banner.css?ver=2' media='all' />
+<link rel="https://api.w.org/" href="https://www.bitcraze.io/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.bitcraze.io/wp-json/wp/v2/posts/7950" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.bitcraze.io/wp/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.2" />
+<link rel="canonical" href="https://www.bitcraze.io/2019/07/crazyflie-2-1-back-in-stock/" />
+<link rel='shortlink' href='https://www.bitcraze.io/?p=7950' />
+<link rel="icon" href="https://www.bitcraze.io/wp-content/uploads/2020/05/cropped-logo-icon-for-large-sizes_512-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.bitcraze.io/wp-content/uploads/2020/05/cropped-logo-icon-for-large-sizes_512-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.bitcraze.io/wp-content/uploads/2020/05/cropped-logo-icon-for-large-sizes_512-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.bitcraze.io/wp-content/uploads/2020/05/cropped-logo-icon-for-large-sizes_512-270x270.png" />
+<title>Crazyflie 2.1 back in stock! | Bitcraze</title><!-- inject wp header title end -->
+</head>
+
+    <body class="page">
+        <!-- Google Tag Manager -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5545JK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5545JK');</script>
+<!-- End Google Tag Manager -->
+
+
+        <div id="page" class="hfeed site">
+            <div class="container-fluid navigation-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <nav id="site-navigation" class="main-navigation navbar navbar-expand-lg navbar-light"
+                 role="navigation">
+
+                <!-- Logo - Left -->
+                <div class="navbar-brand">
+                    <a href="/" rel="home">
+                        <img src="/images/nav/navbar-logo.webp"
+                             alt="Bitcraze logo"
+                             title="Bitcraze"/>
+                    </a>
+                </div>
+
+                <!-- Hamburger toggler - Right on mobile -->
+                <button type="button" class="navbar-toggler ms-auto"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbar-menu"
+                        aria-controls="navbar-menu"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Collapsible content: store (mobile top) + menu items -->
+                <div class="navbar-collapse collapse" id="navbar-menu">
+
+                    <!-- Search bar: shown at top inside mobile menu only -->
+                    <div class="navbar-mobile-search d-lg-none">
+                        <form role="search" method="get" class="search-form w-100" action="/">
+                            <label class="w-100">
+                                <span class="sr-only">Search for:</span>
+                                <input type="search"
+                                       class="search-field form-control"
+                                       placeholder="Search &hellip;"
+                                       value="" name="s">
+                            </label>
+                            <button type="submit" class="search-submit">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span class="sr-only">Search</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Store button: shown at top inside mobile menu only -->
+                    <div class="navbar-mobile-store d-lg-none">
+                        <a href="https://store.bitcraze.io/" class="btn btn-primary btn-color-secondary w-100">
+                            <i class="fa-solid fa-cart-shopping fa-fw"></i> Store
+                        </a>
+                    </div>
+
+                    <!-- Menu items - Center on desktop -->
+                    <div class="navbar-menu-center">
+                        <ul id="menu-newmenuqnd" class="navbar-nav">
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Applications" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Applications</a>
+                
+                
+                    
+
+<ul class="dropdown-menu">
+
+<li class="dropdown-menu-icon-item"><img src="/images/nav/doc-icon.png" alt="Applications" class="dropdown-menu-icon"></li>
+
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Applications Overview"
+       href="/applications/applications-landing/"
+       
+       class="dropdown-item ">Applications Overview</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Autonomous Systems"
+       href="/applications/autonomous-systems/"
+       
+       class="dropdown-item ">Autonomous Systems</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Aerial Manipulation"
+       href="/applications/aerial-manipulation/"
+       
+       class="dropdown-item ">Aerial Manipulation</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Perception & Navigation"
+       href="/applications/perception-navigation/"
+       
+       class="dropdown-item ">Perception & Navigation</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Swarm Robotics"
+       href="/applications/swarm-robotics/"
+       
+       class="dropdown-item ">Swarm Robotics</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Human-Robot Interaction & Education"
+       href="/applications/human-robot-interaction/"
+       
+       class="dropdown-item ">Human-Robot Interaction & Education</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="STEM & Higher Education"
+       href="/applications/stem-education/"
+       
+       class="dropdown-item ">STEM & Higher Education</a>
+  </li>
+  
+
+</ul>
+
+                
+            
+        </li>
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Products" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Products</a>
+                
+                
+                    
+
+<ul class="dropdown-menu dropdown-menu-sections">
+
+<li class="dropdown-sections-row">
+  
+  <div class="dropdown-section">
+    
+    <span class="dropdown-section-title">Platforms</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Crazyflie 2.1+"
+             href="/products/crazyflie-2-1-plus/"
+             
+             class="dropdown-item ">Crazyflie 2.1+</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Crazyflie 2.1 Brushless"
+             href="/products/crazyflie-2-1-brushless/"
+             
+             class="dropdown-item ">Crazyflie 2.1 Brushless</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Crazyflie Bolt 1.1"
+             href="/products/crazyflie-bolt-1-1/"
+             
+             class="dropdown-item ">Crazyflie Bolt 1.1</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <span class="dropdown-section-title">Expansion Decks</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="AI deck 1.1"
+             href="/products/ai-deck/"
+             
+             class="dropdown-item ">AI deck 1.1</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Color LED Deck"
+             href="/products/color-led-deck/"
+             
+             class="dropdown-item ">Color LED Deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="LED-ring deck"
+             href="/products/led-ring-deck/"
+             
+             class="dropdown-item ">LED-ring deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Qi 1.2 charger deck"
+             href="/products/qi-1_2-charger-deck/"
+             
+             class="dropdown-item ">Qi 1.2 charger deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Buzzer deck"
+             href="/products/buzzer-deck/"
+             
+             class="dropdown-item ">Buzzer deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="BigQuad deck"
+             href="/products/bigquad-deck/"
+             
+             class="dropdown-item ">BigQuad deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Micro SD card deck"
+             href="/products/micro-sd-card-deck/"
+             
+             class="dropdown-item ">Micro SD card deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Prototyping deck"
+             href="/products/prototyping-deck/"
+             
+             class="dropdown-item ">Prototyping deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Breakout deck"
+             href="/products/breakout-deck/"
+             
+             class="dropdown-item ">Breakout deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Flow deck v2"
+             href="/products/flow-deck-v2/"
+             
+             class="dropdown-item ">Flow deck v2</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Multi-ranger deck"
+             href="/products/multi-ranger-deck/"
+             
+             class="dropdown-item ">Multi-ranger deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Active marker deck"
+             href="/products/active-marker-deck/"
+             
+             class="dropdown-item ">Active marker deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Motion capture marker deck"
+             href="/products/motion-capture-marker-deck/"
+             
+             class="dropdown-item ">Motion capture marker deck</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <span class="dropdown-section-title">Positioning</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Positioning Systems Overview"
+             href="/documentation/system/positioning/"
+             
+             class="dropdown-item ">Positioning Systems Overview</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Loco Positioning deck"
+             href="/products/loco-positioning-deck/"
+             
+             class="dropdown-item ">Loco Positioning deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Loco Positioning node"
+             href="/products/loco-positioning-node/"
+             
+             class="dropdown-item ">Loco Positioning node</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Lighthouse positioning deck"
+             href="/products/lighthouse-positioning-deck/"
+             
+             class="dropdown-item ">Lighthouse positioning deck</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <span class="dropdown-section-title">Peripherals</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Crazyradio 2.0"
+             href="/products/crazyradio-2-0/"
+             
+             class="dropdown-item ">Crazyradio 2.0</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Debug adapter kit"
+             href="/products/debug-adapter-kit/"
+             
+             class="dropdown-item ">Debug adapter kit</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Battery charger"
+             href="/products/battery-chg-500mA/"
+             
+             class="dropdown-item ">Battery charger</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Propellers 47-17"
+             href="/products/propellers-47-17/"
+             
+             class="dropdown-item ">Propellers 47-17</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+</li>
+</ul>
+
+                
+            
+        </li>
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Resources" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Resources</a>
+                
+                
+                    
+
+<ul class="dropdown-menu dropdown-menu-sections">
+
+<li class="dropdown-sections-row">
+  
+  <div class="dropdown-section">
+    
+    <div class="dropdown-section-icon"><img src="/images/nav/rocket-icon.png" alt="Getting Started"></div>
+    
+    <span class="dropdown-section-title">Getting Started</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Start here"
+             href="/documentation/start/"
+             
+             class="dropdown-item ">Start here</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Tutorials"
+             href="/documentation/tutorials/"
+             
+             class="dropdown-item ">Tutorials</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Getting help"
+             href="/support/getting-help/"
+             
+             class="dropdown-item ">Getting help</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <div class="dropdown-section-icon"><img src="/images/nav/doc-icon.png" alt="Documentation"></div>
+    
+    <span class="dropdown-section-title">Documentation</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="System overview"
+             href="/documentation/system/"
+             
+             class="dropdown-item ">System overview</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Repository overview"
+             href="/documentation/repository/"
+             
+             class="dropdown-item ">Repository overview</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="GitHub"
+             href="https://github.com/bitcraze"
+             target="_blank" rel="noopener noreferrer"
+             class="dropdown-item ">GitHub&nbsp;&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75em;"></i></a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <div class="dropdown-section-icon"><img src="/images/nav/question-icon.png" alt="Help Center"></div>
+    
+    <span class="dropdown-section-title">Help Center</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Discussions"
+             href="https://discussions.bitcraze.io"
+             target="_blank" rel="noopener noreferrer"
+             class="dropdown-item ">Discussions&nbsp;&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75em;"></i></a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="FAQ"
+             href="/support/f-a-q/"
+             
+             class="dropdown-item ">FAQ</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Troubleshooting"
+             href="/support/troubleshooting/"
+             
+             class="dropdown-item ">Troubleshooting</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+</li>
+</ul>
+
+                
+            
+        </li>
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown active">
+            
+            <a title="Community" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Community</a>
+                
+                
+                    
+
+<ul class="dropdown-menu">
+
+<li class="dropdown-menu-icon-item"><img src="/images/nav/community-icon.png" alt="Community" class="dropdown-menu-icon"></li>
+
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Blog"
+       href="/blog/"
+       
+       class="dropdown-item active">Blog</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Development overview"
+       href="/development/development-overview/"
+       
+       class="dropdown-item ">Development overview</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Contribute"
+       href="/development/contribute/"
+       
+       class="dropdown-item ">Contribute</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="External projects"
+       href="/development/external-projects/"
+       
+       class="dropdown-item ">External projects</a>
+  </li>
+  
+
+</ul>
+
+                
+            
+        </li>
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Company" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Company</a>
+                
+                
+                    
+
+<ul class="dropdown-menu">
+
+<li class="dropdown-menu-icon-item"><img src="/images/nav/logo-icon.png" alt="Company" class="dropdown-menu-icon"></li>
+
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="About"
+       href="/about/bitcraze/"
+       
+       class="dropdown-item ">About</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Distributors"
+       href="/about/distributors/"
+       
+       class="dropdown-item ">Distributors</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Partners"
+       href="/about/partners/"
+       
+       class="dropdown-item ">Partners</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Careers"
+       href="/about/careers/"
+       
+       class="dropdown-item ">Careers</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Events"
+       href="/about/events/"
+       
+       class="dropdown-item ">Events</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Contact"
+       href="/about/contact/"
+       
+       class="dropdown-item ">Contact</a>
+  </li>
+  
+
+</ul>
+
+                
+            
+        </li>
+    
+</ul>
+
+                    </div>
+
+                </div>
+
+                <!-- Search + Store - Right on desktop only -->
+                <div class="navbar-end d-none d-lg-flex ms-auto align-items-center">
+                    <form role="search" method="get" class="search-form" action="/">
+                        <label>
+                            <span class="sr-only">Search for:</span>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search"
+                                   class="search-field form-control"
+                                   placeholder="Search &hellip;"
+                                   value="" name="s">
+                        </label>
+                        <input type="submit" class="search-submit btn btn-primary" value="Search">
+                    </form>
+                    <a href="https://store.bitcraze.io/" class="btn btn-primary btn-color-secondary">
+                        <i class="fa-solid fa-cart-shopping fa-fw"></i> Store
+                    </a>
+                </div>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+            <div id="pagetop"></div>
+            <div class="content-header-fulltext">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <nav class="fulltext-breadcrumbs"><span id="breadcrumbs"><a href="/">Home</a>
+
+    
+    
+
+    
+        / Blog
+      
+    
+</span>
+</nav>
+        <!-- inject wp title begin -->
+        <h1 class="fulltext-page-title">Crazyflie 2.1 back in stock!</h1>
+        <!-- inject wp title end -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid">
+    <section id="primary" class="row content-area image-attachment">
+        <div class="col-md-8">
+            
+<article id="post-7950" class="post-7950 post type-post status-publish format-standard hentry category-random">
+
+			
+<header class="entry-header">
+	<div class="entry-meta">
+	
+		
+        <p><span class="posted-on"><span class="fa fa-calendar"></span>&nbsp;
+    2019-07-17    </span>
+
+          &nbsp;|&nbsp;<span class="by-line">
+      <span class="fa fa-user"></span>&nbsp;
+      <span class="author vcard">
+        <a href="https://www.bitcraze.io/author/kimberly/" rel="author">Kimberly McGuire</a>      </span>
+      </span>
+    
+					 &nbsp;|&nbsp;<span class="comments-link">
+			 <span class="fa fa-comment"></span>&nbsp;
+			 <a href="https://www.bitcraze.io/2019/07/crazyflie-2-1-back-in-stock/#respond">Leave a comment</a>			 </span>
+		
+		</p>
+	</div><!-- .entry-meta -->
+</header><!-- .entry-header -->
+		
+	<div class="entry-content">
+		
+<figure class="wp-block-image"><img fetchpriority="high" decoding="async" width="1024" height="683" src="https://www.bitcraze.io/wp-content/uploads/2019/07/DSC_0235_small-1024x683.jpg" alt="" class="wp-image-7951" srcset="https://www.bitcraze.io/wp-content/uploads/2019/07/DSC_0235_small-1024x683.jpg 1024w, https://www.bitcraze.io/wp-content/uploads/2019/07/DSC_0235_small-300x200.jpg 300w, https://www.bitcraze.io/wp-content/uploads/2019/07/DSC_0235_small-768x512.jpg 768w, https://www.bitcraze.io/wp-content/uploads/2019/07/DSC_0235_small-370x247.jpg 370w, https://www.bitcraze.io/wp-content/uploads/2019/07/DSC_0235_small.jpg 1200w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+
+
+
+<p class="wp-block-paragraph">
+
+This time a very short Wednesday post, but with a very important announcement: we have received more<a href="https://store.bitcraze.io/collections/kits/products/crazyflie-2-1"> Crazyflie 2.1</a>&#8216;s!!! We also have received more <a href="https://store.bitcraze.io/collections/spare-parts/products/propeller-pack?variant=21450662278">propellers</a>,<a href="https://store.bitcraze.io/collections/bundles/products/spare-part-bundle"> spare parts bundles</a>, <a href="https://store.bitcraze.io/collections/decks/products/flow-deck-v2">Flowdeck v2 </a>&#8216;s</p>
+
+
+
+<p class="wp-block-paragraph">This week some of us are back at the office, so we started shipping products again as well :) </p>
+		
+							
+
+	<footer class="entry-meta">
+
+					 
+							<span class="cat-links"><span class="fa fa-tag"></span>&nbsp;
+				<a href="https://www.bitcraze.io/category/random/" rel="category tag">Random stuff</a>				</span>
+					
+		
+				
+	</footer><!-- .entry-meta -->
+
+
+		
+				
+		
+	</div><!-- .entry-content -->
+
+</article><!-- #post-## -->
+<div class="banner">
+    <b>Did you make something awesome with our products? Write a blog post about it and inspire others! Contact us at <a href="mailto:contact@bitcraze.io">contact@bitcraze.io</a> for more information.</b>
+</div>
+<div id="comments" class="comments-area">
+
+	
+	
+	
+		<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2019/07/crazyflie-2-1-back-in-stock/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://www.bitcraze.io/wp/wp-comments-post.php" method="post" id="commentform" class="comment-form"><p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> <span class="required-field-message">Required fields are marked <span class="required">*</span></span></p><p class="comment-form-comment"><label for="comment">Comment <span class="required">*</span></label> <textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" required></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" maxlength="245" autocomplete="name" required /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="email" value="" size="30" maxlength="100" aria-describedby="email-notes" autocomplete="email" required /></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="url" value="" size="30" maxlength="200" autocomplete="url" /></p>
+<p class="comment-form-wp_nobot_question">
+		<label for="wp_nobot_answer">What is the name of our copter? (Required)</label>
+	<input
+		id="wp_nobot_answer"
+		name="wp_nobot_answer"
+		type="text"
+		value=""
+		size="30"
+			/>
+	<input type="hidden" name="wp_nobot_answer_question" value="0" />
+	<input type="hidden" name="wp_nobot_answer_question_hash" value="24a0dff49dd78c37deb99822b0dbece608175a7f0a3737e14a77c1d85dabc4cd" />
+	</p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='7950' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+</p></form>	</div><!-- #respond -->
+	
+</div><!-- #comments -->
+<!-- inject wp blog -->
+        </div>
+        	<div id="secondary" class="widget-area col-md-4" role="complementary">
+     <a href="https://eepurl.com/hiqdJ9" class="button-link">
+       <span class="fa fa-envelope"></span>&nbsp;
+       Subscribe
+     </a>
+
+				<aside id="categories-4" class="widget clearfix widget_categories"><h2 class="widget-title">Categories</h2>
+			<ul>
+					<li class="cat-item cat-item-67"><a href="https://www.bitcraze.io/category/ai-deck/">AI-deck</a> (26)
+</li>
+	<li class="cat-item cat-item-192"><a href="https://www.bitcraze.io/category/community/">Community</a> (47)
+</li>
+	<li class="cat-item cat-item-15"><a href="https://www.bitcraze.io/category/crazyflie/">Crazyflie</a> (552)
+<ul class='children'>
+	<li class="cat-item cat-item-16"><a href="https://www.bitcraze.io/category/crazyflie/cf-electronic/">Electronic</a> (147)
+</li>
+	<li class="cat-item cat-item-17"><a href="https://www.bitcraze.io/category/crazyflie/cf-mechanic/">Mechanic</a> (49)
+</li>
+	<li class="cat-item cat-item-200"><a href="https://www.bitcraze.io/category/crazyflie/simulation/">Simulation</a> (8)
+</li>
+	<li class="cat-item cat-item-18"><a href="https://www.bitcraze.io/category/crazyflie/cf-software/">Software</a> (257)
+</li>
+	<li class="cat-item cat-item-96"><a href="https://www.bitcraze.io/category/crazyflie/testing/">Testing</a> (10)
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-184"><a href="https://www.bitcraze.io/category/crazyradio/">Crazyradio</a> (12)
+</li>
+	<li class="cat-item cat-item-103"><a href="https://www.bitcraze.io/category/documentation/">Documentation</a> (21)
+</li>
+	<li class="cat-item cat-item-35"><a href="https://www.bitcraze.io/category/frontpage/">Frontpage</a> (577)
+</li>
+	<li class="cat-item cat-item-117"><a href="https://www.bitcraze.io/category/fun-friday/">Fun Friday</a> (21)
+</li>
+	<li class="cat-item cat-item-33"><a href="https://www.bitcraze.io/category/guest-blogger/">Guest-blogger</a> (60)
+</li>
+	<li class="cat-item cat-item-36"><a href="https://www.bitcraze.io/category/how-we-work/">How we work</a> (88)
+</li>
+	<li class="cat-item cat-item-50"><a href="https://www.bitcraze.io/category/lighthouse/">Lighthouse</a> (68)
+</li>
+	<li class="cat-item cat-item-38"><a href="https://www.bitcraze.io/category/loco-positioning/">Loco Positioning</a> (78)
+</li>
+	<li class="cat-item cat-item-1"><a href="https://www.bitcraze.io/category/random/">Random stuff</a> (470)
+</li>
+	<li class="cat-item cat-item-111"><a href="https://www.bitcraze.io/category/research/">Research</a> (57)
+</li>
+	<li class="cat-item cat-item-19"><a href="https://www.bitcraze.io/category/video/">Video</a> (148)
+</li>
+			</ul>
+
+			</aside>
+		<aside id="recent-posts-7" class="widget clearfix widget_recent_entries">
+		<h2 class="widget-title">Recent Posts</h2>
+		<ul>
+											<li>
+					<a href="https://www.bitcraze.io/2026/09/crazyflie-cli-0-15-0-released/">Crazyflie CLI 0.15.0 released</a>
+									</li>
+											<li>
+					<a href="https://www.bitcraze.io/2026/09/what-does-years-of-firmware-in-development-look-like/">What does years of firmware in development look like?</a>
+									</li>
+											<li>
+					<a href="https://www.bitcraze.io/2026/09/crazyflie-in-research-a-growing-research-ecosystem/">Crazyflie in Research: A Growing Research Ecosystem</a>
+									</li>
+											<li>
+					<a href="https://www.bitcraze.io/2026/09/running-tapestry-os-on-the-crazyflie-collective-behavior-without-writing-firmware/">Running Tapestry OS on the Crazyflie: Collective Behavior Without Writing Firmware</a>
+									</li>
+											<li>
+					<a href="https://www.bitcraze.io/2026/08/a-new-lighthouse-geometry-setup/">A New Lighthouse Geometry Setup</a>
+									</li>
+					</ul>
+
+		</aside><aside id="meta-4" class="widget clearfix widget_meta"><h2 class="widget-title">Meta</h2>
+		<ul>
+						<li><a href="https://www.bitcraze.io/wp/wp-login.php">Log in</a></li>
+			<li><a href="https://www.bitcraze.io/feed/">Entries feed</a></li>
+			<li><a href="https://www.bitcraze.io/comments/feed/">Comments feed</a></li>
+
+			<li><a href="https://wordpress.org/">WordPress.org</a></li>
+		</ul>
+
+		</aside>	</div><!-- #secondary -->
+<!-- inject wp sidebar -->
+    </section>
+</div>
+
+            <footer class="site-footer-redesign">
+  <div class="container footer-links-container">
+    <div class="row">
+
+      <div class="col-6 col-md-3 footer-col">
+        <h5 class="footer-col-heading">Applications</h5>
+        <ul class="footer-col-links">
+          <li><a href="/applications/autonomous-systems/">Autonomous Systems</a></li>
+          <li><a href="/applications/aerial-manipulation/">Aerial Manipulation</a></li>
+          <li><a href="/applications/perception-navigation/">Perception & Navigation</a></li>
+          <li><a href="/applications/swarm-robotics/">Swarm Robotics</a></li>
+          <li><a href="/applications/human-robot-interaction/">Human-Robot Interaction & Education</a></li>
+          <li><a href="/applications/stem-education/">STEM & Higher Education</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 footer-col">
+        <h5 class="footer-col-heading">Trust &amp; Legal</h5>
+        <ul class="footer-col-links">
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/cookies/">Cookie Policy</a></li>
+          <li><a href="/open-source-philosophy/">Bitcraze Open Source Philosophy</a></li>
+          <li><a href="/license/">License</a></li>
+          <li><a href="/about/press/">Press</a></li>
+          <li><a href="/about/credits/">Credits</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 footer-col">
+        <h5 class="footer-col-heading">Cooperation</h5>
+        <ul class="footer-col-links">
+          <li><a href="https://eepurl.com/hiqdJ9">Sign up for newsletter</a></li>
+          <li><a href="/about/distributors/">Distributors</a></li>
+          <li><a href="/about/partners/">Partners</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 footer-col">
+        <h5 class="footer-col-heading">Support</h5>
+        <ul class="footer-col-links">
+          <li><a href="/about/feedback/">Feedback</a></li>
+          <li><a href="/support/f-a-q/">FAQ</a></li>
+          <li><a href="/support/troubleshooting/">Troubleshooting</a></li>
+          <li><a href="/support/downloads/">Downloads</a></li>
+          <li><a href="https://discussions.bitcraze.io">GitHub Discussions</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+  <div class="container footer-bottom-container">
+    <div class="row align-items-center">
+
+      <div class="col-12 col-md-auto footer-social-block">
+        <span class="footer-social-label">Follow us on social media:</span>
+        <div class="footer-social-icons">
+          <a href="https://github.com/bitcraze" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/company/bitcraze-ab/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@BitcrazeVideos" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://bsky.app/profile/bitcraze.io" aria-label="Bluesky"><i class="fa-brands fa-bluesky"></i></a>
+          <a rel="me" href="https://fosstodon.org/@bitcraze" aria-label="Mastodon"><i class="fa-brands fa-mastodon"></i></a>
+          <a href="/feed/" aria-label="RSS" data-proofer-ignore><i class="fa-solid fa-rss"></i></a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md footer-logo-block text-md-end">
+        <a href="/" rel="home">
+          <img src="/images/nav/navbar-logo.webp" alt="Bitcraze logo" class="footer-logo"/>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+        </div>
+    </body>
+</html>

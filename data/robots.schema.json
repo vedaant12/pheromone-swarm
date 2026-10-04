@@ -1,0 +1,310 @@
+{
+  "$defs": {
+    "RadioSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "medium": {
+          "enum": [
+            "rf",
+            "ir",
+            "wifi",
+            "bluetooth",
+            "ble",
+            "uwb",
+            "other"
+          ],
+          "title": "Medium",
+          "type": "string"
+        },
+        "protocol": {
+          "title": "Protocol",
+          "type": "string"
+        },
+        "primary": {
+          "title": "Primary",
+          "type": "boolean"
+        },
+        "nominal_bitrate_kbps": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "range_m": {
+          "$ref": "#/$defs/SpecValue"
+        }
+      },
+      "required": [
+        "name",
+        "medium",
+        "protocol",
+        "primary",
+        "nominal_bitrate_kbps",
+        "range_m"
+      ],
+      "title": "RadioSpec",
+      "type": "object"
+    },
+    "RobotSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "maker": {
+          "$ref": "#/$defs/TextSpec"
+        },
+        "year": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "class": {
+          "enum": [
+            "ground",
+            "aerial"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "diameter_mm": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "mass_g": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "max_speed_m_s": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "sensors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sensors",
+          "type": "array"
+        },
+        "radios": {
+          "items": {
+            "$ref": "#/$defs/RadioSpec"
+          },
+          "title": "Radios",
+          "type": "array"
+        },
+        "battery_min": {
+          "$ref": "#/$defs/SpecValue"
+        },
+        "onboard_compute": {
+          "$ref": "#/$defs/TextSpec"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "identity_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identity Notes"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "maker",
+        "year",
+        "class",
+        "diameter_mm",
+        "mass_g",
+        "max_speed_m_s",
+        "sensors",
+        "radios",
+        "battery_min",
+        "onboard_compute",
+        "source_url",
+        "retrieved_at"
+      ],
+      "title": "RobotSpec",
+      "type": "object"
+    },
+    "SpecValue": {
+      "additionalProperties": false,
+      "description": "One numeric spec with its provenance.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "published",
+            "derived",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "status"
+      ],
+      "title": "SpecValue",
+      "type": "object"
+    },
+    "TextSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "status": {
+          "enum": [
+            "published",
+            "derived",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "TextSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "robots": {
+      "items": {
+        "$ref": "#/$defs/RobotSpec"
+      },
+      "title": "Robots",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "generated_at",
+    "robots"
+  ],
+  "title": "CatalogueFile",
+  "type": "object"
+}

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pheromone-swarm"
+version = "0.1.0"
+description = "Digital pheromone field compression for bandwidth-constrained swarm coordination"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# Only what the code imports. Install everything for development with
+#   pip install -e ".[api,data,paper,dev]"
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "pydantic>=2.6"]
+data = ["certifi>=2024.2"]           # scripts/fetch_robots.py (TLS on python.org macOS builds)
+paper = ["matplotlib>=3.8"]          # scripts/paper.py figures
+dev = ["pytest>=8.0", "ruff>=0.4", "mypy>=1.10", "httpx>=0.27", "pip-audit>=2.7"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sim*", "api*"]
+
+[tool.setuptools.package-data]
+api = ["migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+# Starlette's TestClient announces a future switch to httpx2; nothing to act on yet.
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
+# N803/N806: maths names (D, W, H) match the TS mirror. E501: `ruff format` owns
+# line length; what it leaves long is a string or narration sentence it will not split.
+ignore = ["N803", "N806", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Field names mirror the camelCase keys of shared/sim_params.json exactly.
+"sim/schema.py" = ["N815"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["sim", "api"]

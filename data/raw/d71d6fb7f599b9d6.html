@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="alternate" type="application/rss+xml" title="Bitcraze » Feed" href="/feed/" data-proofer-ignore>
+    <link rel="alternate" type="application/rss+xml" title="Bitcraze » Comments Feed" href="/comments/feed/" data-proofer-ignore>
+    <!-- Speed up the third-party CSS connections (DNS + TLS) before they are requested -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Critical site styles: kept render-blocking to avoid a flash of unstyled content -->
+    <link rel='stylesheet' href='/css/kraken.css?t=20261001-110700' type='text/css' media='all' />
+
+    <!-- Non-critical CSS: loaded asynchronously so it no longer blocks first render / LCP.
+         The media="print" + onload swap trick lets the browser fetch them at low priority
+         and apply them once ready; the <noscript> fallback covers JS-disabled clients. -->
+    <!-- Load KaTeX CSS. Note this must match the version of katex in the docker-web-builder -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.13.3/katex.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Lato:300,400,700,900|Cairo:400,300,500,600,700|Quantico:400,300,500,600,700|Droid Sans:300,400,700;&display=swap' media="print" onload="this.media='screen'" />
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.13.3/katex.min.css" type='text/css' media='all'>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Lato:300,400,700,900|Cairo:400,300,500,600,700|Quantico:400,300,500,600,700|Droid Sans:300,400,700;&display=swap' type='text/css' media='screen' />
+    </noscript>
+
+    <script type='text/javascript' src='/javascripts/bootstrap.bundle.min.js' defer></script>
+    <script type='text/javascript' src='/js/cookiepopup.js?t=20261001-110700' defer></script>
+    <script type='text/javascript' src='/js/kraken.js?t=20261001-110700' defer></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function(){
+            cookiepopup.start();
+            document.querySelectorAll('a[href^="http"]').forEach(function(link) {
+                if (link.hostname !== window.location.hostname) {
+                    link.setAttribute('target', '_blank');
+                    link.setAttribute('rel', 'noopener noreferrer');
+                }
+            });
+        });
+    </script>
+    <!-- inject wp header title begin -->
+    <title>Crazyflie 2.1 | Bitcraze</title>
+    <!-- inject wp header title end -->
+</head>
+
+    <body class="page">
+        <!-- Google Tag Manager -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5545JK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5545JK');</script>
+<!-- End Google Tag Manager -->
+
+
+        <div id="page" class="hfeed site">
+            <div class="container-fluid navigation-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <nav id="site-navigation" class="main-navigation navbar navbar-expand-lg navbar-light"
+                 role="navigation">
+
+                <!-- Logo - Left -->
+                <div class="navbar-brand">
+                    <a href="/" rel="home">
+                        <img src="/images/nav/navbar-logo.webp"
+                             alt="Bitcraze logo"
+                             title="Bitcraze"/>
+                    </a>
+                </div>
+
+                <!-- Hamburger toggler - Right on mobile -->
+                <button type="button" class="navbar-toggler ms-auto"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbar-menu"
+                        aria-controls="navbar-menu"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Collapsible content: store (mobile top) + menu items -->
+                <div class="navbar-collapse collapse" id="navbar-menu">
+
+                    <!-- Search bar: shown at top inside mobile menu only -->
+                    <div class="navbar-mobile-search d-lg-none">
+                        <form role="search" method="get" class="search-form w-100" action="/">
+                            <label class="w-100">
+                                <span class="sr-only">Search for:</span>
+                                <input type="search"
+                                       class="search-field form-control"
+                                       placeholder="Search &hellip;"
+                                       value="" name="s">
+                            </label>
+                            <button type="submit" class="search-submit">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span class="sr-only">Search</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Store button: shown at top inside mobile menu only -->
+                    <div class="navbar-mobile-store d-lg-none">
+                        <a href="https://store.bitcraze.io/" class="btn btn-primary btn-color-secondary w-100">
+                            <i class="fa-solid fa-cart-shopping fa-fw"></i> Store
+                        </a>
+                    </div>
+
+                    <!-- Menu items - Center on desktop -->
+                    <div class="navbar-menu-center">
+                        <ul id="menu-newmenuqnd" class="navbar-nav">
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Applications" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Applications</a>
+                
+                
+                    
+
+<ul class="dropdown-menu">
+
+<li class="dropdown-menu-icon-item"><img src="/images/nav/doc-icon.png" alt="Applications" class="dropdown-menu-icon"></li>
+
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Applications Overview"
+       href="/applications/applications-landing/"
+       
+       class="dropdown-item ">Applications Overview</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Autonomous Systems"
+       href="/applications/autonomous-systems/"
+       
+       class="dropdown-item ">Autonomous Systems</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Aerial Manipulation"
+       href="/applications/aerial-manipulation/"
+       
+       class="dropdown-item ">Aerial Manipulation</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Perception & Navigation"
+       href="/applications/perception-navigation/"
+       
+       class="dropdown-item ">Perception & Navigation</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Swarm Robotics"
+       href="/applications/swarm-robotics/"
+       
+       class="dropdown-item ">Swarm Robotics</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Human-Robot Interaction & Education"
+       href="/applications/human-robot-interaction/"
+       
+       class="dropdown-item ">Human-Robot Interaction & Education</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="STEM & Higher Education"
+       href="/applications/stem-education/"
+       
+       class="dropdown-item ">STEM & Higher Education</a>
+  </li>
+  
+
+</ul>
+
+                
+            
+        </li>
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Products" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Products</a>
+                
+                
+                    
+
+<ul class="dropdown-menu dropdown-menu-sections">
+
+<li class="dropdown-sections-row">
+  
+  <div class="dropdown-section">
+    
+    <span class="dropdown-section-title">Platforms</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Crazyflie 2.1+"
+             href="/products/crazyflie-2-1-plus/"
+             
+             class="dropdown-item ">Crazyflie 2.1+</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Crazyflie 2.1 Brushless"
+             href="/products/crazyflie-2-1-brushless/"
+             
+             class="dropdown-item ">Crazyflie 2.1 Brushless</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Crazyflie Bolt 1.1"
+             href="/products/crazyflie-bolt-1-1/"
+             
+             class="dropdown-item ">Crazyflie Bolt 1.1</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <span class="dropdown-section-title">Expansion Decks</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="AI deck 1.1"
+             href="/products/ai-deck/"
+             
+             class="dropdown-item ">AI deck 1.1</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Color LED Deck"
+             href="/products/color-led-deck/"
+             
+             class="dropdown-item ">Color LED Deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="LED-ring deck"
+             href="/products/led-ring-deck/"
+             
+             class="dropdown-item ">LED-ring deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Qi 1.2 charger deck"
+             href="/products/qi-1_2-charger-deck/"
+             
+             class="dropdown-item ">Qi 1.2 charger deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Buzzer deck"
+             href="/products/buzzer-deck/"
+             
+             class="dropdown-item ">Buzzer deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="BigQuad deck"
+             href="/products/bigquad-deck/"
+             
+             class="dropdown-item ">BigQuad deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Micro SD card deck"
+             href="/products/micro-sd-card-deck/"
+             
+             class="dropdown-item ">Micro SD card deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Prototyping deck"
+             href="/products/prototyping-deck/"
+             
+             class="dropdown-item ">Prototyping deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Breakout deck"
+             href="/products/breakout-deck/"
+             
+             class="dropdown-item ">Breakout deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Flow deck v2"
+             href="/products/flow-deck-v2/"
+             
+             class="dropdown-item ">Flow deck v2</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Multi-ranger deck"
+             href="/products/multi-ranger-deck/"
+             
+             class="dropdown-item ">Multi-ranger deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Active marker deck"
+             href="/products/active-marker-deck/"
+             
+             class="dropdown-item ">Active marker deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Motion capture marker deck"
+             href="/products/motion-capture-marker-deck/"
+             
+             class="dropdown-item ">Motion capture marker deck</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <span class="dropdown-section-title">Positioning</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Positioning Systems Overview"
+             href="/documentation/system/positioning/"
+             
+             class="dropdown-item ">Positioning Systems Overview</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Loco Positioning deck"
+             href="/products/loco-positioning-deck/"
+             
+             class="dropdown-item ">Loco Positioning deck</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Loco Positioning node"
+             href="/products/loco-positioning-node/"
+             
+             class="dropdown-item ">Loco Positioning node</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Lighthouse positioning deck"
+             href="/products/lighthouse-positioning-deck/"
+             
+             class="dropdown-item ">Lighthouse positioning deck</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <span class="dropdown-section-title">Peripherals</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Crazyradio 2.0"
+             href="/products/crazyradio-2-0/"
+             
+             class="dropdown-item ">Crazyradio 2.0</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Debug adapter kit"
+             href="/products/debug-adapter-kit/"
+             
+             class="dropdown-item ">Debug adapter kit</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Battery charger"
+             href="/products/battery-chg-500mA/"
+             
+             class="dropdown-item ">Battery charger</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Propellers 47-17"
+             href="/products/propellers-47-17/"
+             
+             class="dropdown-item ">Propellers 47-17</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+</li>
+</ul>
+
+                
+            
+        </li>
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Resources" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Resources</a>
+                
+                
+                    
+
+<ul class="dropdown-menu dropdown-menu-sections">
+
+<li class="dropdown-sections-row">
+  
+  <div class="dropdown-section">
+    
+    <div class="dropdown-section-icon"><img src="/images/nav/rocket-icon.png" alt="Getting Started"></div>
+    
+    <span class="dropdown-section-title">Getting Started</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Start here"
+             href="/documentation/start/"
+             
+             class="dropdown-item ">Start here</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Tutorials"
+             href="/documentation/tutorials/"
+             
+             class="dropdown-item ">Tutorials</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Getting help"
+             href="/support/getting-help/"
+             
+             class="dropdown-item ">Getting help</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <div class="dropdown-section-icon"><img src="/images/nav/doc-icon.png" alt="Documentation"></div>
+    
+    <span class="dropdown-section-title">Documentation</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="System overview"
+             href="/documentation/system/"
+             
+             class="dropdown-item ">System overview</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Repository overview"
+             href="/documentation/repository/"
+             
+             class="dropdown-item ">Repository overview</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="GitHub"
+             href="https://github.com/bitcraze"
+             target="_blank" rel="noopener noreferrer"
+             class="dropdown-item ">GitHub&nbsp;&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75em;"></i></a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+  <div class="dropdown-section">
+    
+    <div class="dropdown-section-icon"><img src="/images/nav/question-icon.png" alt="Help Center"></div>
+    
+    <span class="dropdown-section-title">Help Center</span>
+    <ul class="list-unstyled mb-0">
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Discussions"
+             href="https://discussions.bitcraze.io"
+             target="_blank" rel="noopener noreferrer"
+             class="dropdown-item ">Discussions&nbsp;&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75em;"></i></a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="FAQ"
+             href="/support/f-a-q/"
+             
+             class="dropdown-item ">FAQ</a>
+        </li>
+        
+      
+        
+        
+        
+
+        
+
+        
+        <li>
+          <a title="Troubleshooting"
+             href="/support/troubleshooting/"
+             
+             class="dropdown-item ">Troubleshooting</a>
+        </li>
+        
+      
+    </ul>
+  </div>
+  
+</li>
+</ul>
+
+                
+            
+        </li>
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Community" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Community</a>
+                
+                
+                    
+
+<ul class="dropdown-menu">
+
+<li class="dropdown-menu-icon-item"><img src="/images/nav/community-icon.png" alt="Community" class="dropdown-menu-icon"></li>
+
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Blog"
+       href="/blog/"
+       
+       class="dropdown-item ">Blog</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Development overview"
+       href="/development/development-overview/"
+       
+       class="dropdown-item ">Development overview</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Contribute"
+       href="/development/contribute/"
+       
+       class="dropdown-item ">Contribute</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="External projects"
+       href="/development/external-projects/"
+       
+       class="dropdown-item ">External projects</a>
+  </li>
+  
+
+</ul>
+
+                
+            
+        </li>
+    
+        
+
+        
+        
+
+        
+
+        <li class="nav-item dropdown ">
+            
+            <a title="Company" href="#"
+               data-bs-toggle="dropdown"
+               class="nav-link dropdown-toggle"
+               aria-expanded="false">Company</a>
+                
+                
+                    
+
+<ul class="dropdown-menu">
+
+<li class="dropdown-menu-icon-item"><img src="/images/nav/logo-icon.png" alt="Company" class="dropdown-menu-icon"></li>
+
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="About"
+       href="/about/bitcraze/"
+       
+       class="dropdown-item ">About</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Distributors"
+       href="/about/distributors/"
+       
+       class="dropdown-item ">Distributors</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Partners"
+       href="/about/partners/"
+       
+       class="dropdown-item ">Partners</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Careers"
+       href="/about/careers/"
+       
+       class="dropdown-item ">Careers</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Events"
+       href="/about/events/"
+       
+       class="dropdown-item ">Events</a>
+  </li>
+  
+
+  
+  
+  
+
+  
+
+  
+  <li>
+    <a title="Contact"
+       href="/about/contact/"
+       
+       class="dropdown-item ">Contact</a>
+  </li>
+  
+
+</ul>
+
+                
+            
+        </li>
+    
+</ul>
+
+                    </div>
+
+                </div>
+
+                <!-- Search + Store - Right on desktop only -->
+                <div class="navbar-end d-none d-lg-flex ms-auto align-items-center">
+                    <form role="search" method="get" class="search-form" action="/">
+                        <label>
+                            <span class="sr-only">Search for:</span>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search"
+                                   class="search-field form-control"
+                                   placeholder="Search &hellip;"
+                                   value="" name="s">
+                        </label>
+                        <input type="submit" class="search-submit btn btn-primary" value="Search">
+                    </form>
+                    <a href="https://store.bitcraze.io/" class="btn btn-primary btn-color-secondary">
+                        <i class="fa-solid fa-cart-shopping fa-fw"></i> Store
+                    </a>
+                </div>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+            <div id="pagetop"></div>
+            <div class="content-header-fulltext">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <nav class="fulltext-breadcrumbs"><span id="breadcrumbs"><a href="/">Home</a>
+
+    
+    
+
+    
+        / Products
+      
+    
+        / <a href="/products/old-products/">Old products</a>
+      
+    
+        / Crazyflie 2.1
+      
+    
+</span>
+</nav>
+        <!-- inject wp title begin -->
+        <h1 class="fulltext-page-title">Crazyflie 2.1</h1>
+        <!-- inject wp title end -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid" data-searchable="true">
+    <section id="primary" class="row content-area page-product">
+        <div class="col-md-12">
+            <div class="alert alert-success"><i class="fa-solid fa-info fa-fw"></i>This product is discontinued and has been replaced with <a href="/products/crazyflie-2-1-plus/">Crazyflie 2.1+</a></div>
+
+<p><img class="pp-main-image-narrow" src="/images/crazyflie2-1/crazyflie_2.1_585px.jpg" alt="Crazyflie 2.1" title="Crazyflie 2.1" /></p>
+
+<h2 id="make-your-ideas-fly-"><i class="fa fas fa-paper-plane bc-fa-fw"></i>Make your ideas fly!</h2>
+<div class="pp-catch-phrase">Your imagination sets the limits</div>
+
+<div class="mt-4"><ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a href="#tab-id-how-it-works" class="nav-link active" role="tab" data-bs-toggle="tab">How it Works</a></li><li class="nav-item" role="presentation"><a href="#tab-id-specifications" class="nav-link" role="tab" data-bs-toggle="tab">Specifications</a></li><li class="nav-item" role="presentation"><a href="#tab-id-usage" class="nav-link" role="tab" data-bs-toggle="tab">Usage</a></li><li class="nav-item" role="presentation"><a href="#tab-id-development" class="nav-link" role="tab" data-bs-toggle="tab">Development</a></li></ul><div class="tab-content">
+<div role="tabpanel" class="tab-pane fade show active" id="tab-id-how-it-works">
+<section class="row content-area"><div class="col-md-12"><h2 id="how-it-works">How it works</h2></div></section>
+<section class="row content-area"><div class="col-md-2"><i class="fa-solid fa-cogs fa-5x"></i></div><div class="col-md-7">
+<p>The Crazyflie<sup>®</sup> 2.1 is a versatile open source flying development platform that only weighs 29g and fits in the palm of your hand.</p>
+
+<p>It’s not only a good flyer, the Crazyflie 2.1 is also equipped with low-latency/long-range
+radio as well as Bluetooth LE. This gives you the option of downloading our app and using your mobile device as a controller or,
+in combination with the <a id="poplink110" class="poplink" onclick="return kraken.poplinkShowPopup('poplink110', 'crazyradio-2-0');" href="/products/crazyradio-2-0/">Crazyradio 2.0 <i class="fa-solid fa-caret-right"></i></a> or <a href="/products/old-products/crazyradio-pa/">Crazyradio PA</a>, using your computer to display data and fly with a game
+controller.</p>
+
+<p>The latest version of the successful Crazyflie development platform comes with improved flight performance, durability and radio. Together with an extensive ecosystem of software and deck expansions it’s ideal for education, research and swarming.</p>
+
+</div><div class="col-md-3">
+</div></section>
+</div>
+<div role="tabpanel" class="tab-pane fade show" id="tab-id-specifications">
+<section class="row content-area"><div class="col-md-12"><h2 id="specifications">Specifications</h2></div></section>
+<section class="row content-area"><div class="col-md-2"><i class="fa-solid fa-list fa-5x"></i></div><div class="col-md-7">
+<h4 id="features">Features</h4>
+
+<ul>
+  <li>Durable design</li>
+  <li>Easy to assemble and no soldering required</li>
+  <li>Supports expansion decks with automatic detection</li>
+  <li>Supports flying from iOS and Android with Bluetooth LE, as well as from Windows/Mac OSX/Linux with the Crazyradio or Crazyradio PA</li>
+  <li>Tested to further than 1 km radio range line-of-sight (LOS) with the Crazyradio PA</li>
+  <li>Wireless firmware updates</li>
+  <li>On-board charging via standard uUSB</li>
+  <li>Dual-MCU architecture with dedicated radio/power management SoC for advanced applications</li>
+  <li>Real-time logging, graphing and variable setting in addition to full use of expansion decks when using a Crazyradio or Crazyradio PA and a computer</li>
+</ul>
+
+<h4 id="mechanical-specifications">Mechanical specifications</h4>
+
+<ul>
+  <li>Takeoff weight: 29g</li>
+  <li>Size (WxHxD): 92x92x29mm (motor-to-motor and including motor mount feet)</li>
+</ul>
+
+<h4 id="onboard-microcontrollers">Onboard microcontrollers</h4>
+
+<ul>
+  <li>STM32F405 main application MCU (Cortex-M4, 168MHz, 192kb SRAM, 1Mb flash)</li>
+  <li>nRF51822 radio and power management MCU (Cortex-M0, 32Mhz, 16kb SRAM, 128kb flash)</li>
+  <li>micro-USB connector</li>
+  <li>On-board LiPo charger with 100mA, 500mA and 980mA modes available</li>
+  <li>Full speed USB device interface</li>
+  <li>Partial USB OTG capability (USB OTG present but no 5V output)</li>
+  <li>8KB EEPROM</li>
+</ul>
+
+<h4 id="imu-specification">IMU specification</h4>
+
+<ul>
+  <li>3 axis accelerometer / gyroscope (BMI088)</li>
+  <li>High precision pressure sensor (BMP388)</li>
+</ul>
+
+<h4 id="flight-specifications">Flight specifications</h4>
+
+<ul>
+  <li>Flight time with stock battery: 7 minutes</li>
+  <li>Charging time with stock battery: 40 minutes</li>
+  <li>Max recommended payload weight: 15 g</li>
+</ul>
+
+<h4 id="radio-specification">Radio specification</h4>
+
+<ul>
+  <li>2.4GHz ISM band radio</li>
+  <li>Increased range with 20 dBm radio amplifier, tested to &gt; 1 km range LOS with Crazyradio PA (environmentally dependent)</li>
+  <li>Bluetooth Low Energy support with iOS and Android clients available</li>
+  <li>Dual antenna support with both on board chip antenna and U.FL connector</li>
+</ul>
+
+</div><div class="col-md-3">
+<ul>
+  <li><a href="/documentation/hardware/crazyflie_2_1/crazyflie_2_1-datasheet.pdf">Datasheet</a></li>
+  <li><a href="/documentation/hardware/crazyflie_2_1/cf2.1_component_placement.pdf">Component Placement</a></li>
+  <li><a href="/documentation/hardware/crazyflie_2_1/crazyflie_2.1_schematics_rev.b.pdf">Schematics</a></li>
+  <li><a href="/documentation/system/platform/cf2-expansiondecks/">Expansion Decks</a></li>
+</ul>
+
+</div></section>
+</div>
+<div role="tabpanel" class="tab-pane fade show" id="tab-id-usage">
+<section class="row content-area"><div class="col-md-12"><h2 id="usage">Usage</h2></div></section>
+<section class="row content-area"><div class="col-md-2"><i class="fa-solid fa-book fa-5x"></i></div><div class="col-md-7">
+<p>We designed the Crazyflie 2.1 to be as flexible as possible. For us, this meant adding as many features as we could fit and writing firmware made to be modified. In addition to the default functionality that comes with the Crazyflie 2.1 we added a flexible expansion interface where a variety of expansion
+decks can be attached, both on the top and the bottom of the Crazyflie 2.1. From this expansion interface the user can access buses
+such as UART, I2C and SPI as well as PWM, analog in/out and GPIO.</p>
+
+<h4 id="updating">Updating</h4>
+
+<p>We continuously work on the firmware, software, documentation and new, creative ways of using
+the system. We also design new expansion decks that add new functionality,
+and possibilities and expands the Crazyflie ecosystem.
+The platform supports wireless firmware
+updates via radio and Bluetooth LE, so when a new firmware is released,
+it’s a breeze to update.</p>
+
+<h4 id="getting-started">Getting started</h4>
+
+<p>Go to the <a href="/documentation/tutorials/getting-started-with-crazyflie-2-x/">crazyflie 2.x getting started tutorial</a> to build your crazyflie, update its firmware and fly with it with the clients. Also take a look at our <a href="/documentation/system/">System overview</a> to learn more about the Crazyflie’s ecosystem of positioning systems, Clients and ofcourse the crazyflie itself with its expansion decks.</p>
+
+</div><div class="col-md-3">
+<ul>
+  <li><a href="/documentation/system/">System overview</a></li>
+</ul>
+
+<h4 id="tutorials">Tutorials</h4>
+<ul>
+  <li><a href="/documentation/tutorials/getting-started-with-crazyflie-2-x/">Getting started with the Crazyflie 2.0 or Crazyflie 2.1(+)</a></li>
+  <li><a href="/documentation/tutorials/">All other tutorials</a></li>
+</ul>
+
+</div></section>
+</div>
+<div role="tabpanel" class="tab-pane fade show" id="tab-id-development">
+<section class="row content-area"><div class="col-md-12"><h2 id="development">Development</h2></div></section>
+<section class="row content-area"><div class="col-md-2"><i class="fa-solid fa-laptop fa-5x"></i></div><div class="col-md-7">
+<p>We think that a development platform should be something more than
+just making the code available, therefore our software, firmware
+and utilities have functionality such as logging, real-time parameter setting and
+wireless firmware updates. The complete development environment for
+most of the subsystems is available in a virtual machine, so you
+don’t need to install any tool chains to start developing. Also the
+virtual machine works just as well for flying.</p>
+
+<p>Once you have made some modifications, simply flash the new firmware
+over the radio and you are ready to go.
+For those interested in more advanced development, there is a
+development adapter kit that supports an easy JTAG/SWD connection to
+both of the MCUs on the Crazyflie 2.1.</p>
+
+<h4 id="open-source">Open Source</h4>
+
+<p>The Crazyflie 2.1 is an open source project, with source code and
+hardware schematics both documented and available.
+Since all of our development tools are open source (except for iOS) we are
+allowed to redistribute them in an easy way for our users. Aside from the
+firmware and software projects, there are a number of community
+supported APIs written in Java, Ruby, C/C++, C# and Javascript.</p>
+
+<h4 id="change-the-code">Change the code</h4>
+
+<p>There are ample opportunities to play with the code regardless of which language you prefer.
+Our client API is written in Python, while there are many other client-side implementations on GitHub written
+in Ruby, C#, C/C++, JavaScript, Node.JS, Cylon.JS or Java.
+Or, why not clone our iOS repository and get into some ObjectiveC/Swift.</p>
+
+<p>If you are into embedded systems, the STM32F405 has a lot of processor power you can use for doing experiments, making improvements and adding new features. The expansion decks allow you to experiment, prototype and design your own hardware.</p>
+
+<h4 id="expansion-connector-specification">Expansion connector specification</h4>
+
+<p>The expansion connector is used to attach decks with additional functionality. Either official Bitcraze decks
+can be used or custom ones can be design using our KiCad template.</p>
+
+<p>The expansion connector includes the following:</p>
+
+<ul>
+  <li>VCC 3.0V (max 100mA)</li>
+  <li>GND</li>
+  <li>VCOM (unregulated VBAT or VUSB, max 1A)</li>
+  <li>VUSB (both for input and output)</li>
+  <li>I2C (400kHz)</li>
+  <li>SPI</li>
+  <li>2 x UART</li>
+  <li>4 x GPIO/CS for SPI</li>
+  <li>1-wire bus for expansion identification</li>
+  <li>2 x GPIO connected to nRF51</li>
+</ul>
+
+<p>Please note the following:</p>
+
+<ul>
+  <li>The Crazyflie 2.1 is a 3.0V system, meaning a high output will be 3.0V but still compatible with a 3.3V system.</li>
+  <li>All IO pins are 5V tolerant except PA5 and the NRF51 pins</li>
+  <li>The NRF51 pins can be multiplexed with any of the available NRF51 peripheral.</li>
+  <li>The STM32F405RG pins can be multiplexed with more functions.</li>
+</ul>
+
+<h5 id="expansion-connector-multiplexing">Expansion connector multiplexing</h5>
+
+<p><img class="pp-main-image-large" src="/documentation/hardware/crazyflie_2_1/crazyflie_2_1-deck-connector-multiplex.png" alt="crazyflie_2_1-deck-connector-multiplex.png" /></p>
+
+</div><div class="col-md-3">
+<ul>
+  <li><a href="/development/development-overview/">Development overview</a></li>
+  <li><a href="/documentation/repository/">Repository overview</a></li>
+  <li><a href="https://github.com/bitcraze">Github Page</a></li>
+</ul>
+
+<h4 id="projects">Projects</h4>
+<ul>
+  <li><a href="https://www.hackster.io/krichardsson/light-paint-with-a-drone-d050af">Light paint</a></li>
+  <li><a href="https://www.hackster.io/ataffanel/crazyfblimp-6a081b">Crazyblimp</a></li>
+  <li><a href="https://www.hackster.io/evoggy/crazycar-3c14b6">Crazycar</a></li>
+  <li><a href="https://www.hackster.io/chromebookbob/long-exposure-light-painting-2c4106">Long Exposure Painting</a></li>
+  <li><a href="https://www.hackster.io/crazyflie-net/walkera-devo-7e-transmitter-crazyflie-2-mod-c32aa5">Walkera Devo</a></li>
+</ul>
+
+</div></section>
+</div>
+</div></div>
+
+<hr />
+
+<h4 id="resources">Resources</h4>
+
+<ul>
+  <li><a href="/documentation/start/">Start here</a></li>
+  <li><a href="/development/development-overview/">Development overview</a></li>
+  <li><a href="/support/f-a-q/">FAQ</a></li>
+  <li><a href="/support/getting-help/">Getting help</a></li>
+  <li><a href="/documentation/hardware/crazyflie_2_1/crazyflie_2_1-datasheet.pdf">Datasheet</a></li>
+  <li><a href="/documentation/hardware/crazyflie_2_1/cf2.1_component_placement.pdf">Component Placement</a></li>
+  <li><a href="/documentation/hardware/crazyflie_2_1/crazyflie_2.1_schematics_rev.b.pdf">Schematics</a></li>
+</ul>
+
+            <p style="text-align: center;"><strong>If you have any further questions please contact
+                <a href="mailto:support@bitcraze.io">support@bitcraze.io</a>
+            </strong></p>
+        </div>
+    </section>
+</div>
+
+            <footer class="site-footer-redesign">
+  <div class="container footer-links-container">
+    <div class="row">
+
+      <div class="col-6 col-md-3 footer-col">
+        <h5 class="footer-col-heading">Applications</h5>
+        <ul class="footer-col-links">
+          <li><a href="/applications/autonomous-systems/">Autonomous Systems</a></li>
+          <li><a href="/applications/aerial-manipulation/">Aerial Manipulation</a></li>
+          <li><a href="/applications/perception-navigation/">Perception & Navigation</a></li>
+          <li><a href="/applications/swarm-robotics/">Swarm Robotics</a></li>
+          <li><a href="/applications/human-robot-interaction/">Human-Robot Interaction & Education</a></li>
+          <li><a href="/applications/stem-education/">STEM & Higher Education</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 footer-col">
+        <h5 class="footer-col-heading">Trust &amp; Legal</h5>
+        <ul class="footer-col-links">
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/cookies/">Cookie Policy</a></li>
+          <li><a href="/open-source-philosophy/">Bitcraze Open Source Philosophy</a></li>
+          <li><a href="/license/">License</a></li>
+          <li><a href="/about/press/">Press</a></li>
+          <li><a href="/about/credits/">Credits</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 footer-col">
+        <h5 class="footer-col-heading">Cooperation</h5>
+        <ul class="footer-col-links">
+          <li><a href="https://eepurl.com/hiqdJ9">Sign up for newsletter</a></li>
+          <li><a href="/about/distributors/">Distributors</a></li>
+          <li><a href="/about/partners/">Partners</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 footer-col">
+        <h5 class="footer-col-heading">Support</h5>
+        <ul class="footer-col-links">
+          <li><a href="/about/feedback/">Feedback</a></li>
+          <li><a href="/support/f-a-q/">FAQ</a></li>
+          <li><a href="/support/troubleshooting/">Troubleshooting</a></li>
+          <li><a href="/support/downloads/">Downloads</a></li>
+          <li><a href="https://discussions.bitcraze.io">GitHub Discussions</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+  <div class="container footer-bottom-container">
+    <div class="row align-items-center">
+
+      <div class="col-12 col-md-auto footer-social-block">
+        <span class="footer-social-label">Follow us on social media:</span>
+        <div class="footer-social-icons">
+          <a href="https://github.com/bitcraze" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/company/bitcraze-ab/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@BitcrazeVideos" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://bsky.app/profile/bitcraze.io" aria-label="Bluesky"><i class="fa-brands fa-bluesky"></i></a>
+          <a rel="me" href="https://fosstodon.org/@bitcraze" aria-label="Mastodon"><i class="fa-brands fa-mastodon"></i></a>
+          <a href="/feed/" aria-label="RSS" data-proofer-ignore><i class="fa-solid fa-rss"></i></a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md footer-logo-block text-md-end">
+        <a href="/" rel="home">
+          <img src="/images/nav/navbar-logo.webp" alt="Bitcraze logo" class="footer-logo"/>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+        </div>
+    </body>
+</html>

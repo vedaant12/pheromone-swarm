@@ -1,0 +1,1548 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-03T15:56:03+00:00",
+  "robots": [
+    {
+      "id": "kilobot",
+      "name": "Kilobot",
+      "class": "ground",
+      "sensors": [
+        "infrared transmitter and receiver (neighbour distance)",
+        "ambient light sensor"
+      ],
+      "source_url": "https://users.cs.northwestern.edu/~mrubenst/ICRA12.pdf",
+      "identity_notes": "Designed at Harvard (Rubenstein, Ahler, Nagpal); later produced under licence by K-Team. K-Team's own page could not be fetched (its TLS certificate is issued for a different host), so the specs come from the ICRA 2012 paper and Wikipedia.",
+      "maker": {
+        "value": "Harvard University (later licensed to K-Team)",
+        "status": "published",
+        "source_url": "https://en.wikipedia.org/wiki/Kilobot",
+        "quote": "swarm robots developed at harvard university",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": "ATmega328",
+        "status": "published",
+        "source_url": "https://users.cs.northwestern.edu/~mrubenst/ICRA12.pdf",
+        "quote": "the controller used is an atmega328 microprocessor",
+        "notes": null
+      },
+      "year": {
+        "value": 2012.0,
+        "unit": "year",
+        "status": "derived",
+        "source_url": null,
+        "notes": "First published at ICRA 2012 (Rubenstein, Ahler and Nagpal, 'Kilobot: a low cost scalable robot system for collective behaviors')."
+      },
+      "diameter_mm": {
+        "value": 33.0,
+        "unit": "mm",
+        "status": "derived",
+        "source_url": "https://users.cs.northwestern.edu/~mrubenst/ICRA12.pdf",
+        "notes": "The paper equates 10 cm with about 6 robot radii, which implies a diameter of about 3.3 cm. No fetched source states the diameter directly.",
+        "quote": "10cm (about 6 robot radii)"
+      },
+      "mass_g": {
+        "value": null,
+        "unit": "g",
+        "status": "unavailable",
+        "notes": "Not stated in the ICRA 2012 paper or on Wikipedia."
+      },
+      "max_speed_m_s": {
+        "value": 0.01,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://users.cs.northwestern.edu/~mrubenst/ICRA12.pdf",
+        "notes": "Converted from 1 cm/s.",
+        "quote": "move approximately 1 cm/sec"
+      },
+      "battery_min": {
+        "value": 180.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://users.cs.northwestern.edu/~mrubenst/ICRA12.pdf",
+        "notes": "The paper gives 3 to 24 hours depending on activity; the lower bound is used. Converted from 3 h.",
+        "quote": "this battery can power the robot for 3-24 hours"
+      },
+      "radios": [
+        {
+          "name": "Infrared (table-reflected)",
+          "medium": "ir",
+          "protocol": "Infrared bounced off the table surface",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 30.0,
+            "unit": "kbit/s",
+            "status": "published",
+            "source_url": "https://users.cs.northwestern.edu/~mrubenst/ICRA12.pdf",
+            "notes": null,
+            "quote": "communicate at rates up to 30 kb/s"
+          },
+          "range_m": {
+            "value": 0.1,
+            "unit": "m",
+            "status": "published",
+            "source_url": "https://users.cs.northwestern.edu/~mrubenst/ICRA12.pdf",
+            "notes": "Converted from 10 cm.",
+            "quote": "with robots up to 10cm (about 6 robot radii) away"
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:48:31+00:00"
+    },
+    {
+      "id": "e-puck",
+      "name": "e-puck (v1.3)",
+      "class": "ground",
+      "sensors": [
+        "8 infrared proximity sensors",
+        "VGA camera",
+        "3 microphones",
+        "3-axis accelerometer"
+      ],
+      "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+      "identity_notes": "The original e-puck, designed at EPFL and built by GCtronic. Its specs are taken from the comparison table on GCtronic's e-puck2 page (version 1.3 column).",
+      "maker": {
+        "value": "EPFL (design), GCtronic (manufacture)",
+        "status": "derived",
+        "source_url": null,
+        "quote": null,
+        "notes": "GCtronic hosts the documentation and sells the robot; the design originated at EPFL."
+      },
+      "onboard_compute": {
+        "value": "dsPIC30F6014A @ 60 MHz",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "quote": "16-bit dspic30f6014a @ 60mhz (15 mips)",
+        "notes": null
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "No fetched source states the release year."
+      },
+      "diameter_mm": {
+        "value": 70.0,
+        "unit": "mm",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "notes": null,
+        "quote": "70 mm diameter, 55 mm height, 150 g"
+      },
+      "mass_g": {
+        "value": 150.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "notes": null,
+        "quote": "70 mm diameter, 55 mm height, 150 g"
+      },
+      "max_speed_m_s": {
+        "value": 0.129,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "notes": "Converted from 12.9 cm/s.",
+        "quote": "max: 1000 steps/s (about 12.9 cm/s)"
+      },
+      "battery_min": {
+        "value": 180.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "notes": "Converted from 3 h.",
+        "quote": "about 3 hours autonomy"
+      },
+      "radios": [
+        {
+          "name": "Bluetooth 2.0 (LMX9838)",
+          "medium": "bluetooth",
+          "protocol": "Bluetooth 2.0 serial port",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 115.2,
+            "unit": "kbit/s",
+            "status": "published",
+            "source_url": "https://www.gctronic.com/doc/index.php/E-Puck",
+            "notes": "The robot talks to its Bluetooth module over a 115,200 bit/s serial link, which caps throughput below the radio's own rate. Converted from 115200 bit/s.",
+            "quote": "the robot and the bt chip is configured to be at 115200 bps"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "GCtronic only notes that moving robots several metres apart slows the link; no range is stated."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:43:21+00:00"
+    },
+    {
+      "id": "e-puck2",
+      "name": "e-puck2",
+      "class": "ground",
+      "sensors": [
+        "8 infrared proximity sensors",
+        "time-of-flight distance sensor",
+        "camera",
+        "4 microphones",
+        "IMU"
+      ],
+      "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+      "identity_notes": null,
+      "maker": {
+        "value": "GCtronic",
+        "status": "derived",
+        "source_url": null,
+        "quote": null,
+        "notes": "GCtronic documents and sells the e-puck2 (gctronic.com)."
+      },
+      "onboard_compute": {
+        "value": "STM32F407 @ 168 MHz",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "quote": "32-bit stm32f407 @ 168 mhz (210 dmips)",
+        "notes": null
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "No fetched source states the release year."
+      },
+      "diameter_mm": {
+        "value": 70.0,
+        "unit": "mm",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "notes": null,
+        "quote": "same form factor: 70 mm diameter, 45 mm, 130 g"
+      },
+      "mass_g": {
+        "value": 130.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "notes": null,
+        "quote": "same form factor: 70 mm diameter, 45 mm, 130 g"
+      },
+      "max_speed_m_s": {
+        "value": 0.154,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "notes": "Converted from 15.4 cm/s.",
+        "quote": "max: 1200 steps/s (about 15.4 cm/s)"
+      },
+      "battery_min": {
+        "value": 180.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/e-puck2",
+        "notes": "Stated for version 1.3; the e-puck2 column says 'same battery'. Converted from 3 h.",
+        "quote": "about 3 hours autonomy"
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi (ESP32)",
+          "medium": "wifi",
+          "protocol": "IEEE 802.11b/g/n",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 150000.0,
+            "unit": "kbit/s",
+            "status": "published",
+            "source_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+            "notes": "From the datasheet of the ESP32 radio module named on the e-puck2 page. Converted from 150 Mbit/s.",
+            "quote": "802.11n (2.4 ghz), up to 150 mbps"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Wi-Fi range depends on the environment and is not published for the e-puck2."
+          }
+        },
+        {
+          "name": "Bluetooth LE (ESP32)",
+          "medium": "ble",
+          "protocol": "Bluetooth Low Energy",
+          "primary": false,
+          "nominal_bitrate_kbps": {
+            "value": 1000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/Bluetooth_Low_Energy",
+            "notes": "Standard Bluetooth LE PHY rate. Converted from 1 Mbit/s.",
+            "quote": "the bit rate is 1 mbit/s"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not published for the e-puck2."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:52:24+00:00"
+    },
+    {
+      "id": "thymio-ii",
+      "name": "Thymio II (Wireless)",
+      "class": "ground",
+      "sensors": [
+        "9 infrared sensors",
+        "5 capacitive touch buttons",
+        "3-axis accelerometer",
+        "thermometer",
+        "microphone"
+      ],
+      "source_url": "https://www.thymio.org/products/wireless-thymio/",
+      "identity_notes": "Describes the Wireless Thymio: a Thymio II fitted with the 2.4 GHz radio module. The cable-only Thymio II has no radio.",
+      "maker": {
+        "value": "Mobsya",
+        "status": "published",
+        "source_url": "https://www.thymio.org/products/thymio-ii/",
+        "quote": "marque déposée de l'association mobsya",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": null,
+        "status": "unavailable",
+        "notes": "The product page does not name the microcontroller."
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "No fetched source states the release year."
+      },
+      "diameter_mm": {
+        "value": 112.0,
+        "unit": "mm",
+        "status": "derived",
+        "source_url": "https://www.thymio.org/products/wireless-thymio/",
+        "notes": "Largest footprint dimension of an 11 x 11.2 cm body. Converted from 11.2 cm.",
+        "quote": "abmessungen : 11cm x 11.2cm x 5.3cm"
+      },
+      "mass_g": {
+        "value": 270.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://www.thymio.org/products/wireless-thymio/",
+        "notes": null,
+        "quote": "gewicht : 270 grams"
+      },
+      "max_speed_m_s": {
+        "value": 0.14,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://www.thymio.org/products/wireless-thymio/",
+        "notes": "Converted from 14 cm/s.",
+        "quote": "max geschwindigkeit : 14 cm / s"
+      },
+      "battery_min": {
+        "value": 120.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://www.thymio.org/products/wireless-thymio/",
+        "notes": "'More than 2 hours'; the lower bound is used. Converted from 2 h.",
+        "quote": "autonomie : mehr als 2 stunden"
+      },
+      "radios": [
+        {
+          "name": "802.15.4 radio module",
+          "medium": "rf",
+          "protocol": "IEEE 802.15.4, 2.4 GHz",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 250.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/IEEE_802.15.4",
+            "notes": "Mobsya names the 802.15.4 protocol at 2.4 GHz (quote: 'funkmodul-protokoll : 2,4 ghz, 802.15.4 protokoll'); 250 kbit/s is that band's standard rate.",
+            "quote": "with a rate of 250 kbit/s"
+          },
+          "range_m": {
+            "value": 10.0,
+            "unit": "m",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/IEEE_802.15.4",
+            "notes": "The standard's nominal range; Mobsya does not publish one.",
+            "quote": "10-meter communications range with line of sight"
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:51:53+00:00"
+    },
+    {
+      "id": "khepera-iv",
+      "name": "Khepera IV",
+      "class": "ground",
+      "sensors": [
+        "12 infrared sensors",
+        "5 ultrasonic sensors",
+        "IMU",
+        "wheel encoders",
+        "colour camera",
+        "microphone"
+      ],
+      "source_url": "https://en.wikipedia.org/wiki/Khepera_mobile_robot",
+      "identity_notes": "K-Team's own page could not be fetched (TLS certificate issued for a different host), so specs come from Wikipedia and a university lab's hardware slides.",
+      "maker": {
+        "value": "K-Team",
+        "status": "derived",
+        "source_url": null,
+        "quote": null,
+        "notes": "Swiss manufacturer of the Khepera series."
+      },
+      "onboard_compute": {
+        "value": "Gumstix Overo (TI OMAP3530 Cortex-A8, 800 MHz)",
+        "status": "published",
+        "source_url": "https://en.wikipedia.org/wiki/Khepera_mobile_robot",
+        "quote": "gumstix overo com module (ti omap3530 cortex-a8 at 800 mhz)",
+        "notes": null
+      },
+      "year": {
+        "value": 2014.0,
+        "unit": "year",
+        "status": "published",
+        "source_url": "https://en.wikipedia.org/wiki/Khepera_mobile_robot",
+        "notes": null,
+        "quote": "released in 2014, khepera iv features a 140 mm diameter chassis"
+      },
+      "diameter_mm": {
+        "value": 140.0,
+        "unit": "mm",
+        "status": "published",
+        "source_url": "https://en.wikipedia.org/wiki/Khepera_mobile_robot",
+        "notes": null,
+        "quote": "released in 2014, khepera iv features a 140 mm diameter chassis"
+      },
+      "mass_g": {
+        "value": 540.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://www.hs-schmalkalden.de/fileadmin/portal/Bilder/Fakult%C3%A4t_ET/Studium/Labore/Pr%C3%91sentation_Khepera_IV-Intermediale2019.pdf",
+        "notes": null,
+        "quote": "gewicht : 540g"
+      },
+      "max_speed_m_s": {
+        "value": null,
+        "unit": "m/s",
+        "status": "unavailable",
+        "notes": "Only K-Team's spec page states it, and that page could not be fetched with a valid certificate."
+      },
+      "battery_min": {
+        "value": 300.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://www.hs-schmalkalden.de/fileadmin/portal/Bilder/Fakult%C3%A4t_ET/Studium/Labore/Pr%C3%91sentation_Khepera_IV-Intermediale2019.pdf",
+        "notes": "About 5 hours, from a lab's measured use. Converted from 5 h.",
+        "quote": "akkulaufzeit: ca. 5h"
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi (Gumstix module)",
+          "medium": "wifi",
+          "protocol": "Wi-Fi",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": null,
+            "unit": "kbit/s",
+            "status": "unavailable",
+            "notes": "The sources reached say the module supports Wi-Fi and Bluetooth but not which 802.11 version."
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not published in the sources reached."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:50:01+00:00"
+    },
+    {
+      "id": "crazyflie-2-1",
+      "name": "Crazyflie 2.1",
+      "class": "aerial",
+      "sensors": [
+        "3-axis accelerometer and gyroscope (BMI088)",
+        "pressure sensor (BMP388)"
+      ],
+      "source_url": "https://www.bitcraze.io/products/old-products/crazyflie-2-1/",
+      "identity_notes": "Bitcraze has since moved the Crazyflie 2.1 to its old-products section; specs are from that page.",
+      "maker": {
+        "value": "Bitcraze",
+        "status": "published",
+        "source_url": "https://www.bitcraze.io/products/old-products/crazyflie-2-1/",
+        "quote": "crazyflie 2.1 | bitcraze",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": "STM32F405 (Cortex-M4, 168 MHz) + nRF51822",
+        "status": "published",
+        "source_url": "https://www.bitcraze.io/products/old-products/crazyflie-2-1/",
+        "quote": "stm32f405 main application mcu (cortex-m4, 168mhz",
+        "notes": null
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "The product page does not state a release year."
+      },
+      "diameter_mm": {
+        "value": 92.0,
+        "unit": "mm",
+        "status": "derived",
+        "source_url": "https://www.bitcraze.io/products/old-products/crazyflie-2-1/",
+        "notes": "Motor-to-motor width used as the diameter.",
+        "quote": "size (wxhxd): 92x92x29mm"
+      },
+      "mass_g": {
+        "value": 29.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://www.bitcraze.io/products/old-products/crazyflie-2-1/",
+        "notes": null,
+        "quote": "takeoff weight: 29g"
+      },
+      "max_speed_m_s": {
+        "value": null,
+        "unit": "m/s",
+        "status": "unavailable",
+        "notes": "Bitcraze does not publish a top speed."
+      },
+      "battery_min": {
+        "value": 7.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://www.bitcraze.io/products/old-products/crazyflie-2-1/",
+        "notes": null,
+        "quote": "flight time with stock battery: 7 minutes"
+      },
+      "radios": [
+        {
+          "name": "Crazyradio link (nRF51822)",
+          "medium": "rf",
+          "protocol": "2.4 GHz Crazyradio protocol",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 2000.0,
+            "unit": "kbit/s",
+            "status": "published",
+            "source_url": "https://www.bitcraze.io/documentation/hardware/crazyradio_pa/crazyradio_pa-datasheet.pdf",
+            "notes": "Fastest data rate of the Crazyradio PA link the Crazyflie talks to. Converted from 2 Mbit/s.",
+            "quote": "2mbps, 1mbps and 250kps communication data-rate"
+          },
+          "range_m": {
+            "value": 1000.0,
+            "unit": "m",
+            "status": "published",
+            "source_url": "https://www.bitcraze.io/products/old-products/crazyflie-2-1/",
+            "notes": "Line of sight, with the amplified Crazyradio PA; 'more than 1 km'. Converted from 1 km.",
+            "quote": "tested to > 1 km range los with crazyradio pa"
+          }
+        },
+        {
+          "name": "Bluetooth LE (nRF51822)",
+          "medium": "ble",
+          "protocol": "Bluetooth Low Energy",
+          "primary": false,
+          "nominal_bitrate_kbps": {
+            "value": 1000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/Bluetooth_Low_Energy",
+            "notes": "Standard Bluetooth LE PHY rate. Converted from 1 Mbit/s.",
+            "quote": "the bit rate is 1 mbit/s"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not published for Bluetooth LE."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:52:24+00:00"
+    },
+    {
+      "id": "turtlebot3-burger",
+      "name": "TurtleBot3 Burger",
+      "class": "ground",
+      "sensors": [
+        "360 degree laser distance sensor (LDS)",
+        "IMU",
+        "wheel encoders"
+      ],
+      "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+      "identity_notes": null,
+      "maker": {
+        "value": "ROBOTIS",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "quote": "robotis op",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": "Raspberry Pi 4 + OpenCR (Cortex-M7)",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "quote": "sbc (single board computer) raspberry pi 4 raspberry pi 4",
+        "notes": null
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "The e-manual does not state a release year."
+      },
+      "diameter_mm": {
+        "value": 178.0,
+        "unit": "mm",
+        "status": "derived",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "notes": "Largest footprint dimension (width).",
+        "quote": "size (l x w x h) 138mm x 178mm x 192mm"
+      },
+      "mass_g": {
+        "value": 1000.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "notes": "Burger column. Converted from 1 kg.",
+        "quote": "weight (+ sbc + battery + sensors) 1kg 1.8kg"
+      },
+      "max_speed_m_s": {
+        "value": 0.22,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "notes": "Burger column.",
+        "quote": "maximum translational velocity 0.22 m/s 0.26 m/s"
+      },
+      "battery_min": {
+        "value": 150.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "notes": "Burger column: 2 h 30 min.",
+        "quote": "expected operating time 2h 30m 2h"
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi (Raspberry Pi 4)",
+          "medium": "wifi",
+          "protocol": "IEEE 802.11ac",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 433000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/IEEE_802.11ac-2013",
+            "notes": "Single-antenna 802.11ac at 80 MHz, the Raspberry Pi 4's Wi-Fi class. ROBOTIS does not publish a link rate. Converted from 433 Mbit/s.",
+            "quote": "80 mhz handheld 433 mbit/s"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not published."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:51:56+00:00"
+    },
+    {
+      "id": "turtlebot3-waffle-pi",
+      "name": "TurtleBot3 Waffle Pi",
+      "class": "ground",
+      "sensors": [
+        "360 degree laser distance sensor (LDS)",
+        "Raspberry Pi camera",
+        "IMU",
+        "wheel encoders"
+      ],
+      "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+      "identity_notes": null,
+      "maker": {
+        "value": "ROBOTIS",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "quote": "robotis op",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": "Raspberry Pi 4 + OpenCR (Cortex-M7)",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "quote": "sbc (single board computer) raspberry pi 4 raspberry pi 4",
+        "notes": null
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "The e-manual does not state a release year."
+      },
+      "diameter_mm": {
+        "value": 306.0,
+        "unit": "mm",
+        "status": "derived",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "notes": "Largest footprint dimension (width).",
+        "quote": "281mm x 306mm x 141mm"
+      },
+      "mass_g": {
+        "value": 1800.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "notes": "Waffle Pi column. Converted from 1.8 kg.",
+        "quote": "weight (+ sbc + battery + sensors) 1kg 1.8kg"
+      },
+      "max_speed_m_s": {
+        "value": 0.26,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "notes": "Waffle Pi column.",
+        "quote": "maximum translational velocity 0.22 m/s 0.26 m/s"
+      },
+      "battery_min": {
+        "value": 120.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+        "notes": "Waffle Pi column: 2 h. Converted from 2 h.",
+        "quote": "expected operating time 2h 30m 2h"
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi (Raspberry Pi 4)",
+          "medium": "wifi",
+          "protocol": "IEEE 802.11ac",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 433000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/IEEE_802.11ac-2013",
+            "notes": "Single-antenna 802.11ac at 80 MHz, the Raspberry Pi 4's Wi-Fi class. ROBOTIS does not publish a link rate. Converted from 433 Mbit/s.",
+            "quote": "80 mhz handheld 433 mbit/s"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not published."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:51:56+00:00"
+    },
+    {
+      "id": "jackal",
+      "name": "Jackal UGV",
+      "class": "ground",
+      "sensors": [
+        "GPS",
+        "IMU",
+        "wheel encoders"
+      ],
+      "source_url": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
+      "identity_notes": null,
+      "maker": {
+        "value": "Clearpath Robotics",
+        "status": "published",
+        "source_url": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
+        "quote": "small weatherproof robot - clearpath",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": null,
+        "status": "unavailable",
+        "notes": "Clearpath lists an onboard computer but not its model."
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "The product page does not state a release year."
+      },
+      "diameter_mm": {
+        "value": 508.0,
+        "unit": "mm",
+        "status": "derived",
+        "source_url": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
+        "notes": "Largest footprint dimension (length).",
+        "quote": "external dimensions 508 x 430 x 250 mm"
+      },
+      "mass_g": {
+        "value": 17000.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
+        "notes": "Converted from 17 kg.",
+        "quote": "weight 17 kg (37 lbs)"
+      },
+      "max_speed_m_s": {
+        "value": 2.0,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
+        "notes": null,
+        "quote": "max speed 2.0 m/s (6.6 ft/s)"
+      },
+      "battery_min": {
+        "value": 240.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
+        "notes": "Converted from 4 h.",
+        "quote": "run time (basic usage) 4 hours"
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi",
+          "medium": "wifi",
+          "protocol": "Wi-Fi",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": null,
+            "unit": "kbit/s",
+            "status": "unavailable",
+            "notes": "Clearpath mentions Wi-Fi and Bluetooth but not the radio or standard."
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not published."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:43:49+00:00"
+    },
+    {
+      "id": "mroberto",
+      "name": "mROBerTO",
+      "class": "ground",
+      "sensors": [
+        "infrared proximity and bearing",
+        "camera",
+        "ambient light",
+        "IMU"
+      ],
+      "source_url": "https://cimlab.mie.utoronto.ca/?p=1124",
+      "identity_notes": "mROBerTO (milli-ROBot-TOronto) from the University of Toronto's Computer Integrated Manufacturing Laboratory; identity confirmed by the lab page and a Robohub article by its authors.",
+      "maker": {
+        "value": "University of Toronto (CIM Lab)",
+        "status": "derived",
+        "source_url": null,
+        "quote": null,
+        "notes": "Developed and documented by the lab whose page is the source."
+      },
+      "onboard_compute": {
+        "value": "nRF51422 (ARM Cortex-M0)",
+        "status": "published",
+        "source_url": "https://cimlab.mie.utoronto.ca/?p=1124",
+        "quote": "nrf51422 system on a chip (soc) with a 32-bit arm cortex-m0",
+        "notes": null
+      },
+      "year": {
+        "value": 2016.0,
+        "unit": "year",
+        "status": "published",
+        "source_url": "https://cimlab.mie.utoronto.ca/?p=1124",
+        "notes": null,
+        "quote": "2016 ieee/rsj international conference on intelligent robots and systems"
+      },
+      "diameter_mm": {
+        "value": 16.0,
+        "unit": "mm",
+        "status": "derived",
+        "source_url": "https://cimlab.mie.utoronto.ca/?p=1124",
+        "notes": "Side of a 16 x 16 mm square footprint.",
+        "quote": "mroberto is a 16mmx16mm robotic platform"
+      },
+      "mass_g": {
+        "value": null,
+        "unit": "g",
+        "status": "unavailable",
+        "notes": "Not stated in the sources reached."
+      },
+      "max_speed_m_s": {
+        "value": null,
+        "unit": "m/s",
+        "status": "unavailable",
+        "notes": "Not stated in the sources reached."
+      },
+      "battery_min": {
+        "value": null,
+        "unit": "min",
+        "status": "unavailable",
+        "notes": "Not stated in the sources reached."
+      },
+      "radios": [
+        {
+          "name": "Bluetooth LE / ANT (nRF51422)",
+          "medium": "ble",
+          "protocol": "Bluetooth Low Energy and ANT",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 1000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/Bluetooth_Low_Energy",
+            "notes": "Standard Bluetooth LE PHY rate of the nRF51422's radio. Converted from 1 Mbit/s.",
+            "quote": "the bit rate is 1 mbit/s"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not stated in the sources reached."
+          }
+        },
+        {
+          "name": "Infrared ranging",
+          "medium": "ir",
+          "protocol": "Modulated infrared",
+          "primary": false,
+          "nominal_bitrate_kbps": {
+            "value": null,
+            "unit": "kbit/s",
+            "status": "unavailable",
+            "notes": "Not stated in the sources reached."
+          },
+          "range_m": {
+            "value": 0.15,
+            "unit": "m",
+            "status": "published",
+            "source_url": "https://robohub.org/?p=67496",
+            "notes": "Converted from 150 mm.",
+            "quote": "up to 150 mm sensing radius"
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:52:24+00:00"
+    },
+    {
+      "id": "pheeno",
+      "name": "Pheeno",
+      "class": "ground",
+      "sensors": [
+        "6 infrared proximity sensors",
+        "Raspberry Pi camera",
+        "3-axis accelerometer",
+        "3-axis magnetometer",
+        "wheel encoders"
+      ],
+      "source_url": "https://www.math.ucla.edu/~bertozzi/papers/PheenoICRA2016.pdf",
+      "identity_notes": "Pheeno from Arizona State University's Autonomous Collective Systems Lab (Berman group), described in the ICRA 2016 paper.",
+      "maker": {
+        "value": "Arizona State University",
+        "status": "published",
+        "source_url": "https://www.math.ucla.edu/~bertozzi/papers/PheenoICRA2016.pdf",
+        "quote": "arizona state university (asu), tempe",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": "Raspberry Pi 2 Model B + Arduino Pro Mini",
+        "status": "published",
+        "source_url": "https://www.math.ucla.edu/~bertozzi/papers/PheenoICRA2016.pdf",
+        "quote": "raspberry pi 2 model b microprocessor",
+        "notes": null
+      },
+      "year": {
+        "value": 2016.0,
+        "unit": "year",
+        "status": "derived",
+        "source_url": null,
+        "notes": "Introduced in the ICRA 2016 paper 'Pheeno, a versatile swarm robotic research and education platform'."
+      },
+      "diameter_mm": {
+        "value": 127.0,
+        "unit": "mm",
+        "status": "published",
+        "source_url": "https://www.math.ucla.edu/~bertozzi/papers/PheenoICRA2016.pdf",
+        "notes": "Converted from 12.7 cm.",
+        "quote": "the cylindrical core has a diameter of 12.7 cm"
+      },
+      "mass_g": {
+        "value": null,
+        "unit": "g",
+        "status": "unavailable",
+        "notes": "Not stated in the paper."
+      },
+      "max_speed_m_s": {
+        "value": 0.42,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://www.math.ucla.edu/~bertozzi/papers/PheenoICRA2016.pdf",
+        "notes": "Converted from 42 cm/s.",
+        "quote": "between 4 cm/s and 42 cm/s"
+      },
+      "battery_min": {
+        "value": 300.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://www.math.ucla.edu/~bertozzi/papers/PheenoICRA2016.pdf",
+        "notes": "Measured in the paper's endurance test. Converted from 5 h.",
+        "quote": "the robot operated continuously for 5 hours"
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi (USB adapter)",
+          "medium": "wifi",
+          "protocol": "Wi-Fi",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": null,
+            "unit": "kbit/s",
+            "status": "unavailable",
+            "notes": "Depends on the USB Wi-Fi adapter fitted, which the paper does not specify."
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not stated."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:48:36+00:00"
+    },
+    {
+      "id": "zooids",
+      "name": "Zooids",
+      "class": "ground",
+      "sensors": [
+        "photodiodes for projector-based tracking",
+        "capacitive touch sensor"
+      ],
+      "source_url": "https://aviz.fr/wiki/uploads/Research/swarmui.pdf",
+      "identity_notes": "Tabletop swarm robots from Inria and Stanford (Le Goc et al., UIST 2016).",
+      "maker": {
+        "value": "Inria and Stanford University",
+        "status": "derived",
+        "source_url": null,
+        "quote": null,
+        "notes": "Authors' institutions on the UIST 2016 paper."
+      },
+      "onboard_compute": {
+        "value": "STM32F051C8 (48 MHz)",
+        "status": "published",
+        "source_url": "https://aviz.fr/wiki/uploads/Research/swarmui.pdf",
+        "quote": "48mhz arm micro-controller (stmicroelectronics stm32f051c8)",
+        "notes": null
+      },
+      "year": {
+        "value": 2016.0,
+        "unit": "year",
+        "status": "published",
+        "source_url": "https://aviz.fr/wiki/uploads/Research/swarmui.pdf",
+        "notes": null,
+        "quote": "uist 2016, october 16-19, 2016, tokyo"
+      },
+      "diameter_mm": {
+        "value": 26.0,
+        "unit": "mm",
+        "status": "published",
+        "source_url": "https://aviz.fr/wiki/uploads/Research/swarmui.pdf",
+        "notes": null,
+        "quote": "26 mm in diameter, 21 mm in height and they weight about 12 g"
+      },
+      "mass_g": {
+        "value": 12.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://aviz.fr/wiki/uploads/Research/swarmui.pdf",
+        "notes": null,
+        "quote": "26 mm in diameter, 21 mm in height and they weight about 12 g"
+      },
+      "max_speed_m_s": {
+        "value": 0.74,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://aviz.fr/wiki/uploads/Research/swarmui.pdf",
+        "notes": "Converted from 74 cm/s.",
+        "quote": "maximum speed of approximately 74 cm/s"
+      },
+      "battery_min": {
+        "value": 60.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://aviz.fr/wiki/uploads/Research/swarmui.pdf",
+        "notes": "Converted from 1 h.",
+        "quote": "robots are capable of moving for one hour"
+      },
+      "radios": [
+        {
+          "name": "nRF24L01+",
+          "medium": "rf",
+          "protocol": "2.4 GHz Nordic Enhanced ShockBurst",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 2000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf",
+            "notes": "Fastest air rate of the nRF24L01+ named in the paper; the paper does not say which rate it uses. Converted from 2 Mbit/s.",
+            "quote": "250kbps, 1mbps and 2mbps on air data rates"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Tabletop use; no range stated."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:48:55+00:00"
+    },
+    {
+      "id": "elisa-3",
+      "name": "Elisa-3",
+      "class": "ground",
+      "sensors": [
+        "8 infrared proximity sensors",
+        "4 ground sensors",
+        "3-axis accelerometer"
+      ],
+      "source_url": "https://www.gctronic.com/doc/index.php/Elisa-3",
+      "identity_notes": null,
+      "maker": {
+        "value": "GCtronic",
+        "status": "derived",
+        "source_url": null,
+        "quote": null,
+        "notes": "GCtronic documents and sells the Elisa-3 (gctronic.com)."
+      },
+      "onboard_compute": {
+        "value": "ATmega2560 @ 8 MHz",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/Elisa-3",
+        "quote": "atmel atmega2560 @ 8mhz",
+        "notes": null
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "No fetched source states the release year."
+      },
+      "diameter_mm": {
+        "value": 50.0,
+        "unit": "mm",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/Elisa-3",
+        "notes": null,
+        "quote": "50 mm diameter, 30 mm height, 39 g"
+      },
+      "mass_g": {
+        "value": 39.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/Elisa-3",
+        "notes": null,
+        "quote": "50 mm diameter, 30 mm height, 39 g"
+      },
+      "max_speed_m_s": {
+        "value": 0.6,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/Elisa-3",
+        "notes": "Converted from 60 cm/s.",
+        "quote": "speed max: 60 cm/s"
+      },
+      "battery_min": {
+        "value": 180.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://www.gctronic.com/doc/index.php/Elisa-3",
+        "notes": "Converted from 3 h.",
+        "quote": "about 3 hours autonomy. recharging time about 1h"
+      },
+      "radios": [
+        {
+          "name": "nRF24L01+",
+          "medium": "rf",
+          "protocol": "2.4 GHz Nordic Enhanced ShockBurst",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 2000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf",
+            "notes": "Fastest air rate of the nRF24L01+ named on the Elisa-3 page. GCtronic adds that throughput depends on the number of robots (e.g. 250 Hz for 4 robots, 10 Hz for 100). Converted from 2 Mbit/s.",
+            "quote": "250kbps, 1mbps and 2mbps on air data rates"
+          },
+          "range_m": {
+            "value": 10.0,
+            "unit": "m",
+            "status": "published",
+            "source_url": "https://www.gctronic.com/doc/index.php/Elisa-3",
+            "notes": null,
+            "quote": "10hz for 100 robots; up to 10 m"
+          }
+        },
+        {
+          "name": "Infrared local communication",
+          "medium": "ir",
+          "protocol": "Infrared proximity sensors",
+          "primary": false,
+          "nominal_bitrate_kbps": {
+            "value": null,
+            "unit": "kbit/s",
+            "status": "unavailable",
+            "notes": "Not stated."
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not stated."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:46:49+00:00"
+    },
+    {
+      "id": "alphabot2-pi",
+      "name": "AlphaBot2-Pi",
+      "class": "ground",
+      "sensors": [
+        "infrared obstacle sensors",
+        "line-tracking sensors",
+        "camera (with Pi camera)"
+      ],
+      "source_url": "https://www.waveshare.com/alphabot2-pi.htm",
+      "identity_notes": "Waveshare sells AlphaBot2 in Pi, Pi Zero and Arduino variants. This row is the AlphaBot2-Pi with a Raspberry Pi 3 Model B (not included in the kit).",
+      "maker": {
+        "value": "Waveshare",
+        "status": "published",
+        "source_url": "https://www.waveshare.com/wiki/AlphaBot2-Pi",
+        "quote": "www.waveshare.com",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": "Raspberry Pi 3 Model B",
+        "status": "published",
+        "source_url": "https://www.waveshare.com/alphabot2-pi.htm",
+        "quote": "alphabot2 robot building kit for raspberry pi 3 model b",
+        "notes": null
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "Not stated on the product page."
+      },
+      "diameter_mm": {
+        "value": null,
+        "unit": "mm",
+        "status": "unavailable",
+        "notes": "The product page shows a dimension drawing as an image; no dimensions are given in text."
+      },
+      "mass_g": {
+        "value": 480.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://www.waveshare.com/alphabot2-pi.htm",
+        "notes": "Converted from 0.48 kg.",
+        "quote": "weight: 0.48 kg"
+      },
+      "max_speed_m_s": {
+        "value": null,
+        "unit": "m/s",
+        "status": "unavailable",
+        "notes": "Not stated; Waveshare gives only motor RPM."
+      },
+      "battery_min": {
+        "value": null,
+        "unit": "min",
+        "status": "unavailable",
+        "notes": "Runs on user-supplied cells; no run time stated."
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi (Raspberry Pi 3)",
+          "medium": "wifi",
+          "protocol": "IEEE 802.11n",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 72000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/IEEE_802.11n-2009",
+            "notes": "Waveshare lists '802.11n wifi nic' for the Raspberry Pi 3; 72 Mbit/s is 802.11n's single-stream 20 MHz rate. Converted from 72 Mbit/s.",
+            "quote": "72 mbit/s with a single spatial stream in a 20 mhz channel"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not published."
+          }
+        },
+        {
+          "name": "Bluetooth 4.1 (Raspberry Pi 3)",
+          "medium": "bluetooth",
+          "protocol": "Bluetooth 4.1 and BLE",
+          "primary": false,
+          "nominal_bitrate_kbps": {
+            "value": 1000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/Bluetooth_Low_Energy",
+            "notes": "Bluetooth LE PHY rate. Converted from 1 Mbit/s.",
+            "quote": "the bit rate is 1 mbit/s"
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not published."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:52:24+00:00"
+    },
+    {
+      "id": "duckiebot-db21m",
+      "name": "Duckiebot DB21M",
+      "class": "ground",
+      "sensors": [
+        "camera",
+        "time-of-flight sensor",
+        "IMU",
+        "wheel encoders"
+      ],
+      "source_url": "https://docs.duckietown.com/daffy/opmanual-duckiebot/preliminaries_hardware/duckiebot_configurations/index.html",
+      "identity_notes": "Duckietown has shipped several Duckiebot versions; this row is the DB21M (MOOC Founder's Edition).",
+      "maker": {
+        "value": "Duckietown",
+        "status": "published",
+        "source_url": "https://docs.duckietown.com/daffy/opmanual-duckiebot/preliminaries_hardware/duckiebot_configurations/index.html",
+        "quote": "self-driving cars with duckietown",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": "NVIDIA Jetson Nano 2 GB",
+        "status": "published",
+        "source_url": "https://docs.duckietown.com/daffy/opmanual-duckiebot/preliminaries_hardware/duckiebot_configurations/index.html",
+        "quote": "the db21m is the first duckiebot equipped with an nvidia jetson nano 2 gb",
+        "notes": null
+      },
+      "year": {
+        "value": 2021.0,
+        "unit": "year",
+        "status": "published",
+        "source_url": "https://docs.duckietown.com/daffy/opmanual-duckiebot/preliminaries_hardware/duckiebot_configurations/index.html",
+        "notes": null,
+        "quote": "the db21m debuts in 2021"
+      },
+      "diameter_mm": {
+        "value": null,
+        "unit": "mm",
+        "status": "unavailable",
+        "notes": "Not stated in the operations manual."
+      },
+      "mass_g": {
+        "value": null,
+        "unit": "g",
+        "status": "unavailable",
+        "notes": "Not stated in the operations manual."
+      },
+      "max_speed_m_s": {
+        "value": null,
+        "unit": "m/s",
+        "status": "unavailable",
+        "notes": "Not stated in the operations manual."
+      },
+      "battery_min": {
+        "value": null,
+        "unit": "min",
+        "status": "unavailable",
+        "notes": "Not stated in the operations manual."
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi (USB dongle)",
+          "medium": "wifi",
+          "protocol": "Wi-Fi",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": null,
+            "unit": "kbit/s",
+            "status": "unavailable",
+            "notes": "The Wi-Fi dongle's model and standard are not stated in the manual."
+          },
+          "range_m": {
+            "value": null,
+            "unit": "m",
+            "status": "unavailable",
+            "notes": "Not stated."
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:51:52+00:00"
+    },
+    {
+      "id": "robomaster-ep",
+      "name": "RoboMaster EP",
+      "class": "ground",
+      "sensors": [
+        "camera",
+        "IMU",
+        "armour hit detectors",
+        "infrared distance sensor (optional)"
+      ],
+      "source_url": "https://www.dji.com/robomaster-ep/specs",
+      "identity_notes": null,
+      "maker": {
+        "value": "DJI",
+        "status": "published",
+        "source_url": "https://www.dji.com/robomaster-ep/specs",
+        "quote": "dji",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": null,
+        "status": "unavailable",
+        "notes": "The specs page does not name the processor."
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "Not stated on the specs page."
+      },
+      "diameter_mm": {
+        "value": 320.0,
+        "unit": "mm",
+        "status": "derived",
+        "source_url": "https://www.dji.com/robomaster-ep/specs",
+        "notes": "Largest footprint dimension (length).",
+        "quote": "dimensions 320x240x270 mm (length x width x height)"
+      },
+      "mass_g": {
+        "value": 3300.0,
+        "unit": "g",
+        "status": "published",
+        "source_url": "https://www.dji.com/robomaster-ep/specs",
+        "notes": "Converted from 3.3 kg.",
+        "quote": "ep weight approx. 3.3 kg"
+      },
+      "max_speed_m_s": {
+        "value": 3.5,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://www.dji.com/robomaster-ep/specs",
+        "notes": null,
+        "quote": "chassis speed range 0-3.5 m/s (forward)"
+      },
+      "battery_min": {
+        "value": 35.0,
+        "unit": "min",
+        "status": "published",
+        "source_url": "https://www.dji.com/robomaster-ep/specs",
+        "notes": null,
+        "quote": "battery life in use 35 minutes"
+      },
+      "radios": [
+        {
+          "name": "Wi-Fi",
+          "medium": "wifi",
+          "protocol": "IEEE 802.11a/b/g/n",
+          "primary": true,
+          "nominal_bitrate_kbps": {
+            "value": 72000.0,
+            "unit": "kbit/s",
+            "status": "derived",
+            "source_url": "https://en.wikipedia.org/wiki/IEEE_802.11n-2009",
+            "notes": "DJI lists 'transmission standard ieee802.11a/b/g/n'; 72 Mbit/s is 802.11n's single-stream 20 MHz rate. DJI's own 'max live view bitrate 6 mbps' is a video setting, not the link ceiling. Converted from 72 Mbit/s.",
+            "quote": "72 mbit/s with a single spatial stream in a 20 mhz channel"
+          },
+          "range_m": {
+            "value": 140.0,
+            "unit": "m",
+            "status": "published",
+            "source_url": "https://www.dji.com/robomaster-ep/specs",
+            "notes": "FCC, 2.4 GHz, unobstructed.",
+            "quote": "connection via wi-fi: fcc, 2.4 ghz 140 m"
+          }
+        }
+      ],
+      "retrieved_at": "2026-10-03T15:51:54+00:00"
+    },
+    {
+      "id": "pololu-3pi-plus",
+      "name": "Pololu 3pi+ 32U4 (Standard)",
+      "class": "ground",
+      "sensors": [
+        "line sensors",
+        "bump sensors",
+        "IMU",
+        "wheel encoders"
+      ],
+      "source_url": "https://www.pololu.com/product/4975",
+      "identity_notes": "Standard Edition (30:1 motors). It has no built-in wireless link, so it cannot join a radio swarm without an add-on.",
+      "maker": {
+        "value": "Pololu",
+        "status": "published",
+        "source_url": "https://www.pololu.com/product/4975",
+        "quote": "pololu",
+        "notes": null
+      },
+      "onboard_compute": {
+        "value": "ATmega32U4",
+        "status": "published",
+        "source_url": "https://www.pololu.com/product/4975",
+        "quote": "atmega32u4 avr microcontroller",
+        "notes": null
+      },
+      "year": {
+        "value": null,
+        "unit": "year",
+        "status": "unavailable",
+        "notes": "Not stated on the product page."
+      },
+      "diameter_mm": {
+        "value": 97.0,
+        "unit": "mm",
+        "status": "published",
+        "source_url": "https://www.pololu.com/product/4975",
+        "notes": "Converted from 9.7 cm.",
+        "quote": "measures just 9.7 cm"
+      },
+      "mass_g": {
+        "value": null,
+        "unit": "g",
+        "status": "unavailable",
+        "notes": "Not stated on the product page."
+      },
+      "max_speed_m_s": {
+        "value": 1.5,
+        "unit": "m/s",
+        "status": "published",
+        "source_url": "https://www.pololu.com/product/4975",
+        "notes": null,
+        "quote": "30:1 mp 6v 1.5 m/s"
+      },
+      "battery_min": {
+        "value": null,
+        "unit": "min",
+        "status": "unavailable",
+        "notes": "Runs on user-supplied AAA cells; no run time stated."
+      },
+      "radios": [],
+      "retrieved_at": "2026-10-03T15:43:51+00:00"
+    }
+  ]
+}

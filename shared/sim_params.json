@@ -1,0 +1,153 @@
+{
+  "$schema": "./sim_params.schema.json",
+  "schemaVersion": 2,
+  "grid": {
+    "width": 120,
+    "height": 80
+  },
+  "fields": {
+    "food": { "decay": 0.992, "diffusion": 0.08, "max": 10.0 },
+    "home": { "decay": 0.994, "diffusion": 0.12, "max": 10.0 },
+    "zeroBelow": 0.0001,
+    "normScale": 10.0
+  },
+  "deposit": {
+    "returnFood": 0.6,
+    "returnHome": 0.5,
+    "trailFalloff": 0.992,
+    "nestEmit": 1.5
+  },
+  "robot": {
+    "speed": 0.5,
+    "sensorAngle": 0.55,
+    "sensorDist": 3.5,
+    "turnRate": 0.3,
+    "wander": 0.35,
+    "homingTurn": 0.12,
+    "senseFloor": 0.002,
+    "detourTicks": 16,
+    "spawnRadiusFactor": 0.5,
+    "bounceTurnBase": 0.5,
+    "detourJitter": 0.5
+  },
+  "comms": {
+    "commsRadius": 16.0,
+    "patchSize": 5,
+    "quantBits": 8,
+    "msgHz": 10,
+    "modelVersion": 0,
+    "recruitTurn": 0.2,
+    "recruitThreshold": 0.02
+  },
+  "radio": {
+    "bitrateKbps": null
+  },
+  "assumptions": {
+    "tickSeconds": {
+      "value": 0.05,
+      "unit": "s",
+      "status": "assumption",
+      "note": "One simulation tick stands for 50 ms of real time, so 20 ticks make one second."
+    },
+    "cellSizeM": {
+      "value": 0.05,
+      "unit": "m",
+      "status": "assumption",
+      "note": "One grid cell is 5 cm wide, so the 120 by 80 arena is 6 m by 4 m."
+    },
+    "channelEfficiency": {
+      "value": 0.5,
+      "unit": "ratio",
+      "status": "assumption",
+      "note": "Share of a radio's nominal bitrate left for our payload after protocol overhead, acknowledgements, retries and idle gaps. Real links often deliver well under the advertised rate."
+    },
+    "headerBits": {
+      "value": 120,
+      "unit": "bit",
+      "status": "derived",
+      "note": "Every frame carries a 13-byte header and a 2-byte checksum (src/sim/messages.ts), which is 120 bits."
+    },
+    "senderBearingKnown": {
+      "value": 1,
+      "unit": "flag",
+      "status": "assumption",
+      "note": "A robot that hears a message can tell which direction it came from, as with a range-and-bearing sensor. Recruitment turns toward that direction."
+    }
+  },
+  "ui": {
+    "defaultSeed": 7,
+    "ticksPerFrame": [1, 4, 16, 64],
+    "bitDepths": [2, 4, 6, 8, 12, 16, 32],
+    "patchSizes": [3, 5, 7, 9],
+    "robots": { "min": 1, "max": 100 },
+    "commsRadius": { "min": 2, "max": 60 },
+    "robotSpeed": { "min": 0.02, "max": 1.5 },
+    "msgHz": { "min": 1 },
+    "decay": { "min": 0.95, "max": 0.999 },
+    "diffusion": { "min": 0.0, "max": 0.5 },
+    "sweep": {
+      "sizes": [5, 10, 20, 50],
+      "seeds": [1, 2, 3],
+      "ticks": [1000, 2000, 5000],
+      "bitDepths": [8, 32],
+      "maxRuns": 240,
+      "maxTicks": 20000
+    },
+    "hero": { "preset": "foraging", "robots": 24, "seed": 21, "warmupTicks": 900 }
+  },
+  "presets": {
+    "foraging": {
+      "label": "Two food patches",
+      "description": "Open arena, nest on the left, two food patches on the right.",
+      "robots": 20,
+      "nest": { "x": 20.0, "y": 40.0, "radius": 4.0 },
+      "food": [
+        { "x": 95.0, "y": 18.0, "radius": 5.0, "perCell": 3 },
+        { "x": 100.0, "y": 62.0, "radius": 4.0, "perCell": 3 }
+      ],
+      "obstacles": []
+    },
+    "corridor": {
+      "label": "Wall with a gap",
+      "description": "A wall splits the arena; robots have to find the single opening.",
+      "robots": 20,
+      "nest": { "x": 16.0, "y": 40.0, "radius": 4.0 },
+      "food": [
+        { "x": 104.0, "y": 40.0, "radius": 6.0, "perCell": 2 }
+      ],
+      "obstacles": [
+        { "x": 58, "y": 0, "w": 4, "h": 34 },
+        { "x": 58, "y": 46, "w": 4, "h": 34 }
+      ]
+    },
+    "scattered": {
+      "label": "Scattered patches",
+      "description": "Five small patches spread around a central nest.",
+      "robots": 10,
+      "nest": { "x": 60.0, "y": 40.0, "radius": 4.0 },
+      "food": [
+        { "x": 18.0, "y": 14.0, "radius": 3.0, "perCell": 3 },
+        { "x": 104.0, "y": 12.0, "radius": 3.0, "perCell": 3 },
+        { "x": 22.0, "y": 68.0, "radius": 3.0, "perCell": 3 },
+        { "x": 100.0, "y": 66.0, "radius": 3.0, "perCell": 3 },
+        { "x": 60.0, "y": 8.0, "radius": 2.5, "perCell": 3 }
+      ],
+      "obstacles": [
+        { "x": 40, "y": 30, "w": 3, "h": 20 },
+        { "x": 77, "y": 30, "w": 3, "h": 20 }
+      ]
+    },
+    "crowd": {
+      "label": "Crowded arena",
+      "description": "The two-patch layout with fifty robots, to stress the radio channel.",
+      "robots": 50,
+      "nest": { "x": 20.0, "y": 40.0, "radius": 4.0 },
+      "food": [
+        { "x": 95.0, "y": 18.0, "radius": 5.0, "perCell": 4 },
+        { "x": 100.0, "y": 62.0, "radius": 4.0, "perCell": 4 }
+      ],
+      "obstacles": []
+    }
+  },
+  "defaultPreset": "foraging"
+}

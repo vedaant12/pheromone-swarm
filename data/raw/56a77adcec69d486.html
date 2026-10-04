@@ -1,0 +1,2365 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+    
+    
+        
+    
+    
+    
+    
+<title>  mROBerTO: The modular millirobot for swarm behavior studies - Robohub</title>
+    
+    
+    
+    
+    
+	
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="HandheldFriendly" content="true">
+	
+
+<meta property="og:title" content="  mROBerTO: The modular millirobot for swarm behavior studies - Robohub" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Robohub" />
+<meta property="og:image" content="https://robohub.org/wp-content/uploads/2016/10/mroberto-title-view-miniature.jpg" />
+<meta  property="og:description" content="">
+    
+    
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="https://robohub.org/mroberto-the-modular-millirobot-for-swarm-behavior-studies/">
+<!--meta name="twitter:creator" content=" xxxxxxxxxxxxxxxxxxxxxxxx @xxx"-->
+<meta name="twitter:title" content="  mROBerTO: The modular millirobot for swarm behavior studies - Robohub">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://robohub.org/wp-content/uploads/2016/10/mroberto-title-view-miniature.jpg">   
+    
+    
+
+    
+    
+    
+<link rel="icon" type="image/png"  href="/wp-content/themes/apx/_images/_x/favicon32sq_r.png" />  
+    
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+<link rel="stylesheet" href="/wp-content/themes/apx/_css/omnilib.css">
+<link rel="stylesheet" href="/wp-content/themes/apx/_css/root-r.css">
+<link rel="stylesheet" href="/wp-content/themes/apx/_css/parametric.css">
+<link rel="stylesheet" href="/wp-content/themes/apx/_css/design.css">
+	
+    
+    
+    
+<link rel="prefetch" href="/wp-content/themes/apx/_images/tlogo_r.png">
+<link rel="prefetch" href="/wp-content/themes/apx/_images/tlogo2_r.png"> 
+    
+    
+    
+
+    
+
+    
+    
+
+    
+<meta name='robots' content='max-image-preview:large' />
+<script data-api-url="https://robohub.org/wp-json/wordpress-popular-posts" data-debug="0" data-lang="0" data-post-id="67496" data-sampling-rate="100" data-sampling="0" data-token="de24756a70" id="wpp-js" src="https://robohub.org/wp-content/plugins/wordpress-popular-posts/assets/js/wpp.min.js?ver=7.3.8"></script>
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://robohub.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Frobohub.org%2Fmroberto-the-modular-millirobot-for-swarm-behavior-studies%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://robohub.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Frobohub.org%2Fmroberto-the-modular-millirobot-for-swarm-behavior-studies%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='wp-quicklatex-format-css' href='https://robohub.org/wp-content/plugins/wp-quicklatex/css/quicklatex-format.css?ver=7.0.6' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-color]){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<link rel='stylesheet' id='mpp_gutenberg-css' href='https://robohub.org/wp-content/plugins/metronet-profile-picture/dist/blocks.style.build.css?ver=2.6.3' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<script id="jquery-core-js" src="https://robohub.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://robohub.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="wp-quicklatex-frontend-js" src="https://robohub.org/wp-content/plugins/wp-quicklatex/js/wp-quicklatex-frontend.js?ver=1.0"></script>
+<link rel="https://api.w.org/" href="https://robohub.org/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://robohub.org/wp-json/wp/v2/posts/67496" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://robohub.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.0.6" />
+<link rel="canonical" href="https://robohub.org/mroberto-the-modular-millirobot-for-swarm-behavior-studies/" />
+<link rel='shortlink' href='https://robohub.org/?p=67496' />
+            <style id="wpp-loading-animation-styles">@-webkit-keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}@keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}.wpp-widget-block-placeholder,.wpp-shortcode-placeholder{margin:0 auto;width:60px;height:3px;background:#dd3737;background:linear-gradient(90deg,#dd3737 0%,#571313 10%,#dd3737 100%);background-size:200% auto;border-radius:3px;-webkit-animation:bgslide 1s infinite linear;animation:bgslide 1s infinite linear}</style>
+            <style type="text/css">
+/* <![CDATA[ */
+img.latex { vertical-align: middle; border: none; }
+/* ]]> */
+</style>
+    
+    
+ 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>   
+<!-- used for:
+
+* expand contract
+* splash
+
+-->
+    
+    
+    
+    
+    
+    
+<script>
+//  expand-contract div (ex mobile menu) -- this + jquery + css + html on header    
+jQuery(document).ready(function($)
+{
+  
+  $("#expandspace_toggle").click(function()
+  {
+    
+    $("#expandspace").slideToggle( "fast");
+    
+	  if ($("#expandspace_toggle").text() == "☰")
+      {			
+        $("#expandspace_toggle").html("☰")
+      }
+	  else 
+      {		
+        $("#expandspace_toggle").text("☰")
+      }
+    
+  });  
+  
+});
+</script> 
+    
+    
+    
+    
+    
+    
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    
+    
+    
+    
+    
+    
+    
+<script>
+//  optional navbar after scroll -- this + html code below + css 
+// When the user scrolls down 20px from the top of the document, slide down the navbar
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+    document.getElementById("navbar").style.top = "0";
+  } else {
+    document.getElementById("navbar").style.top = "-56px";  //was -50px, adjust for safety margin
+  }
+}
+</script>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  
+<!-- analytics code - x -->  
+  
+    
+    
+    
+<!----------- google analytics Robohub-------------->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ 
+  ga('create', 'UA-30579275-1', 'auto');
+      ga('set', 'dimension1', 'Justin Kim');
+    ga('send', 'pageview');
+</script>  
+<!-------- / google analytics -------------->
+    
+    
+    
+ 
+<!-- analytics code-->  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</head>
+    
+    
+    
+    
+    
+
+<body id="up">
+<div class="wrap">  
+    
+    
+    
+    
+    
+    
+    
+<!-- optional navbar after scroll -- this + script + css --> 
+<div id="navbar" class="hidmobile uwrap printhide">
+<div class="inner printhide">
+    
+    
+<div style="float:left;"    >
+<a href="https://robohub.org/" data-wpel-link="internal">
+<div class="utlogo_r "><div class="utlogo2_r "></div>  </div> 
+</a>
+</div>
+    
+    
+<div class="navr"  >    
+
+
+<li id="menu-item-202074" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202074"><a href="https://robohub.org/category/news/" data-wpel-link="internal">News</a></li>
+<li id="menu-item-202075" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202075"><a href="https://robohub.org/category/views/" data-wpel-link="internal">Views</a></li>
+<li id="menu-item-202077" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202077"><a href="https://robohub.org/category/podcast/" data-wpel-link="internal">Podcast</a></li>
+<li id="menu-item-202076" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-202076"><a href="https://robohub.org/category/learn/" data-wpel-link="internal">Learn</a></li>
+<a href="#up" class="up">&#8593;</a>
+</div>
+    
+    
+</div>     
+</div> 
+     
+    
+    
+    
+    
+    
+    
+    
+    
+<div class="bakf headerwrap printhide" >
+    
+    
+<div class="uwrap" > 
+<div class="inner clearfix pdx rst" style="">   
+    
+<div class="col full Lu">    
+<strong>
+
+<li id="menu-item-202078" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-202078"><a href="https://robohub.org/about/" data-wpel-link="internal">about</a></li>
+<li id="menu-item-202079" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-202079"><a href="https://robohub.org/contribute/" data-wpel-link="internal">contribute</a></li>
+<li id="menu-item-202080" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-202080"><a href="https://robohub.org/republishing-guidelines/" data-wpel-link="internal">republish</a></li>
+<li id="menu-item-210220" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-210220"><a href="https://aihub.org/resources/" title="blank" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">AIhub resources</a></li>
+<li id="menu-item-210317" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-210317"><a href="https://aihub.org/events/" title="blank" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">AIhub events</a></li>
+    </strong>
+    
+</div> 
+    
+   
+    
+</div> 
+</div> 
+    
+    
+    
+<div class="inner clearfix ">   
+    
+     
+<!--  expand-contract div (ex mobile menu) -- this + jquery + script + css -->    
+   <span style="font-size: 3em; font-weight: 100;  cursor: pointer;">
+   <a href="#0" id="expandspace_toggle" class="hidhires" style="float: right; margin: 0.65em 0.6em 0.75em 0em;">☰</a>
+   </span> 
+<!--div class="">   just an example obstacle code between trigger and deployed</div-->
+       
+    
+
+    
+<div class="col fourth  " style="max-width: 70%;">  
+    
+<a href="https://robohub.org/" data-wpel-link="internal">
+<div class="tlogo_r "><div class="tlogo2_r "></div>  </div>   
+</a>
+    
+</div>
+    
+    
+<div class="col three-fourths    L1">   
+<div class="hidmobile pdxw"> 
+
+
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202074"><a href="https://robohub.org/category/news/" data-wpel-link="internal">News</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202075"><a href="https://robohub.org/category/views/" data-wpel-link="internal">Views</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202077"><a href="https://robohub.org/category/podcast/" data-wpel-link="internal">Podcast</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-202076"><a href="https://robohub.org/category/learn/" data-wpel-link="internal">Learn</a></li>
+    
+</div>   
+    
+    
+    
+
+<div id="expandspace" style="display: none;" class="hidhires">
+
+    
+    <br>
+    
+    
+
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202074"><a href="https://robohub.org/category/news/" data-wpel-link="internal">News</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202075"><a href="https://robohub.org/category/views/" data-wpel-link="internal">Views</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202077"><a href="https://robohub.org/category/podcast/" data-wpel-link="internal">Podcast</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-202076"><a href="https://robohub.org/category/learn/" data-wpel-link="internal">Learn</a></li>
+    
+    
+</div>
+<!-- end -->    
+    
+    
+    
+    
+</div>
+    
+    
+</div>
+</div>
+    
+    
+    
+     
+  
+
+
+    
+    
+<div class="cst printshow" >
+   
+<img src="/wp-content/themes/apx/_images/tlogo_r.png" style="margin-top: 60px;  width:30%; height: auto;"/> 
+    <br>
+    <hr>
+    Robohub.org
+</div>
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+<div class="headershadw xh2" ></div>  
+
+
+<div class="inner clearfix pdxv ">  
+
+
+
+      
+
+
+    
+ <div class="col three-fourths singlepost pdx bakf" > 
+ <div class=" pdx clearfix" style="">   
+     
+         
+     
+     
+     
+<div class="col fourth pdx printhide" style=" ">   
+    
+    
+    
+           
+         
+         
+     
+           
+    
+         
+         
+     
+          
+    
+         
+         
+     
+           
+    
+    
+    
+            
+    
+    
+    
+    
+    &nbsp;
+    
+</div>   
+     
+     
+     
+ 
+<div class="col three-fourths pdx " style=" ">   
+     
+    
+
+    
+    <h1>
+        mROBerTO: The modular millirobot for swarm behavior studies            
+    </h1>       
+       
+    
+
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</div>      
+     
+    
+     
+<div class="clearfix   "></div>   
+     
+     
+<div class="col fourth  minitext xh75 " style="">   
+    
+    <br>
+
+    
+by  <strong><a href="https://robohub.org/author/justin-y-kim/" title="Posts by Justin Kim" class="author url fn" rel="author" data-wpel-link="internal">Justin Kim</a> </strong>  
+  
+<div class="minitext pdxv " >   
+26  
+October   
+2016 </div>   
+
+    
+<br>
+    
+<hr class="xh4  ">
+    
+<br>
+    
+    
+<div class="minitext pdxv printhide" >   
+    share this:
+  
+<br>
+
+ </div>   
+    
+ 
+
+
+<div class="imglnk printhide smxx_r" >   
+<a href="https://twitter.com/intent/tweet?text=mROBerTO: The modular millirobot for swarm behavior studies https://robohub.org/mroberto-the-modular-millirobot-for-swarm-behavior-studies/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">
+    <div class="twitter" > </div>
+    </a>   
+    
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://robohub.org/mroberto-the-modular-millirobot-for-swarm-behavior-studies/&amp;title=mROBerTO: The modular millirobot for swarm behavior studies" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">
+    <div class="insmx" > </div>
+    </a>    
+    
+<a href="https://www.facebook.com/sharer/sharer.php?text=mROBerTO: The modular millirobot for swarm behavior studies&amp;u=https://robohub.org/mroberto-the-modular-millirobot-for-swarm-behavior-studies/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">
+    <div class="fbsmx" > </div> 
+    </a> 
+    
+ <a href="javascript:window.print()" data-wpel-link="internal">
+    <div class="prntx" > </div> 
+    </a> 
+    
+ </div>
+    
+    
+    
+    
+</div>     
+     
+     
+     
+ <div class="col three-fourths pdx " style=" ">     
+     
+     
+     
+    
+    
+     
+     
+     
+     
+     
+     
+     
+     
+     
+  
+     
+     
+     
+<a href="http://robohub.org/wp-content/uploads/2016/10/mroberto-title-view-miniature.jpg" data-wpel-link="internal"><img fetchpriority="high" decoding="async" class="aligncenter size-full wp-image-67501" src="http://robohub.org/wp-content/uploads/2016/10/mroberto-title-view-miniature.jpg" alt="mroberto-title-view-miniature" width="728" height="380" srcset="https://robohub.org/wp-content/uploads/2016/10/mroberto-title-view-miniature.jpg 728w, https://robohub.org/wp-content/uploads/2016/10/mroberto-title-view-miniature-425x222.jpg 425w, https://robohub.org/wp-content/uploads/2016/10/mroberto-title-view-miniature-500x261.jpg 500w" sizes="(max-width: 728px) 100vw, 728px" /></a>
+<p>Developed by a team at the <a href="http://asblab.mie.utoronto.ca/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">University of Toronto</a>, mROBerTO (<a href="http://asblab.mie.utoronto.ca/research-areas/swarm-robotics-and-mroberto" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">milli-ROBot TORonto</a>) is designed for swarm-robotics researchers who might wish to test their collective-behavior algorithms with real physical robots. With just a 16 mm x 16 mm footprint, mROBerTO can be used in a multitude of other miniature robot projects too—its modular design allowing for easy addition or removal of components.<span id="more-67496"></span></p>
+<p><em>mROBerTOs </em>can determine any nearby robots’ relative distances and bearings by their unique robot IDs (up to 150 mm sensing radius) with the use of modulated IR signals. To achieve this, <em>mROBerTO </em>has an all-around coverage of IR phototransistors and emitters that can receive and send modulated IR signals. Furthermore, <em>mROBerTO</em> is equipped with <a href="http://www.laptopmag.com/articles/just-what-is-bluetooth-4-0-anyway" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">Bluetooth Smart</a> and <a href="https://www.thisisant.com/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">ANT Wireless</a> communication capabilities, which allow point-to-point and mesh network communication among robots. As for movement, there are two small motors located at the back of the robot that act as wheels and move the robot in a differential-drive configuration.</p>
+<div id="attachment_67498" style="width: 910px" class="wp-caption aligncenter"><a href="http://robohub.org/wp-content/uploads/2016/10/mroberto-modular-view-jpg.jpg" data-wpel-link="internal"><img decoding="async" aria-describedby="caption-attachment-67498" class="size-full wp-image-67498" src="http://robohub.org/wp-content/uploads/2016/10/mroberto-modular-view-jpg.jpg" alt="mROBerTO modular components. Image: University of Toronto" width="900" height="821" srcset="https://robohub.org/wp-content/uploads/2016/10/mroberto-modular-view-jpg.jpg 900w, https://robohub.org/wp-content/uploads/2016/10/mroberto-modular-view-jpg-425x388.jpg 425w, https://robohub.org/wp-content/uploads/2016/10/mroberto-modular-view-jpg-329x300.jpg 329w" sizes="(max-width: 900px) 100vw, 900px" /></a><p id="caption-attachment-67498" class="wp-caption-text">mROBerTO modular components. Image: University of Toronto</p></div>
+<p>The majority of swarm robotics research has so far been limited to running virtual simulations for the purpose gathering experimental data. In order to test swarm behavior algorithms in a more realistic setting, we have to use physical robots in an environment where real-world constraints act upon the experiments. However, a swarm will often consist of tens—even hundreds—of robots operating together. So robots should ideally be as small as possible if these swarm algorithms are to be tested in a lab setting with limited work-space. And since we need a large number of these robots for experiments, we should aim to use only off-the-shelf components for easy assembly, production, and maintenance. In addition, certain swarm algorithms may require special sensing capabilities in the swarm robots, requiring modular in-design to allow quick exchanges of processing and sensing hardware. <em>mROBerTO</em> was designed to address these specific issues.</p>
+<div class="keep-aspect"><iframe title="mROBerTO (milli-ROBot-TOronto) for Swarm Robotics" width="500" height="281" src="https://www.youtube-nocookie.com/embed/H-kuOcyjWsQ?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p></p>
+<p>At the moment, there are no commercially available <em>mROBerTO</em>s. The BoM costs approximately 60 USD, and the source files of both the hardware and software can be provided by the developers. <em>mROBerTO</em>s were developed using the <a href="http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/keplersr1" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">Eclipse IDE</a> with <a href="https://www.segger.com/jlink-debug-probes.html" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">SEGGER J-Link</a> programmer/debugger but any integrated development environment that supports ARM GCC can be used to develop on mROBerTOs. For wireless debugging and development purposes, we recommend the user getting an <a href="https://www.nordicsemi.com/Products/nRF51-Series-SoC" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">nRF51 or nRF52 </a>development board to wirelessly communicate with <em>mROBerTO</em>s.</p>
+<p>mROBerTO was developed by <a href="http://asblab2012.mie.utoronto.ca/users/goldie" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">Goldie Nejat</a>, <a href="http://asblab.mie.utoronto.ca/users/justin" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">Justin Y. Kim</a>, Tyler Colaco, <a href="http://asblab.mie.utoronto.ca/users/zendai" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">Zendai Kashino</a> and Beno Benhabib at the University of Toronto, <a href="https://www.mie.utoronto.ca/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">Department of Mechanical Engineering</a>. The latest version of the robot was completed in June 2016 and first featured in <a href="https://ras.papercept.net/conferences/conferences/IROS16/program/IROS16_ContentListWeb_3.html" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">2016 IEEE/RSJ International Conference</a> on Intelligent Robots and Systems (IROS) as &#8216;mROBerTO: A Modular Millirobot for Swarm-Behavior Studies&#8217;.</p>
+<hr class="xh2  ">
+<p><em>If you liked this article, you may also want to read these other articles on swarm robotics:</em></p>
+<ul>
+<li><a href="http://robohub.org/swarms-of-precision-agriculture-robots-could-help-put-food-on-the-table/" target="_blank" data-wpel-link="internal">Swarms of precision agriculture robots could help put food on the table</a></li>
+<li><a href="http://robohub.org/machines-can-learn-by-simply-observing-without-being-told-what-to-look-for/" target="_blank" data-wpel-link="internal">Machines can learn by simply observing, without being told what to look for</a></li>
+<li><a href="http://robohub.org/raffaello-dandrea-at-ted2016-novel-flying-machines-and-swarms-of-tiny-flying-robots/" target="_blank" data-wpel-link="internal">Raffaello D’Andrea at TED2016: Novel flying machines and swarms of tiny flying robots</a></li>
+<li><a href="http://robohub.org/scaling-up-underwater-swarmbot-research-from-tabletop-aquarium-to-the-venice-lagoon-cocoro-video-5052/" target="_blank" data-wpel-link="internal">Scaling up underwater swarmbot research from tabletop ‘aquarium’ to the Venice Lagoon (CoCoRo Video #50/52)</a></li>
+</ul>
+<p><em>See all <a href="http://robohub.org/" target="_blank" data-saferedirecturl="https://www.google.com/url?hl=en-GB&amp;q=http://robohub.org/&amp;source=gmail&amp;ust=1477500783522000&amp;usg=AFQjCNFmCoRAKHuz2BWNf-njm6KSkgAacA" data-wpel-link="internal">the latest robotics news</a> on Robohub, or <a title="" href="http://eepurl.com/t-UEf" target="_blank" rel="external follow noopener noreferrer" data-saferedirecturl="https://www.google.com/url?hl=en-GB&amp;q=http://eepurl.com/t-UEf&amp;source=gmail&amp;ust=1477500783522000&amp;usg=AFQjCNGjDpzB3aAol7pCzSfh7VU9iN6oQQ" data-wpel-link="external">sign up for our weekly newsletter</a>.</em></p>
+     
+    <br>
+    <br>
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+tags: <a href="https://robohub.org/tag/robotics-tech-algorithm-ai-cognition/" rel="tag" data-wpel-link="internal">Algorithm AI-Cognition</a>, <a href="https://robohub.org/tag/c-research-innovation/" rel="tag" data-wpel-link="internal">c-Research-Innovation</a>, <a href="https://robohub.org/tag/adj-micro/" rel="tag" data-wpel-link="internal">Micro</a>, <a href="https://robohub.org/tag/modular/" rel="tag" data-wpel-link="internal">modular</a>, <a href="https://robohub.org/tag/robotics-tech-sensing/" rel="tag" data-wpel-link="internal">Sensing</a>, <a href="https://robohub.org/tag/adj-swarming/" rel="tag" data-wpel-link="internal">Swarming</a>, <a href="https://robohub.org/tag/university-of-toronto/" rel="tag" data-wpel-link="internal">University of Toronto</a><br><br> 
+
+      
+     
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+<hr class="xh2">
+<div class="pdxv  printhide">  
+     
+<a href="/author/justin-y-kim" data-wpel-link="internal">
+<img src="https://robohub.org/wp-content/uploads/2016/10/justin-kim-utoronto-220x220.jpg" class="grayscale0" style="float:left; margin: 0px 1.5em 0em 0px;  width:100px  " />
+</a>
+ 
+<div class="minitext xh75 pdx" style="min-height: 100px; ">     
+
+<a href="/author/justin-y-kim" data-wpel-link="internal">Justin Kim</a>  
+is a graduate researcher of Mechatronics Engineering working in the Computer Integrated Manufacturing Lab and the Autonomous Systems and Biomechatronics Lab at the University of Toronto... 
+    
+</div> 
+</div>     
+
+
+
+
+
+<div class="pdxv  printshow">  
+     
+    
+<img src="https://robohub.org/wp-content/uploads/2016/10/justin-kim-utoronto-220x220.jpg" class="grayscale" style="float:left; margin: 0px 1.5em 0em 0px;  width:100px  " />
+ 
+<div class="minitext xh75 pdx" style="min-height: 100px; ">     
+Justin Kim 
+is a graduate researcher of Mechatronics Engineering working in the Computer Integrated Manufacturing Lab and the Autonomous Systems and Biomechatronics Lab at the University of Toronto... 
+    
+</div> 
+</div>     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+     
+ 
+
+    
+
+</div>
+     
+     
+   
+</div>  
+</div>
+    
+    
+    
+    
+    
+    
+    
+     
+ <div class="col fourth pdx printhide" style="">        
+  <div class="  " style="">        
+    
+      
+      
+ 
+      
+      
+      
+      
+  
+      
+      
+      
+      
+      <div class="multiply ">
+          
+     
+
+
+
+
+
+
+
+<div class="supporterstxx cst  ">
+
+    <br>
+
+   <span class="xh2 minitext">
+    &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;    AUAI is supported by:
+    </span>
+
+<div class="supporterst0x">
+
+<a href="https://aaai.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/aaai.png" width="225" height="110" alt=""/></a>
+
+
+</div>
+
+<div class="supporterst1x">
+
+    <a href="https://www.ieee-ras.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/ras.png" width="225" height="110" alt=""/></a>
+    <br>
+
+    <a href="http://sigai.acm.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/sigai.png" width="225" height="110" alt=""/></a>
+
+</div>
+
+
+<div class="supporterst2x">
+
+<a href="http://robocup.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/robocup.png" width="225" height="110" alt=""/></a><a href="https://www.ijcai.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/ijcai.png" width="225" height="110" alt=""/></a><a href="https://aij.ijcai.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/aij.png" width="225" height="110" alt=""/></a><a href="https://icml.cc/imls/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/icml.png" width="225" height="110" alt=""/></a><a href="https://eurai.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/euroai.png" width="225" height="110" alt=""/></a> 
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+      
+      </div>
+      
+      
+      
+      
+      
+
+      
+ 
+    
+       
+      
+      
+      
+<div class="printhide pdxw" style="margin-top: 4vh">   
+<br>
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="substack-custom-form pdx cst">
+  <form action="https://robohub.substack.com/api/v1/free" method="post" class="cst">
+      <br>
+
+    <div class="pdx ">
+        Subscribe to Robohub newsletter on substack       </div> 
+      
+    <div class="input-group">
+      <input 
+        type="email" 
+        name="email" 
+        placeholder="Enter your email"
+        required
+      />
+
+      <button type="submit">Subscribe</button>
+    </div>
+
+  </form>
+</div>
+
+
+ 
+<br>
+</div>  
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+ </div>   
+ </div>  
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+
+
+
+
+
+
+    
+    
+     
+     
+
+    
+<div class="inner clearfix pdx printhide"> 
+   
+<div class=" pdx ">   
+    <br>
+
+<hr class="xh4 ">
+</div>
+    
+    
+    <h2 class="xh4 pdx"> Related posts : </h2>
+
+    
+<!-- posts injection loop block-->    
+    
+  
+   
+    
+    
+<!-- post module-->  
+<div class="col fourth pdx postroll">   
+    
+     
+
+
+
+    
+      
+
+
+        
+        <a href="https://robohub.org/robot-talk-episode-164-accelerating-robot-learning-with-michelle-lu/" style="  " rel="bookmark" data-wpel-link="internal"> 
+        
+        
+     <div class="postrollimgcont " style=""> 
+         
+         
+           
+         
+         
+     
+           
+         
+         
+         
+         
+           
+         
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+                  
+         
+         
+         
+             
+         
+    <div class=" eptagrbtalkroll" style=""> 
+    <div class=" ftw" style=" margin-top: 3em; width:175px ; margin-left:-48px; ">
+    </div> 
+    </div>  
+         
+              
+         
+         
+         
+     <div class=" postrollimg" style=" background-image:url('https://robohub.org/wp-content/uploads/2026/10/164_Michelle-Lu-1024x446.jpg'); "> </div>
+         
+ 
+     </div>
+        
+    </a> 
+    
+        
+
+
+
+<div class="postrollcont 00bakfgrad 00bakf2 pdx " >  
+
+  
+
+    
+<a href="https://robohub.org/robot-talk-episode-164-accelerating-robot-learning-with-michelle-lu/" style="  " rel="bookmark" data-wpel-link="internal">
+<h2 class="  pdxvt "> 
+    
+     
+    
+    
+Robot Talk Episode 164 &#8211; Accelerating robot learning, with Michelle Lu</h2>
+</a>
+  
+    
+    
+   
+
+
+    
+<div class="minitext pdxvt postrollcred " >  
+
+    <a href="https://robohub.org/author/robot-talk/" title="Posts by Robot Talk" class="author url fn" rel="author" data-wpel-link="internal">Robot Talk</a>  &nbsp;
+    02 Oct 2026
+</div>    
+    
+    
+    
+    
+    
+    
+    
+ <div class="xh66 pdxv postrollbrief " > 
+     
+     
+     
+In the latest episode of the Robot Talk podcast, Claire chatted to Michelle Lu from Vsim Technology about using simulation and artificial intelligence to teach robots new skills.  
+     
+ </div> 
+   
+
+    
+
+    
+    
+    
+    
+    
+ </div>
+
+
+
+
+
+
+
+    
+ </div> 
+<!-- post module-->     
+    
+    
+    
+   
+    
+  
+   
+    
+    
+<!-- post module-->  
+<div class="col fourth pdx postroll">   
+    
+     
+
+
+
+    
+      
+
+
+        
+        <a href="https://robohub.org/robotics-and-automation-informal-reflections-on-familiar-terms/" style="  " rel="bookmark" data-wpel-link="internal"> 
+        
+        
+     <div class="postrollimgcont " style=""> 
+         
+         
+           
+         
+         
+     
+           
+         
+         
+         
+         
+           
+         
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+         
+         
+         
+     <div class=" postrollimg" style=" background-image:url('https://robohub.org/wp-content/uploads/2026/09/estateagentnetworking-scrabble-2378253-1024x683.jpg'); "> </div>
+         
+ 
+     </div>
+        
+    </a> 
+    
+        
+
+
+
+<div class="postrollcont 00bakfgrad 00bakf2 pdx " >  
+
+  
+
+    
+<a href="https://robohub.org/robotics-and-automation-informal-reflections-on-familiar-terms/" style="  " rel="bookmark" data-wpel-link="internal">
+<h2 class="  pdxvt "> 
+    
+     
+    
+    
+Robotics and automation? Informal reflections on familiar terms</h2>
+</a>
+  
+    
+    
+   
+
+
+    
+<div class="minitext pdxvt postrollcred " >  
+
+    <a href="https://robohub.org/author/ieee-robotics-and-automation-society/" title="Posts by IEEE Robotics and Automation Society (RAS)" class="author url fn" rel="author" data-wpel-link="internal">IEEE Robotics and Automation Society (RAS)</a>  &nbsp;
+    30 Sep 2026
+</div>    
+    
+    
+    
+    
+    
+    
+    
+ <div class="xh66 pdxv postrollbrief " > 
+     
+     
+     
+IEEE experts reflect on what is meant by the term "robotics and automation".  
+     
+ </div> 
+   
+
+    
+
+    
+    
+    
+    
+    
+ </div>
+
+
+
+
+
+
+
+    
+ </div> 
+<!-- post module-->     
+    
+    
+    
+   
+    
+  
+   
+    
+    
+<!-- post module-->  
+<div class="col fourth pdx postroll">   
+    
+     
+
+
+
+    
+      
+
+
+        
+        <a href="https://robohub.org/small-medium-or-large-a-robotic-fish-maintains-its-swimming-ability/" style="  " rel="bookmark" data-wpel-link="internal"> 
+        
+        
+     <div class="postrollimgcont " style=""> 
+         
+         
+           
+         
+         
+     
+           
+         
+         
+         
+         
+           
+         
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+         
+         
+         
+     <div class=" postrollimg" style=" background-image:url('https://robohub.org/wp-content/uploads/2026/09/2216x1244-1-1024x575.jpg'); "> </div>
+         
+ 
+     </div>
+        
+    </a> 
+    
+        
+
+
+
+<div class="postrollcont 00bakfgrad 00bakf2 pdx " >  
+
+  
+
+    
+<a href="https://robohub.org/small-medium-or-large-a-robotic-fish-maintains-its-swimming-ability/" style="  " rel="bookmark" data-wpel-link="internal">
+<h2 class="  pdxvt "> 
+    
+     
+    
+    
+Small, medium or large, a robotic fish maintains its swimming ability</h2>
+</a>
+  
+    
+    
+   
+
+
+    
+<div class="minitext pdxvt postrollcred " >  
+
+    <a href="https://robohub.org/author/epfl/" title="Posts by EPFL" class="author url fn" rel="author" data-wpel-link="internal">EPFL</a>  &nbsp;
+    28 Sep 2026
+</div>    
+    
+    
+    
+    
+    
+    
+    
+ <div class="xh66 pdxv postrollbrief " > 
+     
+     
+     
+Researchers at EPFL and New York University have developed a robotic fish that can be made in various sizes for studying shallow creeks to open water.  
+     
+ </div> 
+   
+
+    
+
+    
+    
+    
+    
+    
+ </div>
+
+
+
+
+
+
+
+    
+ </div> 
+<!-- post module-->     
+    
+    
+    
+   
+    
+  
+   
+    
+    
+<!-- post module-->  
+<div class="col fourth pdx postroll">   
+    
+     
+
+
+
+    
+      
+
+
+        
+        <a href="https://robohub.org/robot-talk-episode-163-robots-helping-people-with-aaron-edsinger/" style="  " rel="bookmark" data-wpel-link="internal"> 
+        
+        
+     <div class="postrollimgcont " style=""> 
+         
+         
+           
+         
+         
+     
+           
+         
+         
+         
+         
+           
+         
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+                  
+         
+         
+         
+             
+         
+    <div class=" eptagrbtalkroll" style=""> 
+    <div class=" ftw" style=" margin-top: 3em; width:175px ; margin-left:-48px; ">
+    </div> 
+    </div>  
+         
+              
+         
+         
+         
+     <div class=" postrollimg" style=" background-image:url('https://robohub.org/wp-content/uploads/2026/09/163_Aaron-Edsinger-1024x446.jpg'); "> </div>
+         
+ 
+     </div>
+        
+    </a> 
+    
+        
+
+
+
+<div class="postrollcont 00bakfgrad 00bakf2 pdx " >  
+
+  
+
+    
+<a href="https://robohub.org/robot-talk-episode-163-robots-helping-people-with-aaron-edsinger/" style="  " rel="bookmark" data-wpel-link="internal">
+<h2 class="  pdxvt "> 
+    
+     
+    
+    
+Robot Talk Episode 163 &#8211; Robots helping people, with Aaron Edsinger</h2>
+</a>
+  
+    
+    
+   
+
+
+    
+<div class="minitext pdxvt postrollcred " >  
+
+    <a href="https://robohub.org/author/robot-talk/" title="Posts by Robot Talk" class="author url fn" rel="author" data-wpel-link="internal">Robot Talk</a>  &nbsp;
+    25 Sep 2026
+</div>    
+    
+    
+    
+    
+    
+    
+    
+ <div class="xh66 pdxv postrollbrief " > 
+     
+     
+     
+In the first episode of Robot Talk season 7, Claire chatted to Aaron Edsinger from Hello Robot about their Stretch robots that can help people with mobility issues live more independently.  
+     
+ </div> 
+   
+
+    
+
+    
+    
+    
+    
+    
+ </div>
+
+
+
+
+
+
+
+    
+ </div> 
+<!-- post module-->     
+    
+    
+    
+  <div class=" clearfix  ">  </div>       
+    
+  
+   
+    
+    
+<!-- post module-->  
+<div class="col fourth pdx postroll">   
+    
+     
+
+
+
+    
+      
+
+
+        
+        <a href="https://robohub.org/an-open-source-approach-to-physical-ai-from-intrinsic/" style="  " rel="bookmark" data-wpel-link="internal"> 
+        
+        
+     <div class="postrollimgcont " style=""> 
+         
+         
+           
+         
+         
+     
+           
+         
+         
+         
+         
+           
+         
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+         
+         
+         
+     <div class=" postrollimg" style=" background-image:url('https://robohub.org/wp-content/uploads/2026/09/DeborahLupton-PopChips-1280x678-1-1024x542.jpg'); "> </div>
+         
+ 
+     </div>
+        
+    </a> 
+    
+        
+
+
+
+<div class="postrollcont 00bakfgrad 00bakf2 pdx " >  
+
+  
+
+    
+<a href="https://robohub.org/an-open-source-approach-to-physical-ai-from-intrinsic/" style="  " rel="bookmark" data-wpel-link="internal">
+<h2 class="  pdxvt "> 
+    
+     
+    
+    
+An open source approach to physical AI from Intrinsic</h2>
+</a>
+  
+    
+    
+   
+
+
+    
+<div class="minitext pdxvt postrollcred " >  
+
+    <a href="https://robohub.org/author/lucysmith/" title="Posts by Lucy Smith" class="author url fn" rel="author" data-wpel-link="internal">Lucy Smith</a>  &nbsp;
+    25 Sep 2026
+</div>    
+    
+    
+    
+    
+    
+    
+    
+ <div class="xh66 pdxv postrollbrief " > 
+     
+     
+     
+Find out more about the capabilities of Intrinsic Core.  
+     
+ </div> 
+   
+
+    
+
+    
+    
+    
+    
+    
+ </div>
+
+
+
+
+
+
+
+    
+ </div> 
+<!-- post module-->     
+    
+    
+    
+   
+    
+  
+   
+    
+    
+<!-- post module-->  
+<div class="col fourth pdx postroll">   
+    
+     
+
+
+
+    
+      
+
+
+        
+        <a href="https://robohub.org/whats-coming-up-at-iros2026/" style="  " rel="bookmark" data-wpel-link="internal"> 
+        
+        
+     <div class="postrollimgcont " style=""> 
+         
+         
+           
+         
+         
+     
+           
+         
+         
+         
+         
+           
+         
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+         
+         
+         
+     <div class=" postrollimg" style=" background-image:url('https://robohub.org/wp-content/uploads/2026/09/IROS2026logo.jpeg'); "> </div>
+         
+ 
+     </div>
+        
+    </a> 
+    
+        
+
+
+
+<div class="postrollcont 00bakfgrad 00bakf2 pdx " >  
+
+  
+
+    
+<a href="https://robohub.org/whats-coming-up-at-iros2026/" style="  " rel="bookmark" data-wpel-link="internal">
+<h2 class="  pdxvt "> 
+    
+     
+    
+    
+What&#8217;s coming up at #IROS2026?</h2>
+</a>
+  
+    
+    
+   
+
+
+    
+<div class="minitext pdxvt postrollcred " >  
+
+    <a href="https://robohub.org/author/lucysmith/" title="Posts by Lucy Smith" class="author url fn" rel="author" data-wpel-link="internal">Lucy Smith</a>  &nbsp;
+    24 Sep 2026
+</div>    
+    
+    
+    
+    
+    
+    
+    
+ <div class="xh66 pdxv postrollbrief " > 
+     
+     
+     
+Find out what the International Conference on Intelligent Robots and Systems has in store.  
+     
+ </div> 
+   
+
+    
+
+    
+    
+    
+    
+    
+ </div>
+
+
+
+
+
+
+
+    
+ </div> 
+<!-- post module-->     
+    
+    
+    
+   
+    
+  
+   
+    
+    
+<!-- post module-->  
+<div class="col fourth pdx postroll">   
+    
+     
+
+
+
+    
+      
+
+
+        
+        <a href="https://robohub.org/robotics-roadmaps-from-around-the-world-spotlight-of-the-month-china/" style="  " rel="bookmark" data-wpel-link="internal"> 
+        
+        
+     <div class="postrollimgcont " style=""> 
+         
+         
+           
+         
+         
+     
+           
+         
+         
+         
+         
+           
+         
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+         
+         
+         
+     <div class=" postrollimg" style=" background-image:url('https://robohub.org/wp-content/uploads/2026/09/STB-china.jpeg'); "> </div>
+         
+ 
+     </div>
+        
+    </a> 
+    
+        
+
+
+
+<div class="postrollcont 00bakfgrad 00bakf2 pdx " >  
+
+  
+
+    
+<a href="https://robohub.org/robotics-roadmaps-from-around-the-world-spotlight-of-the-month-china/" style="  " rel="bookmark" data-wpel-link="internal">
+<h2 class="  pdxvt "> 
+    
+     
+    
+    
+Robotics roadmaps from around the world spotlight of the month: China</h2>
+</a>
+  
+    
+    
+   
+
+
+    
+<div class="minitext pdxvt postrollcred " >  
+
+    <a href="https://robohub.org/author/ieee-robotics-and-automation-society/" title="Posts by IEEE Robotics and Automation Society (RAS)" class="author url fn" rel="author" data-wpel-link="internal">IEEE Robotics and Automation Society (RAS)</a>  &nbsp;
+    23 Sep 2026
+</div>    
+    
+    
+    
+    
+    
+    
+    
+ <div class="xh66 pdxv postrollbrief " > 
+     
+     
+     
+China is targeting the next industrial revolution by doubling down on embodied AI and humanoid robotics, building directly on its vast manufacturing infrastructure.  
+     
+ </div> 
+   
+
+    
+
+    
+    
+    
+    
+    
+ </div>
+
+
+
+
+
+
+
+    
+ </div> 
+<!-- post module-->     
+    
+    
+    
+   
+    
+  
+   
+    
+    
+<!-- post module-->  
+<div class="col fourth pdx postroll">   
+    
+     
+
+
+
+    
+      
+
+
+        
+        <a href="https://robohub.org/mars-rovers-give-scientists-a-ground-level-view-of-the-red-planet-peek-inside-their-nasa-control-room/" style="  " rel="bookmark" data-wpel-link="internal"> 
+        
+        
+     <div class="postrollimgcont " style=""> 
+         
+         
+           
+         
+         
+     
+           
+         
+         
+         
+         
+           
+         
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+                  
+         
+         
+         
+               
+         
+         
+         
+     <div class=" postrollimg" style=" background-image:url('https://robohub.org/wp-content/uploads/2026/08/file-20260807-50-uvk49f.jpg-1024x683.jpg'); "> </div>
+         
+ 
+     </div>
+        
+    </a> 
+    
+        
+
+
+
+<div class="postrollcont 00bakfgrad 00bakf2 pdx " >  
+
+  
+
+    
+<a href="https://robohub.org/mars-rovers-give-scientists-a-ground-level-view-of-the-red-planet-peek-inside-their-nasa-control-room/" style="  " rel="bookmark" data-wpel-link="internal">
+<h2 class="  pdxvt "> 
+    
+     
+    
+    
+Mars rovers give scientists a ground-level view of the red planet – peek inside their NASA control room</h2>
+</a>
+  
+    
+    
+   
+
+
+    
+<div class="minitext pdxvt postrollcred " >  
+
+    <a href="https://robohub.org/author/the-conversation/" title="Posts by The Conversation" class="author url fn" rel="author" data-wpel-link="internal">The Conversation</a>  &nbsp;
+    21 Sep 2026
+</div>    
+    
+    
+    
+    
+    
+    
+    
+ <div class="xh66 pdxv postrollbrief " > 
+     
+     
+     
+NASA created Curiosity to search for evidence of ancient habitable environments.  
+     
+ </div> 
+   
+
+    
+
+    
+    
+    
+    
+    
+ </div>
+
+
+
+
+
+
+
+    
+ </div> 
+<!-- post module-->     
+    
+    
+    
+  <div class=" clearfix  ">  </div>       
+    
+    
+    
+</ul> 
+    
+<!-- //  block--> 
+    
+    
+</div>
+
+   
+
+<br>
+<br>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+</div><!--wrap-->
+
+
+
+
+
+
+<div class="inner clearfix pdx cst printhide"> 
+<a href="#up"><h1>&#8593;</h1></a>
+</div>
+
+
+
+
+
+
+<div class="footerwrap printhide" >
+<div class="headershadw0 00rot180 xh2" ></div>  
+<div class="inner clearfix ">    
+
+    
+         
+          
+
+
+
+
+    
+    
+
+<div class=" col third pdx multiply">  
+    
+    
+    <br>
+   <span class="xh2 minitext">
+   AUAI is supported by:
+    </span>
+    
+    
+<div class="supporterst0 pdx ">
+    
+
+<a href="https://aaai.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/aaai.png"  alt=""/></a>
+
+
+</div>
+
+
+    
+<div class="supporterst1  cst">
+
+
+<a href="https://www.ieee-ras.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/ras.png" width="225" height="110" alt=""/></a>
+<a href="http://sigai.acm.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/sigai.png" width="225" height="110" alt=""/></a>
+
+</div>
+</div>
+
+    
+    
+    
+    
+
+<div class=" col third pdx multiply"> 
+    
+
+   <span class="hidmobile">
+    <br>
+    <br>
+    <br>
+    </span>
+
+    
+
+<div class="supporterst2 pdxw cst" style="border-top: 0px solid #eee;">
+
+<a href="http://robocup.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/robocup.png" width="225" height="110" alt=""/></a><a href="https://www.ijcai.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/ijcai.png" width="225" height="110" alt=""/></a><a href="https://aij.ijcai.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/aij.png" width="225" height="110" alt=""/></a>
+    <br>
+    <br>
+<a href="https://icml.cc/imls/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/icml.png" width="225" height="110" alt=""/></a><a href="https://eurai.org/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"><img src="/wp-content/themes/apx/_images/supporters_a/euroai.png" width="225" height="110" alt=""/></a>
+
+</div>
+    
+</div>
+
+    
+
+
+
+    
+        
+     <div class="col third pdx" > 
+         
+         <br>
+
+     
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="substack-custom-form">
+  <form action="https://robohub.substack.com/api/v1/free" method="post">
+      <br>
+
+    <div class="pdx ">
+        Subscribe to Robohub newsletter on substack       </div> 
+      
+    <div class="input-group">
+      <input 
+        type="email" 
+        name="email" 
+        placeholder="Enter your email"
+        required
+      />
+      <button type="submit">Subscribe</button>
+    </div>
+
+  </form>
+</div>
+
+
+
+ 
+         <br>
+         
+     </div>  
+    
+    
+    
+<div class=" clearfix   "><hr> </div>
+    
+    
+  
+<div class="col fifth pdx multiply rst" style="list-style-type: none; ">  
+    
+<br><br>
+    
+ 
+<form action="/" method="get" class="searchform">
+    
+    
+    
+   <input type="text" name="s" id="search" value="" style="" class="searchtext roundedge0"/> 
+   <input type="submit" alt="Search" value="Search"  class="searchbtn " style=" "/>
+      
+    
+    
+    
+    
+</form>  
+    
+</div>
+        
+        
+
+<div class="col fifth pdx " style="list-style-type: none; ">  
+&nbsp;
+</div>
+    
+
+<div class="col fifth pdx " style="list-style-type: none; ">  
+<li><a href="/timeline" title="RSS" data-wpel-link="internal"><strong>post timeline</strong></a></li>
+<li>&nbsp;</li>
+
+
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202074"><a href="https://robohub.org/category/news/" data-wpel-link="internal">News</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202075"><a href="https://robohub.org/category/views/" data-wpel-link="internal">Views</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202077"><a href="https://robohub.org/category/podcast/" data-wpel-link="internal">Podcast</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-202076"><a href="https://robohub.org/category/learn/" data-wpel-link="internal">Learn</a></li>
+ 
+</div>
+    
+    
+
+<div class="col fifth pdx " style="list-style-type: none; ">  
+    
+
+
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-202078"><a href="https://robohub.org/about/" data-wpel-link="internal">about</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-202079"><a href="https://robohub.org/contribute/" data-wpel-link="internal">contribute</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-202080"><a href="https://robohub.org/republishing-guidelines/" data-wpel-link="internal">republish</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-210220"><a href="https://aihub.org/resources/" title="blank" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">AIhub resources</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-210317"><a href="https://aihub.org/events/" title="blank" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">AIhub events</a></li>
+ 
+<li><a href="/feed" title="RSS" data-wpel-link="internal">RSS</a></li>
+    
+</div>
+    
+    
+    
+<div class="col fifth pdx " style="list-style-type: none; ">  
+    
+    
+ 
+    
+  <li><a href="https://robohub.substack.com/" title="facebook" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">substack</a></li>
+  <li><a href="https://www.linkedin.com/company/robohub/" title="facebook" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">linkedin</a></li>
+  <li><a href="https://www.facebook.com/Robohuborg" title="facebook" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">facebook</a></li>
+  <li><a href="https://twitter.com/Robohub" title="twitter" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">twitter</a></li>
+  <li><a href="https://bsky.app/profile/Robohub.org" title="twitter" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">bluesky </a></li>
+  <li><a href="https://www.youtube.com/robohuborg" title="Youtube" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">youtube</a></li>
+    
+ 
+    
+    
+</div>
+    
+
+
+
+</div>    
+<br>
+<br>
+</div>
+
+
+
+
+
+<div class="bakbase ftw printhide" >
+
+<div class="headershadw 00rot180 " ></div>  
+    
+ <div class="inner clearfix pdx  ">     
+
+     
+         
+
+      
+    
+
+<div class="col fourth minitext " style=" ">  
+     
+    
+    <br>
+    
+    <a href="https://auai.org.uk/" data-wpel-link="external" target="_blank" rel="follow external noopener noreferrer">
+    <img src="/wp-content/themes/apx/_images/auai_ft.png"  alt="scicomm" class="pdx" style="max-width:160px;"/>
+
+    <div class="pdxw op50">
+    Association for the Understanding of Artificial Intelligence
+    <br>
+    &#169;2026.05
+    </div>
+    </a>
+    
+
+    <br>
+
+
+</div>  
+     
+     
+     
+<div class="col three-fourths  cst " style=" ">  
+    
+ 
+   
+
+
+
+
+
+
+
+
+
+<a href="https://scicomm.io/" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer">    
+<!--div class="bakf0 bakm4 ftw roundedge op50" style=" background: rgba(0,169,157,0.5) ;"   -->
+<div class="bakf0 bakm4 ftw roundedge op50" style=" background: rgba(255,255,255,0.15) ;"   >
+    <div class="inner clearfix pdx ">   
+        
+        
+        
+<div class="col third cst pdx  " > 
+         
+       <img src="/wp-content/themes/apx/_images/scicomm.png"  alt="scicomm" style="max-width:320px;"/>
+        
+</div>  
+        
+        
+        
+<div class="col two-thirds  cst" >   
+                 
+<h2>
+  <br>
+
+   Would you like to learn how to tell impactful stories about your robot or AI system?
+           
+</h2>
+    
+<span class=" minitext " > 
+         
+   training the next generation of science communicators in robotics & AI
+         
+</span>  
+         
+</div>   
+        
+        
+        
+</div>
+</div> 
+</a>
+
+
+
+
+
+
+
+
+
+ 
+ 
+    
+</div>
+
+
+ 
+     
+     
+     
+<br><br>
+     
+     
+     
+<div class=" clearfix pdx">   
+      <hr class="xh10">
+
+</div>
+     
+     
+     
+     
+     
+<div class="col full rst op50 " > 
+    
+	<div id="vftag" ><a href="https://velocity.farm/" title="made by velocityfarm" target="_blank" data-wpel-link="external" rel="follow external noopener noreferrer"></a></div>
+    
+      <br><br>
+      <br><br>
+      <br><br>
+      <br><br>
+    
+</div>   
+     
+     
+     
+     
+     
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="cst printshow" >
+
+    <hr>
+    <br>
+   &#169;2026.05 - Association for the Understanding of Artificial Intelligence
+    
+
+    
+    <br>
+    <br>
+<br>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/apx/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="jquery-ui-core-js" src="https://robohub.org/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3"></script>
+<script id="jquery-ui-mouse-js" src="https://robohub.org/wp-includes/js/jquery/ui/mouse.min.js?ver=1.13.3"></script>
+<script id="jquery-ui-sortable-js" src="https://robohub.org/wp-includes/js/jquery/ui/sortable.min.js?ver=1.13.3"></script>
+<script id="mpp_gutenberg_tabs-js" src="https://robohub.org/wp-content/plugins/metronet-profile-picture/js/mpp-frontend.js?ver=2.6.3"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://robohub.org/wp-includes/js/wp-emoji-release.min.js?ver=7.0.6"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://robohub.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+
+</body>
+</html>
+
+
+<!--
+Performance optimized by W3 Total Cache. Learn more: https://www.boldgrid.com/w3-total-cache/?utm_source=w3tc&utm_medium=footer_comment&utm_campaign=free_plugin
+
+Page Caching using Disk: Enhanced 
+
+Served from: robohub.org @ 2026-10-03 16:51:50 by W3 Total Cache
+-->
