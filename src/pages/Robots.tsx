@@ -417,7 +417,7 @@ export default function Robots() {
                     {label}
                   </th>
                   {chosen.map((r) => (
-                    <td key={r.id} className="num-cell">
+                    <td key={r.id} className="num-cell whitespace-normal">
                       {f(r)}
                     </td>
                   ))}

@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useMotionPreference } from '../../motion/useMotionPreference';
 import { useFocusTrap } from './useFocusTrap';
 
@@ -12,7 +13,10 @@ interface DrawerProps {
   width?: number;
 }
 
-/** Side drawer (dialog): focus-trapped, Esc and scrim close it. */
+/**
+ * Side drawer (dialog): focus-trapped, Esc and scrim close it. Portalled to <body> because
+ * <main> has a view-transition name, which makes it a stacking context under the sticky header.
+ */
 export function Drawer({ open, onClose, title, children, width = 520 }: DrawerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const m = useMotionPreference();
@@ -23,7 +27,7 @@ export function Drawer({ open, onClose, title, children, width = 520 }: DrawerPr
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-50">
@@ -50,6 +54,7 @@ export function Drawer({ open, onClose, title, children, width = 520 }: DrawerPr
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
