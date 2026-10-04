@@ -2,6 +2,9 @@
 
 **Digital pheromone field compression for bandwidth-constrained swarm coordination.**
 
+**Live site: https://pheromone-swarm.onrender.com**
+(free hosting: after 15 idle minutes it sleeps, so the first visit can take up to a minute to load)
+
 Robots here find food the way ants do, with scent trails. The trails live on a
 shared digital map, and every robot keeps telling its neighbours by radio what
 it smells. This project asks one question: if each number in those messages is
@@ -76,6 +79,29 @@ narrates what happens. These lines are from a real session (`docs/evidence/phase
 
 Set `NO_COLOR=1` for plain output. Every line is also written as JSON to
 `logs/swarm.jsonl` with correlation ids (session, run, sweep, request).
+
+## Deployment
+
+The live site at https://pheromone-swarm.onrender.com runs on [Render](https://render.com)
+from [`render.yaml`](render.yaml). In production there is one process: the backend
+serves the built UI from `dist/` and the API on the same port.
+
+- **Build:** [`render-build.sh`](render-build.sh) runs `npm ci`, `npm run build`, then
+  installs the backend into `python/.venv`.
+- **Start:** [`render-start.sh`](render-start.sh) runs `python -m api` on Render's `$PORT`.
+- **Updates:** every push to `main` redeploys automatically (about 5 minutes).
+- **Narration:** the lines shown above appear in the service's **Logs** tab on Render.
+- **Storage:** the free plan has no persistent disk, so saved runs and sweeps are
+  wiped when the service sleeps or redeploys. Attach a Render disk and point
+  `SWARM_DB_PATH` at it to keep them.
+
+To try the one-process setup locally (stop `npm run dev` first, it uses port 8787):
+
+```bash
+npm run build && npm run dev:api
+```
+
+Then open http://127.0.0.1:8787.
 
 ## Scripts
 
