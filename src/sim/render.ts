@@ -11,7 +11,8 @@
  *              pulses (blue), comms pulse rings and travelling message dots
  *              sized by bits sent.
  *   robots     short fading trails, glyphs with eased (shortest-arc) headings.
- *   overlay    selected robot's sensor and comms radius, patch window.
+ *   overlay    selected robot's sensor and comms radius, patch window, and the
+ *              arena-tool target: a pin standing where Apply will act.
  *
  * Every colour comes from CSS custom properties (see readPalette), so theme
  * switches never desync. Quality tiers trade effects for frame time.
@@ -32,6 +33,17 @@ export interface RenderOptions {
   /** Bit depth shown right of the wipe divider. */
   wipeBits: number;
   reducedMotion: boolean;
+  /** Where the arena tool will act, shown as a pin before Apply; null hides it. */
+  target?: ArenaTarget | null;
+}
+
+/** A previewed arena edit: grid position, affected radius (cells) and a short label. */
+export interface ArenaTarget {
+  x: number;
+  y: number;
+  radius: number;
+  kind: 'food' | 'obstacle' | 'clear' | 'spawn';
+  label: string;
 }
 
 export const DEFAULT_RENDER: RenderOptions = {
@@ -63,6 +75,8 @@ export interface Palette {
   link: string;
   nest: string;
   muted: string;
+  /** Body text colour, readable on the field background in both themes. */
+  ink: string;
   foodCss: string;
   homeCss: string;
   /** Hairline grid colour (may be translucent). */
@@ -95,6 +109,7 @@ export function readPalette(el: Element = document.documentElement): Palette {
     link: v('--pulse'),
     nest: v('--nest'),
     muted: v('--text-muted'),
+    ink: v('--text'),
     foodCss: v('--trail-food'),
     homeCss: v('--trail-home'),
     grid: v('--grid-line'),
@@ -380,6 +395,150 @@ export class ArenaRenderer {
       ctx.arc(split, cssH / 2, 9, 0, Math.PI * 2);
       ctx.fill();
     }
+
+    if (opt.target) this.drawTarget(ctx, opt.target, X(opt.target.x), Y(opt.target.y), s, { x: fx, y: fy, w: fw, h: fh }, pal, opt.reducedMotion ? 0 : now);
+    ctx.restore();
+  }
+
+  /**
+   * The arena-tool target: crosshair guides with the x and y read out at the
+   * arena edges, the footprint the edit will cover, and a shaded pin standing
+   * on the spot (shadow, stem, lit sphere) so the position reads at a glance.
+   * `now` is 0 under reduced motion, which freezes the pulse and the bob.
+   */
+  private drawTarget(
+    ctx: CanvasRenderingContext2D,
+    t: ArenaTarget,
+    cx: number,
+    cy: number,
+    s: number,
+    arena: { x: number; y: number; w: number; h: number },
+    pal: Palette,
+    now: number,
+  ): void {
+    const tone =
+      t.kind === 'food' ? pal.foodCss : t.kind === 'obstacle' ? `rgb(${pal.obstacle.join(',')})` : t.kind === 'spawn' ? pal.homeCss : pal.ink;
+    const mono = "600 11px 'JetBrains Mono Variable', ui-monospace, Menlo, monospace";
+    ctx.save();
+
+    // Crosshair guides, clipped to the arena.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(arena.x, arena.y, arena.w, arena.h);
+    ctx.clip();
+    ctx.strokeStyle = pal.ink;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(arena.x, cy);
+    ctx.lineTo(arena.x + arena.w, cy);
+    ctx.moveTo(cx, arena.y);
+    ctx.lineTo(cx, arena.y + arena.h);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Edge read-outs: x on the top edge, y on the left edge.
+    const pill = (text: string, px: number, py: number, align: 'center' | 'left') => {
+      ctx.font = mono;
+      const w = ctx.measureText(text).width + 10;
+      const left = align === 'center' ? px - w / 2 : px;
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = pal.bgCss;
+      ctx.strokeStyle = tone;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(left, py - 9, w, 18, 9);
+      ctx.fill();
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = pal.ink;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillText(text, left + 5, py + 0.5);
+    };
+    const xLabel = `x ${Math.floor(t.x)}`;
+    const yLabel = `y ${Math.floor(t.y)}`;
+    pill(xLabel, Math.min(Math.max(cx, arena.x + 26), arena.x + arena.w - 26), Math.max(arena.y, 0) + 13, 'center');
+    pill(yLabel, Math.max(arena.x, 0) + 4, Math.min(Math.max(cy, arena.y + 13), arena.y + arena.h - 13), 'left');
+
+    // Footprint on the floor, with a slow pulse ring.
+    const r = Math.max(5, t.radius * s);
+    ctx.fillStyle = tone;
+    ctx.globalAlpha = 0.16;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 0.9;
+    ctx.strokeStyle = tone;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (now > 0) {
+      const phase = (now % 1600) / 1600;
+      ctx.globalAlpha = 0.6 * (1 - phase);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 4 + phase * 14, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // The pin: ground shadow, stem, lit sphere. It points down when its head would
+    // reach the top edge, where the x read-out sits.
+    const dir = cy - Math.max(arena.y, 0) < 70 ? 1 : -1;
+    const bob = now > 0 ? Math.sin(now / 420) * 2 : 0;
+    const stem = 30 + bob;
+    const hx = cx;
+    const hy = cy + dir * stem;
+    const hr = 8;
+    ctx.globalAlpha = 0.28;
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.ellipse(cx + 4, cy + 1.5, 7 - bob * 0.6, 2.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(hx, hy - dir * hr * 0.6);
+    ctx.stroke();
+    ctx.fillStyle = pal.ink;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+    const g = ctx.createRadialGradient(hx - hr * 0.35, hy - hr * 0.4, hr * 0.1, hx, hy, hr);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.35, tone);
+    g.addColorStop(1, pal.robotStroke);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+
+    // Label beside the pin head, kept inside the canvas.
+    ctx.font = mono;
+    const lw = ctx.measureText(t.label).width + 12;
+    const right = hx + hr + 6 + lw <= arena.x + arena.w;
+    const lx = right ? hx + hr + 6 : hx - hr - 6 - lw;
+    ctx.globalAlpha = 0.94;
+    ctx.fillStyle = pal.bgCss;
+    ctx.strokeStyle = tone;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(lx, hy - 10, lw, 20, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = pal.ink;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText(t.label, lx + 6, hy + 0.5);
     ctx.restore();
   }
 

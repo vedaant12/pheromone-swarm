@@ -1,5 +1,5 @@
 import { Pause, Play, RotateCcw, Save, Signpost, StepForward } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { api } from '../api/client';
 import { track } from '../api/track';
 import { useApi } from '../api/useApi';
@@ -32,15 +32,21 @@ import { decodeMessage } from '../sim/messages';
 import { getParams, getPreset, presetNames, unitsOf, type ConfigOverrides } from '../sim/params';
 import { decodePayload, extractPatch, patchLength } from '../sim/patches';
 import { bandwidthReadout, bitsLabel, platformEvents, platformSettings } from '../sim/platform';
-import { DEFAULT_RENDER, TIER_LABEL, type RenderOptions, type Tier, type WipeStats } from '../sim/render';
+import { DEFAULT_RENDER, TIER_LABEL, type ArenaTarget, type RenderOptions, type Tier, type WipeStats } from '../sim/render';
 import { RunStreamer, type RunStreamState } from '../sim/runStream';
 
 interface Comms {
   quantBits: number;
   msgHz: number;
-  patchSize: number;
   commsRadius: number;
 }
+
+type ArenaTool = 'food' | 'obstacle' | 'clear' | 'spawn';
+const TOOL_LABEL: Record<ArenaTool, string> = { food: 'Drop food', obstacle: 'Add obstacle', clear: 'Clear scent', spawn: 'Spawn robot' };
+/** Cells each arena tool affects (spawn adds one robot, so it marks a single cell). */
+const TOOL_RADIUS: Record<ArenaTool, number> = { food: 2.5, obstacle: 2.5, clear: 6, spawn: 0.5 };
+/** How long the pin stays on the arena after the last edit to the tool fields. */
+const TOOL_PREVIEW_MS = 4000;
 
 const TOUR: TourStep[] = [
   { target: 'canvas', title: 'This is the arena', body: 'Robots (triangles) leave the nest on the left to find food. Amber is the food trail. Blue is the scent that points home.' },
@@ -77,7 +83,6 @@ export default function Simulator() {
   const [comms, setComms] = useState<Comms>({
     quantBits: P.comms.quantBits,
     msgHz: P.comms.msgHz,
-    patchSize: P.comms.patchSize,
     commsRadius: P.comms.commsRadius,
   });
   const [efficiency, setEfficiency] = useState(units.channelEfficiency);
@@ -261,7 +266,7 @@ export default function Simulator() {
   // ------------------------------------------------------------ derived readouts
   const neighbours = s.tick > 0 ? s.avgDegree : 0;
   const readout = bandwidthReadout({
-    patchSize: comms.patchSize,
+    patchSize: P.comms.patchSize,
     bitDepth: comms.quantBits,
     msgHz: comms.msgHz,
     neighbours,
@@ -290,7 +295,46 @@ export default function Simulator() {
   // ------------------------------------------------------------ panels
   const [toolX, setToolX] = useState(60);
   const [toolY, setToolY] = useState(40);
-  const [tool, setTool] = useState<'food' | 'obstacle' | 'clear' | 'spawn'>('food');
+  const [tool, setTool] = useState<ArenaTool>('food');
+  // The pin shows on the arena while the tool fields are hovered or focused, and briefly after each edit.
+  const [toolHover, setToolHover] = useState(false);
+  const [toolFocus, setToolFocus] = useState(false);
+  const [toolRecent, setToolRecent] = useState(false);
+  const recentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchTool = () => {
+    setToolRecent(true);
+    if (recentTimer.current) clearTimeout(recentTimer.current);
+    recentTimer.current = setTimeout(() => setToolRecent(false), TOOL_PREVIEW_MS);
+  };
+  useEffect(
+    () => () => {
+      if (recentTimer.current) clearTimeout(recentTimer.current);
+    },
+    [],
+  );
+  const toolCellX = Math.min(engine.world.width - 1, Math.max(0, Number.isFinite(toolX) ? toolX : 0));
+  const toolCellY = Math.min(engine.world.height - 1, Math.max(0, Number.isFinite(toolY) ? toolY : 0));
+  const toolTarget = useMemo<ArenaTarget>(
+    () => ({ x: toolCellX + 0.5, y: toolCellY + 0.5, radius: TOOL_RADIUS[tool], kind: tool, label: `${TOOL_LABEL[tool]} (${Math.floor(toolCellX)}, ${Math.floor(toolCellY)})` }),
+    [toolCellX, toolCellY, tool],
+  );
+  const showTarget = toolHover || toolFocus || toolRecent;
+  // The locator map in the tools panel always shows the pin, so it stays visible when the arena is scrolled away.
+  const mapView = useMemo<RenderOptions>(
+    () => ({ ...DEFAULT_RENDER, showLinks: false, showTrails: false, showRadius: false, selected: null, reducedMotion: m.reduced, target: toolTarget }),
+    [m.reduced, toolTarget],
+  );
+  const pickOnMap = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const c = e.currentTarget.querySelector('canvas');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    const gx = Math.min(engine.world.width - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * engine.world.width)));
+    const gy = Math.min(engine.world.height - 1, Math.max(0, Math.floor(((e.clientY - r.top) / r.height) * engine.world.height)));
+    setToolX(gx);
+    setToolY(gy);
+    touchTool();
+    track.gesture('locator map', `placed the ${TOOL_LABEL[tool].toLowerCase()} pin at (${gx}, ${gy})`);
+  };
 
   const runSection = (
     <Section
@@ -425,7 +469,7 @@ export default function Simulator() {
       title="Communication"
       hint="Applied live and recorded, so replays match."
       onReset={() =>
-        updateComms({ quantBits: P.comms.quantBits, msgHz: P.comms.msgHz, patchSize: P.comms.patchSize, commsRadius: platform?.comms_radius_cells ?? P.comms.commsRadius })
+        updateComms({ quantBits: P.comms.quantBits, msgHz: P.comms.msgHz, commsRadius: platform?.comms_radius_cells ?? P.comms.commsRadius })
       }
     >
       <div className="space-y-4">
@@ -462,13 +506,6 @@ export default function Simulator() {
           marks={[ui.msgHz.min, units.tickHz]}
           help="Messages each robot sends per second."
           onChange={(v) => updateComms({ msgHz: v })}
-        />
-        <Segmented
-          label="Patch size"
-          help="The square of the scent map each robot shares, in cells."
-          options={ui.patchSizes.map((p) => ({ value: p, label: `${p}×${p}` }))}
-          value={comms.patchSize}
-          onChange={(v) => updateComms({ patchSize: v })}
         />
       </div>
     </Section>
@@ -607,40 +644,87 @@ export default function Simulator() {
           Arena tools
           <InfoTip label="Arena tools" text="The same edits as right-click or long-press on the arena, by keyboard. Shift-drag on the arena paints with the brush." />
         </p>
-        <div className="grid grid-cols-[1fr_auto_auto_auto] items-end gap-2">
-          <select aria-label="Arena tool" value={tool} onChange={(e) => setTool(e.currentTarget.value as typeof tool)} className="field field-sm h-9">
-            <option value="food">Drop food</option>
-            <option value="obstacle">Add obstacle</option>
-            <option value="clear">Clear scent</option>
-            <option value="spawn">Spawn robot</option>
-          </select>
-          <label className="text-xs text-muted">
-            x
-            <input type="number" value={toolX} min={0} max={engine.world.width - 1} onChange={(e) => setToolX(Number(e.currentTarget.value))} className="field num block w-16 px-2" />
-          </label>
-          <label className="text-xs text-muted">
-            y
-            <input type="number" value={toolY} min={0} max={engine.world.height - 1} onChange={(e) => setToolY(Number(e.currentTarget.value))} className="field num block w-16 px-2" />
-          </label>
-          <Button
-            size="sm"
-            onClick={() => {
-              const x = Math.min(engine.world.width - 1, Math.max(0, toolX)) + 0.5;
-              const y = Math.min(engine.world.height - 1, Math.max(0, toolY)) + 0.5;
-              const ev: SimEvent =
-                tool === 'food'
-                  ? { kind: 'food', x, y, radius: 2.5, units: 3 }
-                  : tool === 'obstacle'
-                    ? { kind: 'obstacle', x, y, radius: 2.5 }
-                    : tool === 'clear'
-                      ? { kind: 'clear', x, y, radius: 6 }
-                      : { kind: 'spawn', x, y, heading: 0 };
-              applyEvent(ev);
-              track.click('Apply arena tool', { tool, x: toolX, y: toolY });
-            }}
-          >
-            Apply
-          </Button>
+        <div
+          onPointerEnter={() => setToolHover(true)}
+          onPointerLeave={() => setToolHover(false)}
+          onFocus={() => setToolFocus(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setToolFocus(false);
+          }}
+        >
+          <div className="grid grid-cols-[1fr_auto_auto_auto] items-end gap-2">
+            <select
+              aria-label="Arena tool"
+              value={tool}
+              onChange={(e) => {
+                setTool(e.currentTarget.value as ArenaTool);
+                touchTool();
+              }}
+              className="field field-sm h-9"
+            >
+              <option value="food">Drop food</option>
+              <option value="obstacle">Add obstacle</option>
+              <option value="clear">Clear scent</option>
+              <option value="spawn">Spawn robot</option>
+            </select>
+            <label className="text-xs text-muted">
+              x
+              <input
+                type="number"
+                value={toolX}
+                min={0}
+                max={engine.world.width - 1}
+                onChange={(e) => {
+                  setToolX(Number(e.currentTarget.value));
+                  touchTool();
+                }}
+                className="field num block w-16 px-2"
+              />
+            </label>
+            <label className="text-xs text-muted">
+              y
+              <input
+                type="number"
+                value={toolY}
+                min={0}
+                max={engine.world.height - 1}
+                onChange={(e) => {
+                  setToolY(Number(e.currentTarget.value));
+                  touchTool();
+                }}
+                className="field num block w-16 px-2"
+              />
+            </label>
+            <Button
+              size="sm"
+              onClick={() => {
+                const x = toolCellX + 0.5;
+                const y = toolCellY + 0.5;
+                const ev: SimEvent =
+                  tool === 'food'
+                    ? { kind: 'food', x, y, radius: TOOL_RADIUS.food, units: 3 }
+                    : tool === 'obstacle'
+                      ? { kind: 'obstacle', x, y, radius: TOOL_RADIUS.obstacle }
+                      : tool === 'clear'
+                        ? { kind: 'clear', x, y, radius: TOOL_RADIUS.clear }
+                        : { kind: 'spawn', x, y, heading: 0 };
+                applyEvent(ev);
+                track.click('Apply arena tool', { tool, x: toolX, y: toolY });
+              }}
+            >
+              Apply
+            </Button>
+          </div>
+          <p className="mt-1.5 text-xs text-muted">
+            The pin marks where Apply will act. x runs 0–{engine.world.width - 1} left to right and y runs 0–{engine.world.height - 1} top to bottom. Click the map to move the pin.
+          </p>
+          <div className="mt-2 cursor-crosshair overflow-hidden rounded-[var(--radius-md)] border border-line" onPointerUp={pickOnMap}>
+            <SimCanvas
+              engine={engine}
+              options={mapView}
+              label={`Locator map: the pin marks where ${TOOL_LABEL[tool].toLowerCase()} will be applied, at x ${Math.floor(toolCellX)}, y ${Math.floor(toolCellY)}.`}
+            />
+          </div>
         </div>
         <div className="mt-3">
           <Segmented
@@ -656,6 +740,8 @@ export default function Simulator() {
       </div>
     </Section>
   );
+
+  const canvasView = useMemo(() => ({ ...shownView, target: showTarget ? toolTarget : null }), [shownView, showTarget, toolTarget]);
 
   const panel = (
     <div className="space-y-3">
@@ -809,7 +895,7 @@ export default function Simulator() {
             <div className="p-3 sm:p-4" data-tour="canvas">
               <SimCanvas
                 engine={engine}
-                options={shownView}
+                options={canvasView}
                 interactive
                 brush={brush}
                 onEvent={applyEvent}
