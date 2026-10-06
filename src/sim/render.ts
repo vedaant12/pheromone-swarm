@@ -494,7 +494,7 @@ export class ArenaRenderer {
     const hy = cy + dir * stem;
     const hr = 8;
     ctx.globalAlpha = 0.28;
-    ctx.fillStyle = '#000';
+    ctx.fillStyle = pal.robotStroke;
     ctx.beginPath();
     ctx.ellipse(cx + 4, cy + 1.5, 7 - bob * 0.6, 2.8, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -510,7 +510,7 @@ export class ArenaRenderer {
     ctx.arc(cx, cy, 2.2, 0, Math.PI * 2);
     ctx.fill();
     const g = ctx.createRadialGradient(hx - hr * 0.35, hy - hr * 0.4, hr * 0.1, hx, hy, hr);
-    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0, pal.robotFill);
     g.addColorStop(0.35, tone);
     g.addColorStop(1, pal.robotStroke);
     ctx.fillStyle = g;

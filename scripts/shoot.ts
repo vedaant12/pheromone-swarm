@@ -20,7 +20,7 @@ function arg(name: string, fallback: string): string {
 const base = arg('base', 'http://localhost:5174');
 const out = arg('out', 'docs/screenshots');
 const themes = arg('themes', 'light,dark').split(',');
-const pages = arg('pages', '/,/simulator,/experiments,/replay,/robots,/method,/glossary,/design').split(',');
+const pages = arg('pages', '/,/simulator,/experiments,/replay,/robots,/method').split(',');
 const sizes = arg('sizes', '')
   .split(',')
   .filter(Boolean)

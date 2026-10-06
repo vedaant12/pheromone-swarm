@@ -69,11 +69,6 @@ export default function Method() {
                 </a>
               </li>
             ))}
-            <li>
-              <Link to="/glossary" viewTransition className="block rounded-[var(--radius-sm)] px-2 py-1.5 text-muted transition-colors hover:bg-tint hover:text-accent">
-                Glossary
-              </Link>
-            </li>
           </ul>
         </div>
       </nav>

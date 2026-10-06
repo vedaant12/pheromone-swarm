@@ -8,8 +8,6 @@ export const PAGES = [
   { path: '/replay', name: 'Replay' },
   { path: '/robots', name: 'Robots' },
   { path: '/method', name: 'Method' },
-  { path: '/glossary', name: 'Glossary' },
-  { path: '/design', name: 'Design' },
 ] as const;
 
 interface Fixtures {

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Link, Route, Routes } from 'react-router';
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router';
 import { AppShell } from './components/layout/AppShell';
 import { DataGate } from './components/layout/DataGate';
 import { Skeleton } from './components/ui/States';
@@ -11,8 +11,6 @@ const Experiments = lazy(() => import('./pages/Experiments'));
 const Replay = lazy(() => import('./pages/Replay'));
 const Robots = lazy(() => import('./pages/Robots'));
 const Method = lazy(() => import('./pages/Method'));
-const Glossary = lazy(() => import('./pages/Glossary'));
-const Design = lazy(() => import('./pages/Design'));
 
 function PageSkeleton() {
   return (
@@ -58,8 +56,9 @@ export function App() {
                 <Route path="/replay" element={<Replay />} />
                 <Route path="/robots" element={<Robots />} />
                 <Route path="/method" element={<Method />} />
-                <Route path="/glossary" element={<Glossary />} />
-                <Route path="/design" element={<Design />} />
+                {/* Removed pages: old links land on the Overview instead of a 404. */}
+                <Route path="/glossary" element={<Navigate to="/" replace />} />
+                <Route path="/design" element={<Navigate to="/" replace />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

@@ -12,7 +12,7 @@ import { existsSync, readdirSync } from 'node:fs';
 
 const AFTER = 'docs/screenshots/after';
 const BEFORE = 'docs/screenshots/before';
-const PAGES = ['overview', 'simulator', 'experiments', 'replay', 'robots', 'method', 'glossary', 'design'];
+const PAGES = ['overview', 'simulator', 'experiments', 'replay', 'robots', 'method'];
 const files = new Set(readdirSync(AFTER));
 const widths = [...new Set([...files].map((f) => Number(f.split('.')[2])).filter(Boolean))].sort((a, b) => b - a);
 

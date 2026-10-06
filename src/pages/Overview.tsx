@@ -1,4 +1,4 @@
-import { Activity, ArrowRight, ArrowUpRight, BookOpen, Bot, FlaskConical, History, Library, Scale } from 'lucide-react';
+import { Activity, ArrowRight, ArrowUpRight, BookOpen, Bot, FlaskConical, History, Scale } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
@@ -85,7 +85,6 @@ export default function Overview() {
     ['/replay', 'Replay', 'Watch a saved run again, tick by tick. The replay is checked against the recording, so it is exact.', History],
     ['/robots', 'Robots', 'The real robots and radios behind the numbers, with a source for every spec.', Bot],
     ['/method', 'Method', 'How the simulation works, what it assumes, and where it differs from real robots.', BookOpen],
-    ['/glossary', 'Glossary', 'Plain meanings for every term, like tick, quantisation and comms radius.', Library],
   ] as const;
 
   return (

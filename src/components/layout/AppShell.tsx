@@ -26,8 +26,6 @@ const PAGE_NAMES: Record<string, string> = {
   '/replay': 'Replay',
   '/robots': 'Robots',
   '/method': 'Method',
-  '/glossary': 'Glossary',
-  '/design': 'Design system',
 };
 
 /** The mark: a gradient tile with two scent fields and a message hop between them. */
@@ -190,7 +188,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               className="absolute inset-x-0 top-full border-b border-line bg-surface shadow-3 lg:hidden"
             >
               <ul className="mx-auto grid max-w-[1520px] gap-1 px-4 py-3 sm:grid-cols-2 sm:px-6">
-                {[...NAV, { to: '/glossary', label: 'Glossary' }, { to: '/design', label: 'Design system' }].map((n) => (
+                {NAV.map((n) => (
                   <li key={n.to}>
                     <NavLink
                       to={n.to}
@@ -219,14 +217,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span className="flex items-center gap-3">
             <Mark />
             <span className="max-w-[52ch] leading-snug">Digital pheromone field compression for bandwidth-constrained swarm coordination</span>
-          </span>
-          <span className="flex gap-5">
-            <NavLink to="/glossary" viewTransition className="hover:text-accent">
-              Glossary
-            </NavLink>
-            <NavLink to="/design" viewTransition className="hover:text-accent">
-              Design system
-            </NavLink>
           </span>
         </div>
       </footer>

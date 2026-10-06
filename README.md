@@ -20,7 +20,7 @@ does the squeezing cost?
 - **Experiments**: sweeps of many runs on the server (swarm size × seed × bit depth).
 - **Replay**: any recorded run, re-simulated and checked tick for tick.
 - **Robots**: the catalogue of real robots and radios, with a source for every number.
-- **Method**, **Glossary**, **Design system**: how it works, in plain words.
+- **Method**: how it works, in plain words.
 
 Everything you see is real: there is no mock data. Runs and sweeps are stored in
 SQLite and survive restarts. Every click is narrated in plain English in the

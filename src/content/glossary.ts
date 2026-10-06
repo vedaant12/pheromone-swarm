@@ -1,7 +1,7 @@
 /**
- * Glossary: one plain sentence per term, used by the Glossary page and by
- * inline definitions (<Term>) across the app. Keep sentences short and free of
- * jargon; the readability script scores this file.
+ * Glossary: one plain sentence per term, used by the inline definitions
+ * (<Term>) across the app. Keep sentences short and free of jargon; the
+ * readability script scores this file.
  */
 export interface GlossaryEntry {
   id: string;
@@ -11,7 +11,7 @@ export interface GlossaryEntry {
   technical?: string;
 }
 
-export const GLOSSARY: GlossaryEntry[] = [
+const GLOSSARY: GlossaryEntry[] = [
   {
     id: 'swarm',
     term: 'Swarm',

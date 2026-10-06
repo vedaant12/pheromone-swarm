@@ -50,7 +50,6 @@ export function CommandPalette({ open, onClose, onToggleTheme }: { open: boolean
       go('/replay', 'Replay'),
       go('/robots', 'Robots'),
       go('/method', 'Method'),
-      go('/glossary', 'Glossary'),
       sim('Run or pause', () => dispatchCommand({ kind: 'run-toggle' })),
       sim('Step one tick', () => dispatchCommand({ kind: 'step' })),
       sim('Restart', () => dispatchCommand({ kind: 'restart' })),
